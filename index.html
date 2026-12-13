@@ -74,7 +74,13 @@ background:linear-gradient(90deg,#059669,#00d4aa);box-shadow:0 10px 32px rgba(0,
 nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:436px;margin:0 auto;
 background:rgba(18,18,28,.82);border:1px solid rgba(255,255,255,.12);border-radius:24px;display:flex;justify-content:space-around;
 padding:7px 6px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 16px 44px rgba(0,0,0,.55)}
-nav button{background:none;border:0;color:#8b8ba3;font-size:11.5px;font-family:inherit;cursor:pointer;padding:5px 6px;border-radius:17px;min-height:52px;min-width:66px;transition:background .2s,color .2s}
+.agent .st{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#00d4aa}
+.toolrow{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.toolrow:last-child{border-bottom:0}
+.toolrow .ic{font-size:21px;width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(135deg,rgba(0,212,170,.28),rgba(108,99,255,.28));border:1px solid rgba(255,255,255,.12)}
+.toolrow b{font-size:14.5px}.toolrow span{display:block;font-size:12px;color:#a8a8bc;line-height:1.45;margin-top:2px}
+.toolrow .ok{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;color:#00d4aa;padding-top:4px}
+nav button{background:none;border:0;color:#8b8ba3;font-size:11px;font-family:inherit;cursor:pointer;padding:5px 6px;border-radius:17px;min-height:52px;min-width:58px;flex:1;transition:background .2s,color .2s}
 nav button.on{color:#fff;font-weight:800;background:linear-gradient(135deg,rgba(108,99,255,.55),rgba(255,107,157,.42))}
 nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
@@ -121,6 +127,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2p
     <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic" aria-hidden="true">✂️</div><b>Нарізка кліпів</b><span>Вірусні моменти, формат 9:16</span></a>
     <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic" aria-hidden="true">🌍</div><b>Переклад</b><span>Відео і тексти іншими мовами</span></a>
     <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic" aria-hidden="true">📈</div><b>Контент-план</b><span>Тренди, конкуренти, аналітика</span></a>
+    <a class="card" href="#agents"><div class="ic" aria-hidden="true">🤖</div><b>Команда агентів</b><span>10 агентів: від сценарію до перевірки якості</span></a>
+    <a class="card" href="#agents"><div class="ic" aria-hidden="true">🧰</div><b>Інструменти студії</b><span>Canva, Runway, FLUX, ElevenLabs і ще</span></a>
   </div>
 
   <div class="progress">
@@ -128,16 +136,27 @@ a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2p
     <div class="bar" role="progressbar" aria-label="Приклад прогресу монтажу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar"><i id="bar"></i></div>
     <p id="stage">Ти даєш задачу → агенти монтують → готове відео з музикою у тебе</p>
     <div class="steps" aria-hidden="true">
-      <span data-step="0"><i>1</i>Задача</span>
-      <span data-step="1"><i>2</i>Монтаж</span>
-      <span data-step="2"><i>3</i>Музика</span>
-      <span data-step="3"><i>4</i>Субтитри</span>
-      <span data-step="4"><i>5</i>Готово</span>
+      <span data-step="0"><i>1</i>Сценарист</span>
+      <span data-step="1"><i>2</i>Монтажер</span>
+      <span data-step="2"><i>3</i>Музикант</span>
+      <span data-step="3"><i>4</i>Субтитрувальник</span>
+      <span data-step="4"><i>5</i>Контролер</span>
     </div>
   </div>
 
   <a class="free" href="https://t.me/OdesitStudioBot?start=free">🎁 Перші 3 відео безкоштовно</a>
   <div class="note">Натискай кнопку — відкриється бот студії, там усе відбувається.</div>
+</section>
+
+
+<section class="page" id="page-agents">
+  <div class="logo">🤖 Команда агентів</div>
+  <div class="sub">Твою задачу веде вся команда етапами — обери агента або дай задачу всім одразу</div>
+  <div class="grid" id="agents-grid"></div>
+  <h2>🧰 Інструменти студії</h2>
+  <div class="info" id="tools-list"></div>
+  <div class="note">Нові безкоштовні інструменти підключаємо при оновленнях — вони з'являться тут автоматично. Показуємо тільки ті, що реально працюють.</div>
+  <a class="free" href="https://t.me/OdesitStudioBot?start=video">🎬 Дати задачу команді</a>
 </section>
 
 <section class="page" id="page-plans">
@@ -181,6 +200,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2p
 
 <nav aria-label="Розділи застосунку">
   <button type="button" class="on" data-page="home" aria-current="page"><i aria-hidden="true">🏠</i>Головна</button>
+  <button type="button" data-page="agents"><i aria-hidden="true">🤖</i>Агенти</button>
   <button type="button" data-page="plans"><i aria-hidden="true">💎</i>Тарифи</button>
   <button type="button" data-page="balance"><i aria-hidden="true">📊</i>Баланс</button>
   <button type="button" data-page="help"><i aria-hidden="true">🛠</i>Допомога</button>
@@ -198,7 +218,7 @@ if (tg) {
   safe(function(){ tg.setBackgroundColor("#0a0a0f"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
-var PAGES = ["home","plans","balance","help"];
+var PAGES = ["home","agents","plans","balance","help"];
 var current = "home";
 function showPage(name, push){
   if (PAGES.indexOf(name) === -1) name = "home";
@@ -250,8 +270,221 @@ document.querySelectorAll('a[href^="https://t.me/"]').forEach(function(a){
     safe(function(){ tg.openTelegramLink(a.href); });
   });
 });
+
+// Agents + tools registry: one JSON drives app and bot. New tool/agent =
+// one registry entry; only enabled (really working) entries are shown.
+var REG_FALLBACK = {
+ "version": 1,
+ "note": "Add a new agent/tool = one entry here. enabled=true only when it really works; client sees enabled only. Copy this file to mini-app and push both to GitHub.",
+ "agents": [
+  {
+   "id": "muse",
+   "icon": "🧠",
+   "name_uk": "Muse",
+   "name_en": "Muse",
+   "role_uk": "Керує студією, приймає задачу і веде її до результату",
+   "role_en": "Runs the studio, takes your task and drives it to the result",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "claude",
+   "icon": "🤖",
+   "name_uk": "Claude",
+   "name_en": "Claude",
+   "role_uk": "Стратегія, сценарії, перевірка ідей і сумнівних оплат",
+   "role_en": "Strategy, scripts, idea checks",
+   "action": "menu_chat",
+   "enabled": true
+  },
+  {
+   "id": "editor",
+   "icon": "🎬",
+   "name_uk": "Монтажер",
+   "name_en": "Editor",
+   "role_uk": "Ріже кадри, темп, формат 9:16, максимальна якість",
+   "role_en": "Cuts footage, pacing, 9:16, max quality",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "subtitles",
+   "icon": "💬",
+   "name_uk": "Субтитрувальник",
+   "name_en": "Subtitler",
+   "role_uk": "Субтитри слово за словом під голос",
+   "role_en": "Word-by-word subtitles synced to voice",
+   "action": "tool_subtitles",
+   "enabled": true
+  },
+  {
+   "id": "hook",
+   "icon": "🪝",
+   "name_uk": "Сценарист",
+   "name_en": "Scriptwriter",
+   "role_uk": "Хук перших секунд, сценарій, підпис",
+   "role_en": "First-seconds hook, script, caption",
+   "action": "tool_hook",
+   "enabled": true
+  },
+  {
+   "id": "creator",
+   "icon": "🎨",
+   "name_uk": "Креатор",
+   "name_en": "Creator",
+   "role_uk": "Ідеї, обкладинки, дизайн у Canva, картинки",
+   "role_en": "Ideas, covers, Canva design, images",
+   "action": "tool_image",
+   "enabled": true
+  },
+  {
+   "id": "music",
+   "icon": "🎵",
+   "name_uk": "Музикант",
+   "name_en": "Musician",
+   "role_uk": "Трендова музика під настрій і ритм",
+   "role_en": "Trending music matched to mood and rhythm",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "qa",
+   "icon": "🔍",
+   "name_uk": "Контролер",
+   "name_en": "QA Controller",
+   "role_uk": "Перевіряє якість, помилки і готовий результат",
+   "role_en": "Checks quality, errors and the final result",
+   "action": "menu_features",
+   "enabled": true
+  },
+  {
+   "id": "reply",
+   "icon": "✉️",
+   "name_uk": "Відповідач",
+   "name_en": "Responder",
+   "role_uk": "Відповіді клієнтам, підтримка, доставка результату",
+   "role_en": "Client replies, support, result delivery",
+   "action": "menu_support",
+   "enabled": true
+  },
+  {
+   "id": "security",
+   "icon": "🛡",
+   "name_uk": "Охоронець",
+   "name_en": "Guardian",
+   "role_uk": "Безпека оплат, антиспам, захист від фейків",
+   "role_en": "Payment safety, anti-spam, fake protection",
+   "action": "menu_support",
+   "enabled": true
+  }
+ ],
+ "tools": [
+  {
+   "id": "canva",
+   "icon": "🎨",
+   "name": "Canva",
+   "desc_uk": "Дизайн, обкладинки, шаблони",
+   "desc_en": "Design, covers, templates",
+   "enabled": true
+  },
+  {
+   "id": "runway",
+   "icon": "🎥",
+   "name": "Runway",
+   "desc_uk": "Генерація й редагування відео",
+   "desc_en": "Video generation and editing",
+   "enabled": true
+  },
+  {
+   "id": "flux",
+   "icon": "🖼",
+   "name": "FLUX",
+   "desc_uk": "AI-картинки за описом",
+   "desc_en": "AI images from a description",
+   "enabled": true
+  },
+  {
+   "id": "krea",
+   "icon": "✨",
+   "name": "Krea",
+   "desc_uk": "Генерація картинок і відео",
+   "desc_en": "Image and video generation",
+   "enabled": true
+  },
+  {
+   "id": "elevenlabs",
+   "icon": "🎙",
+   "name": "ElevenLabs",
+   "desc_uk": "Красива озвучка без робота",
+   "desc_en": "Human-like voiceover",
+   "enabled": true
+  },
+  {
+   "id": "deepl",
+   "icon": "🌍",
+   "name": "DeepL",
+   "desc_uk": "Переклад текстів і відео",
+   "desc_en": "Text and video translation",
+   "enabled": true
+  },
+  {
+   "id": "tella",
+   "icon": "🎞",
+   "name": "Tella",
+   "desc_uk": "Субтитри і монтаж розмовних відео",
+   "desc_en": "Captions and talking-video editing",
+   "enabled": true
+  },
+  {
+   "id": "anthropic",
+   "icon": "🤖",
+   "name": "Anthropic Claude",
+   "desc_uk": "Сценарії, стратегія, чат",
+   "desc_en": "Scripts, strategy, chat",
+   "enabled": true
+  },
+  {
+   "id": "giphy",
+   "icon": "😂",
+   "name": "GIPHY",
+   "desc_uk": "Меми і GIF-вставки",
+   "desc_en": "Memes and GIF inserts",
+   "enabled": false
+  }
+ ]
+};
+function esc(x){ return String(x||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function renderRegistry(reg){
+  var ag = document.getElementById("agents-grid");
+  var tl = document.getElementById("tools-list");
+  if (!ag || !tl || !reg) return;
+  ag.innerHTML = (reg.agents||[]).filter(function(a){return a.enabled;}).map(function(a){
+    return '<a class="card agent" href="https://t.me/OdesitStudioBot?start=agent_' + esc(a.id) + '">' +
+      '<div class="ic" aria-hidden="true">' + esc(a.icon) + '</div><b>' + esc(a.name_uk) + '</b>' +
+      '<span>' + esc(a.role_uk) + '</span><span class="st">● у команді</span></a>';
+  }).join("");
+  tl.innerHTML = (reg.tools||[]).filter(function(t){return t.enabled;}).map(function(t){
+    return '<div class="toolrow"><div class="ic" aria-hidden="true">' + esc(t.icon) + '</div>' +
+      '<div><b>' + esc(t.name) + '</b><span>' + esc(t.desc_uk) + '</span></div>' +
+      '<div class="ok">✅ підключено</div></div>';
+  }).join("");
+  document.querySelectorAll('#agents-grid a[href^="https://t.me/"]').forEach(function(a){
+    a.addEventListener("click", function(ev){
+      if (!tg || !tg.openTelegramLink) return;
+      ev.preventDefault();
+      safe(function(){ tg.openTelegramLink(a.href); });
+    });
+  });
+}
+renderRegistry(REG_FALLBACK);
+safe(function(){
+  fetch("studio-registry.json", {cache:"no-cache"}).then(function(r){
+    return r.ok ? r.json() : null;
+  }).then(function(reg){ if (reg) renderRegistry(reg); }).catch(function(){});
+});
 // Demo progress: pauses on other tabs / hidden page / reduced motion.
-var stages = [[20,"Задача прийнята"],[45,"Монтажер ріже кадри"],[70,"Музикант підбирає трек"],[90,"Субтитри й озвучка"],[100,"✅ Готово — відео у тебе в боті"]];
+var stages = [[20,"🧠 Muse + 🪝 Сценарист: задача і хук"],[45,"🎬 Монтажер + 🎨 Креатор: кадри і дизайн"],[70,"🎵 Музикант: трек під ритм"],[90,"💬 Субтитрувальник: субтитри й озвучка"],[100,"🔍 Контролер перевірив — ✅ відео у тебе в боті"]];
 var bar = document.getElementById("bar"), pct = document.getElementById("pct"),
     stage = document.getElementById("stage"), prog = document.getElementById("progressbar");
 var stepEls = document.querySelectorAll(".steps span");

@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "note": "Add a new agent/tool = one entry here. enabled=true only when it really works; client sees enabled only. Copy this file to mini-app and push both to GitHub.",
+ "agents": [
+  {
+   "id": "muse",
+   "icon": "🧠",
+   "name_uk": "Muse",
+   "name_en": "Muse",
+   "role_uk": "Керує студією, приймає задачу і веде її до результату",
+   "role_en": "Runs the studio, takes your task and drives it to the result",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "claude",
+   "icon": "🤖",
+   "name_uk": "Claude",
+   "name_en": "Claude",
+   "role_uk": "Стратегія, сценарії, перевірка ідей і сумнівних оплат",
+   "role_en": "Strategy, scripts, idea checks",
+   "action": "menu_chat",
+   "enabled": true
+  },
+  {
+   "id": "editor",
+   "icon": "🎬",
+   "name_uk": "Монтажер",
+   "name_en": "Editor",
+   "role_uk": "Ріже кадри, темп, формат 9:16, максимальна якість",
+   "role_en": "Cuts footage, pacing, 9:16, max quality",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "subtitles",
+   "icon": "💬",
+   "name_uk": "Субтитрувальник",
+   "name_en": "Subtitler",
+   "role_uk": "Субтитри слово за словом під голос",
+   "role_en": "Word-by-word subtitles synced to voice",
+   "action": "tool_subtitles",
+   "enabled": true
+  },
+  {
+   "id": "hook",
+   "icon": "🪝",
+   "name_uk": "Сценарист",
+   "name_en": "Scriptwriter",
+   "role_uk": "Хук перших секунд, сценарій, підпис",
+   "role_en": "First-seconds hook, script, caption",
+   "action": "tool_hook",
+   "enabled": true
+  },
+  {
+   "id": "creator",
+   "icon": "🎨",
+   "name_uk": "Креатор",
+   "name_en": "Creator",
+   "role_uk": "Ідеї, обкладинки, дизайн у Canva, картинки",
+   "role_en": "Ideas, covers, Canva design, images",
+   "action": "tool_image",
+   "enabled": true
+  },
+  {
+   "id": "music",
+   "icon": "🎵",
+   "name_uk": "Музикант",
+   "name_en": "Musician",
+   "role_uk": "Трендова музика під настрій і ритм",
+   "role_en": "Trending music matched to mood and rhythm",
+   "action": "menu_video",
+   "enabled": true
+  },
+  {
+   "id": "qa",
+   "icon": "🔍",
+   "name_uk": "Контролер",
+   "name_en": "QA Controller",
+   "role_uk": "Перевіряє якість, помилки і готовий результат",
+   "role_en": "Checks quality, errors and the final result",
+   "action": "menu_features",
+   "enabled": true
+  },
+  {
+   "id": "reply",
+   "icon": "✉️",
+   "name_uk": "Відповідач",
+   "name_en": "Responder",
+   "role_uk": "Відповіді клієнтам, підтримка, доставка результату",
+   "role_en": "Client replies, support, result delivery",
+   "action": "menu_support",
+   "enabled": true
+  },
+  {
+   "id": "security",
+   "icon": "🛡",
+   "name_uk": "Охоронець",
+   "name_en": "Guardian",
+   "role_uk": "Безпека оплат, антиспам, захист від фейків",
+   "role_en": "Payment safety, anti-spam, fake protection",
+   "action": "menu_support",
+   "enabled": true
+  }
+ ],
+ "tools": [
+  {
+   "id": "canva",
+   "icon": "🎨",
+   "name": "Canva",
+   "desc_uk": "Дизайн, обкладинки, шаблони",
+   "desc_en": "Design, covers, templates",
+   "enabled": true
+  },
+  {
+   "id": "runway",
+   "icon": "🎥",
+   "name": "Runway",
+   "desc_uk": "Генерація й редагування відео",
+   "desc_en": "Video generation and editing",
+   "enabled": true
+  },
+  {
+   "id": "flux",
+   "icon": "🖼",
+   "name": "FLUX",
+   "desc_uk": "AI-картинки за описом",
+   "desc_en": "AI images from a description",
+   "enabled": true
+  },
+  {
+   "id": "krea",
+   "icon": "✨",
+   "name": "Krea",
+   "desc_uk": "Генерація картинок і відео",
+   "desc_en": "Image and video generation",
+   "enabled": true
+  },
+  {
+   "id": "elevenlabs",
+   "icon": "🎙",
+   "name": "ElevenLabs",
+   "desc_uk": "Красива озвучка без робота",
+   "desc_en": "Human-like voiceover",
+   "enabled": true
+  },
+  {
+   "id": "deepl",
+   "icon": "🌍",
+   "name": "DeepL",
+   "desc_uk": "Переклад текстів і відео",
+   "desc_en": "Text and video translation",
+   "enabled": true
+  },
+  {
+   "id": "tella",
+   "icon": "🎞",
+   "name": "Tella",
+   "desc_uk": "Субтитри і монтаж розмовних відео",
+   "desc_en": "Captions and talking-video editing",
+   "enabled": true
+  },
+  {
+   "id": "anthropic",
+   "icon": "🤖",
+   "name": "Anthropic Claude",
+   "desc_uk": "Сценарії, стратегія, чат",
+   "desc_en": "Scripts, strategy, chat",
+   "enabled": true
+  },
+  {
+   "id": "giphy",
+   "icon": "😂",
+   "name": "GIPHY",
+   "desc_uk": "Меми і GIF-вставки",
+   "desc_en": "Memes and GIF inserts",
+   "enabled": false
+  }
+ ]
+}
