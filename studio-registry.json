@@ -101,6 +101,16 @@
    "role_en": "Payment safety, anti-spam, fake protection",
    "action": "menu_support",
    "enabled": true
+  },
+  {
+   "id": "accountant",
+   "icon": "🧾",
+   "name_uk": "Кваліфікований бухгалтер",
+   "name_en": "Qualified Accountant",
+   "role_uk": "Місячні звіти магазину PDF/CSV, дохід, продажі, знижки, загальні податкові рекомендації. Не замінює реального бухгалтера",
+   "role_en": "Monthly shop reports PDF/CSV, revenue, sales, discounts, general tax guidance. Does not replace a real accountant",
+   "action": "chan_accounting",
+   "enabled": true
   }
  ],
  "tools": [
