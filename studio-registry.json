@@ -111,6 +111,66 @@
    "role_en": "Monthly shop reports PDF/CSV, revenue, sales, discounts, general tax guidance. Does not replace a real accountant",
    "action": "chan_accounting",
    "enabled": true
+  },
+  {
+   "id": "advertiser",
+   "icon": "📣",
+   "name_uk": "Рекламник",
+   "name_en": "Advertiser",
+   "role_uk": "Реклама магазину і студії: пости, сторіз, промокоди, A/B-варіанти",
+   "role_en": "Shop and studio advertising: posts, stories, promo codes, A/B variants",
+   "tasks_uk": "Задачі: рекламні пости у твій канал, тексти сторіз, промокоди, реферальне посилання, статистика переходів і замовлень. Чужим каналам не спамить.",
+   "tasks_en": "Tasks: ad posts for your channel, story copy, promo codes, referral link, click and order statistics. No spam to other channels.",
+   "action": "chan_promo",
+   "enabled": true
+  },
+  {
+   "id": "sales",
+   "icon": "🛍",
+   "name_uk": "Продавець",
+   "name_en": "Sales Agent",
+   "role_uk": "Продажі в магазині: товари, меню, кошик, броні, замовлення покупців",
+   "role_en": "Shop sales: products, menu, cart, reservations, buyer orders",
+   "tasks_uk": "Задачі: додавати товари фото+ціна, варіанти постів, чесні знижки за правилом власника, кнопки Купити/Забронювати, сповіщення про замовлення.",
+   "tasks_en": "Tasks: add products by photo+price, post variants, honest discounts by owner rules, Buy/Reserve buttons, order alerts.",
+   "action": "menu_channel",
+   "enabled": true
+  },
+  {
+   "id": "market_analyst",
+   "icon": "📊",
+   "name_uk": "Аналітик ринку",
+   "name_en": "Market Analyst",
+   "role_uk": "Ціни ринку, конкуренти, тренди і висновки тільки з джерелами",
+   "role_en": "Market prices, competitors, trends and source-backed conclusions",
+   "tasks_uk": "Задачі: медіана цін подібних товарів із джерелами, рекомендована ціна не нижче мінімуму власника, тренди ніші, аналіз конкурентів.",
+   "tasks_en": "Tasks: median prices of similar products with sources, recommended price never below the owner minimum, niche trends, competitor analysis.",
+   "action": "menu_channel",
+   "enabled": true
+  },
+  {
+   "id": "designer",
+   "icon": "🖌",
+   "name_uk": "Дизайнер",
+   "name_en": "Designer",
+   "role_uk": "Візуальний стиль, обкладинки, банери, картинки в Canva і FLUX",
+   "role_en": "Visual style, covers, banners, images in Canva and FLUX",
+   "tasks_uk": "Задачі: обкладинки відео, банери магазину, картинки товарів, єдиний стиль каналу і застосунку.",
+   "tasks_en": "Tasks: video covers, shop banners, product images, consistent channel and app style.",
+   "action": "tool_image",
+   "enabled": true
+  },
+  {
+   "id": "copywriter",
+   "icon": "✍️",
+   "name_uk": "Копірайтер",
+   "name_en": "Copywriter",
+   "role_uk": "Тексти, що продають: описи товарів, пости, заголовки, підписи",
+   "role_en": "Copy that sells: product descriptions, posts, headlines, captions",
+   "tasks_uk": "Задачі: описи товарів за фото, рекламні тексти, хуки і заголовки, підписи до відео, редактура без вигаданих фактів.",
+   "tasks_en": "Tasks: product descriptions from photos, ad copy, hooks and headlines, video captions, editing without invented facts.",
+   "action": "tool_hook",
+   "enabled": true
   }
  ],
  "tools": [
