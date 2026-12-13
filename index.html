@@ -2,7 +2,10 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео за тебе прямо в Telegram. Перші 3 відео безкоштовно.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
 <title>Odesit AI Studio</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -37,6 +40,19 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,18,32,.96);border-
 nav button{background:none;border:0;color:#8fa3c7;font-size:12px;font-family:inherit;cursor:pointer;padding:4px 8px}
 nav button.on{color:#fff;font-weight:700}
 nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+
+a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+nav button{min-height:48px;min-width:64px}
+@media (max-width:430px){
+  .plans{grid-template-columns:1fr}
+  .plan{text-align:left;padding:14px 16px}
+  .plan ul{display:flex;flex-wrap:wrap;gap:4px 14px}
+  .logo{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bar i{transition:none}
+  .card:active,.hero:active,.plan:active,.free:active{transform:none}
+}
 </style>
 </head>
 <body>
@@ -52,15 +68,15 @@ nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
   </a>
 
   <div class="grid">
-    <a class="card" href="https://t.me/OdesitStudioBot?start=example"><div class="ic">▶️</div><b>Пробне відео</b><span>Щоразу нове, генерується при натисканні</span></a>
-    <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic">🖼</div><b>Картинка</b><span>AI-генерація за описом</span></a>
-    <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic">💬</div><b>Субтитри</b><span>Українською, слово за словом</span></a>
-    <a class="card" href="https://t.me/OdesitStudioBot?start=tools"><div class="ic">🎙</div><b>Озвучка</b><span>Красивий голос без робота</span></a>
+    <a class="card" href="https://t.me/OdesitStudioBot?start=example"><div class="ic" aria-hidden="true">▶️</div><b>Пробне відео</b><span>Щоразу нове, генерується при натисканні</span></a>
+    <a class="card" href="https://t.me/OdesitStudioBot?start=image"><div class="ic" aria-hidden="true">🖼</div><b>Картинка</b><span>AI-генерація за описом</span></a>
+    <a class="card" href="https://t.me/OdesitStudioBot?start=subtitles"><div class="ic" aria-hidden="true">💬</div><b>Субтитри</b><span>Українською, слово за словом</span></a>
+    <a class="card" href="https://t.me/OdesitStudioBot?start=voiceover"><div class="ic" aria-hidden="true">🎙</div><b>Озвучка</b><span>Красивий голос без робота</span></a>
   </div>
 
   <div class="progress">
-    <div class="row"><span>Як працює студія</span><span id="pct">0%</span></div>
-    <div class="bar"><i id="bar"></i></div>
+    <div class="row"><span>Як працює студія (приклад)</span><span id="pct">0%</span></div>
+    <div class="bar" role="progressbar" aria-label="Приклад прогресу монтажу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar"><i id="bar"></i></div>
     <p id="stage">Ти даєш задачу → агенти монтують → готове відео з музикою у тебе</p>
   </div>
 
@@ -72,14 +88,14 @@ nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
   <div class="logo">💎 Тарифи</div>
   <div class="sub">Перші 3 відео безкоштовно, далі — підписка на 30 днів</div>
   <div class="plans">
-    <a class="plan" href="https://t.me/OdesitStudioBot?start=pay"><b>⭐ $10</b><span>Стандарт</span>
+    <a class="plan" href="https://t.me/OdesitStudioBot?start=pay_standard"><b>⭐ $10</b><span>Стандарт</span>
       <ul><li>10 відео</li><li>40 фото</li><li>200 повідомлень</li><li>40 хв голосових</li></ul></a>
-    <a class="plan hot" href="https://t.me/OdesitStudioBot?start=pay"><b>🚀 $30</b><span>Про</span>
+    <a class="plan hot" href="https://t.me/OdesitStudioBot?start=pay_pro"><b>🚀 $30</b><span>Про</span>
       <ul><li>30 відео</li><li>120 фото</li><li>600 повідомлень</li><li>120 хв голосових</li></ul></a>
-    <a class="plan" href="https://t.me/OdesitStudioBot?start=pay"><b>💎 $100</b><span>Преміум</span>
+    <a class="plan" href="https://t.me/OdesitStudioBot?start=pay_premium"><b>💎 $100</b><span>Преміум</span>
       <ul><li>100 відео</li><li>400 фото</li><li>2000 повідомлень</li><li>400 хв голосових</li></ul></a>
   </div>
-  <a class="free" href="https://t.me/OdesitStudioBot?start=pay">💎 Купити Преміум від $10</a>
+  <a class="free" href="https://t.me/OdesitStudioBot?start=pay">💎 Обрати тариф від $10</a>
   <div class="note">Оплата Revolut / PayPal / Monobank у боті. Код активації приходить у Telegram і вводиться один раз.</div>
 </section>
 
@@ -107,37 +123,103 @@ nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 
 </div>
 
-<nav>
-  <button class="on" data-page="home"><i>🏠</i>Головна</button>
-  <button data-page="plans"><i>💎</i>Тарифи</button>
-  <button data-page="balance"><i>📊</i>Баланс</button>
-  <button data-page="help"><i>🛠</i>Допомога</button>
+<nav aria-label="Розділи застосунку">
+  <button type="button" class="on" data-page="home" aria-current="page"><i aria-hidden="true">🏠</i>Головна</button>
+  <button type="button" data-page="plans"><i aria-hidden="true">💎</i>Тарифи</button>
+  <button type="button" data-page="balance"><i aria-hidden="true">📊</i>Баланс</button>
+  <button type="button" data-page="help"><i aria-hidden="true">🛠</i>Допомога</button>
 </nav>
 
 <script>
+(function(){
+"use strict";
 var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-document.querySelectorAll('nav button').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});
-    btn.classList.add('on');
-    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
-    document.getElementById('page-' + btn.dataset.page).classList.add('active');
-    window.scrollTo(0,0);
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+function safe(fn){ try{ fn(); }catch(e){} }
+if (tg) {
+  safe(function(){ tg.ready(); });
+  safe(function(){ tg.expand(); });
+  safe(function(){ tg.setHeaderColor("#0b1220"); });
+  safe(function(){ tg.setBackgroundColor("#0b1220"); });
+  safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
+}
+var PAGES = ["home","plans","balance","help"];
+var current = "home";
+function showPage(name, push){
+  if (PAGES.indexOf(name) === -1) name = "home";
+  current = name;
+  document.querySelectorAll("nav button").forEach(function(b){
+    var on = b.dataset.page === name;
+    b.classList.toggle("on", on);
+    if (on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".page").forEach(function(p){
+    p.classList.toggle("active", p.id === "page-" + name);
+  });
+  window.scrollTo(0,0);
+  if (push) safe(function(){ history.replaceState(null,"","#"+name); });
+  if (tg && tg.BackButton) safe(function(){
+    if (name === "home") tg.BackButton.hide(); else tg.BackButton.show();
+  });
+}
+document.querySelectorAll("nav button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    showPage(btn.dataset.page, true);
+    if (tg && tg.HapticFeedback) safe(function(){ tg.HapticFeedback.impactOccurred("light"); });
   });
 });
-// Demo progress animation: how a generation looks in the bot.
-var stages = [[20,'Задача прийнята'],[45,'Монтажер ріже кадри'],[70,'Музикант підбирає трек'],[90,'Субтитри й озвучка'],[100,'✅ Готово — відео у тебе в боті']];
-var i = 0;
-function tick(){
-  if (i >= stages.length) { setTimeout(function(){ i = 0; tick(); }, 3500); return; }
-  document.getElementById('bar').style.width = stages[i][0] + '%';
-  document.getElementById('pct').textContent = stages[i][0] + '%';
-  document.getElementById('stage').textContent = stages[i][1];
-  i++; setTimeout(tick, 1100);
+if (tg && tg.BackButton) safe(function(){
+  tg.BackButton.onClick(function(){ showPage("home", true); });
+});
+// Deep link to a tab: #plans / ?page=plans / Telegram startapp=plans
+var startPage = "";
+safe(function(){
+  var q = new URLSearchParams(location.search).get("page") || "";
+  var sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
+  startPage = q || sp || (location.hash || "").replace("#","");
+});
+if (startPage) showPage(startPage, false);
+window.addEventListener("hashchange", function(){
+  showPage((location.hash || "").replace("#","") || "home", false);
+});
+// Bot links: inside Telegram use openTelegramLink (plain navigation can
+// strand the WebView on t.me); in a normal browser keep the anchor.
+var linkBusy = false;
+document.querySelectorAll('a[href^="https://t.me/"]').forEach(function(a){
+  a.addEventListener("click", function(ev){
+    if (!tg || !tg.openTelegramLink) return;
+    ev.preventDefault();
+    if (linkBusy) return;
+    linkBusy = true;
+    setTimeout(function(){ linkBusy = false; }, 1500);
+    safe(function(){ tg.openTelegramLink(a.href); });
+  });
+});
+// Demo progress: pauses on other tabs / hidden page / reduced motion.
+var stages = [[20,"Задача прийнята"],[45,"Монтажер ріже кадри"],[70,"Музикант підбирає трек"],[90,"Субтитри й озвучка"],[100,"✅ Готово — відео у тебе в боті"]];
+var bar = document.getElementById("bar"), pct = document.getElementById("pct"),
+    stage = document.getElementById("stage"), prog = document.getElementById("progressbar");
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var i = 0, timer = null;
+function render(){
+  var v = stages[Math.min(i, stages.length - 1)];
+  if (bar) bar.style.width = v[0] + "%";
+  if (pct) pct.textContent = v[0] + "%";
+  if (stage) stage.textContent = v[1];
+  if (prog) prog.setAttribute("aria-valuenow", String(v[0]));
 }
-tick();
+function tick(){
+  timer = null;
+  if (document.hidden || current !== "home") { timer = setTimeout(tick, 800); return; }
+  render();
+  if (i >= stages.length - 1) {
+    timer = setTimeout(function(){ i = 0; tick(); }, 3500);
+  } else {
+    i++; timer = setTimeout(tick, 1100);
+  }
+}
+if (reduced) { i = stages.length - 1; render(); }
+else tick();
+})();
 </script>
 </body>
 </html>
