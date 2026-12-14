@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео, веде твій Telegram-канал. Відео доступні за тарифами від $10.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#050505">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -270,6 +270,16 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 #folder-search-results a{display:block;padding:12px 14px;margin:8px 0;border:1px solid rgba(212,175,55,.35);border-radius:14px;color:#f5ecd2;text-decoration:none;background:rgba(20,18,12,.92)}
 #folder-search-results small{opacity:.75;display:block;margin-top:2px}
 </style>
+
+<style>
+.inapp{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px;margin:12px 0}
+.inapp h3{margin:0 0 8px}.inapp p{opacity:.85}
+.inapp form{display:grid;gap:8px}.inapp input,.inapp select,.inapp textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.inapp button{padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#d4af37,#f3d97b);color:#171205;font-weight:700;font:inherit;cursor:pointer}
+.inapp .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inapp .prof{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;margin:8px 0}
+.inapp .st{font-size:.85em;opacity:.8}.inapp .msg{min-height:1.2em}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -372,6 +382,20 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
   <div class="note">Канал — тільки в Преміум $100. Підписка закінчилась — постинг сам зупиняється.</div>
   </div>
   <div class="msec" id="sec-content"><h2>🎬 Контент</h2>
+<div class="inapp" id="inapp-video">
+<h3>🎬 Замовити монтаж — прямо в застосунку</h3>
+<p>Опиши задачу тут, заявка і статус будуть у застосунку. Сам файл відео поки передається боту (великі файли потребують сервера) — чесно позначено нижче.</p>
+<form data-video-request>
+<textarea name="text" rows="3" required placeholder="Що змонтувати: стиль, субтитри, довжина, музика тільки якщо назвеш яку"></textarea>
+<button type="submit">🎬 Надіслати заявку</button></form>
+<p class="msg" data-msg="video"></p>
+</div>
+<div class="inapp" id="inapp-my">
+<h3>📨 Мої заявки і статуси</h3>
+<button type="button" data-my-refresh>↻ Оновити статуси</button>
+<div data-my-list><p class="st">Натисни «Оновити статуси».</p></div>
+</div>
+
 <a class="free" href="https://t.me/OdesitStudioBot?start=video">🎬 Надіслати відео на монтаж</a>
   <div class="grid">
     <a class="card" href="https://t.me/OdesitStudioBot?start=video"><div class="ic" aria-hidden="true">🎬</div><b>Монтаж відео</b><span>Повний пакет 9:16; музика тільки якщо попросиш і назвеш яку</span></a>
@@ -394,6 +418,27 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 </div>
   </div>
   <div class="msec teachers-theme" id="sec-teachers">
+<div class="inapp" id="inapp-teacher">
+<h3>🎓 Вчителі — прямо в застосунку</h3>
+<p>Без переходу в бот: каталог, пошук, заявка і реєстрація тут. Статуси оновлюються в застосунку (можлива затримка до хвилини).</p>
+<form data-catalog="teacher"><div class="row">
+<input name="city" placeholder="Місто">
+<input name="topic" placeholder="Предмет">
+</div><button type="submit">🔎 Знайти</button></form>
+<div data-catalog-list="teacher"></div>
+<details><summary><b>📝 Зареєструватися / оновити профіль</b></summary>
+<form data-register="teacher">
+<input name="name" required placeholder="Ім'я">
+<input name="topic" required placeholder="Предмет">
+<div class="row"><input name="city" placeholder="Місто"><input name="country" placeholder="Країна"></div>
+<input name="price" placeholder="Ціна (урок / година)">
+<textarea name="about" rows="2" placeholder="Про себе коротко"></textarea>
+<input name="pay_link" placeholder="Посилання оплати https:// (необов'язково)">
+<input name="lesson_link" placeholder="Посилання відеоуроку https://t.me/... (необов'язково)">
+<button type="submit">💾 Зберегти профіль</button></form></details>
+<p class="msg" data-msg="teacher"></p>
+</div>
+
 <h1 class="pagetitle">🎓 Вчителі всіх предметів</h1>
 <div class="sub">Помічник вчителя й ментора будь-якого предмета — мови, математика, програмування, музика, дизайн, бізнес, спорт, кулінарія: учні 1-на-1 і малі групи прямо в Telegram. Для учнів усе безкоштовно — платить тільки вчитель за Premium.</div>
 <div class="panel tutor-onboard"><h3>👩‍🏫 Як це працює для вчителя</h3>
@@ -570,6 +615,27 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 <a class="free" href="https://t.me/OdesitStudioBot?start=teacher_home">🎓 Відкрити кабінет вчителя у боті</a>
   </div>
   <div class="msec" id="sec-masters"><h2>🔧 Майстри</h2>
+<div class="inapp" id="inapp-master">
+<h3>🔧 Майстри — прямо в застосунку</h3>
+<p>Без переходу в бот: каталог, пошук, заявка і реєстрація тут. Статуси оновлюються в застосунку (можлива затримка до хвилини).</p>
+<form data-catalog="master"><div class="row">
+<input name="city" placeholder="Місто">
+<input name="topic" placeholder="Категорія (сантехнік, електрик…)">
+</div><button type="submit">🔎 Знайти</button></form>
+<div data-catalog-list="master"></div>
+<details><summary><b>📝 Зареєструватися / оновити профіль</b></summary>
+<form data-register="master">
+<input name="name" required placeholder="Ім'я">
+<input name="topic" required placeholder="Категорія (сантехнік, електрик…)">
+<div class="row"><input name="city" placeholder="Місто"><input name="country" placeholder="Країна"></div>
+<input name="price" placeholder="Ціна (урок / година)">
+<textarea name="about" rows="2" placeholder="Про себе коротко"></textarea>
+<input name="pay_link" placeholder="Посилання оплати https:// (необов'язково)">
+
+<button type="submit">💾 Зберегти профіль</button></form></details>
+<p class="msg" data-msg="master"></p>
+</div>
+
 <div class="panel"><h3>🔧 Майстри ремонту поруч</h3>
 <p>Крок 1 — обери своє місто, і побачиш тільки майстрів цього міста: ціна, рейтинг, фото. Крок 2 — категорія і заявка обраному майстру. Якщо у базі міста поки порожньо, пошук покаже зовнішніх майстрів і фірми в інтернеті картками з посиланнями. Для клієнта безкоштовно.</p>
 <div class="chips"><span class="chip">📍 Моє місто</span><span class="chip">🚰 Сантехнік</span><span class="chip">⚡ Електрик</span><span class="chip">🛠 Ремонт</span><span class="chip">🧹 Прибирання</span><span class="chip">🚚 Переїзд</span><span class="chip">🚗 Автомайстер</span><span class="chip">✨ Інше</span></div>
@@ -1308,6 +1374,100 @@ function tick(){
 }
 if (reduced) { i = stages.length - 1; render(); }
 else tick();
+})();
+</script>
+
+<script>
+(function(){
+ var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+ var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+ function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+ function msg(kind,t){var e=document.querySelector('[data-msg="'+kind+'"]');if(e)e.textContent=t;}
+ function call(payload){
+   if(!tg||!tg.initData)return Promise.reject(new Error("Відкрий застосунок у Telegram, щоб дії працювали від твого імені."));
+   payload.initData=tg.initData;
+   return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||("HTTP "+r.status));return j;});});
+ }
+ function profCard(kind,p){
+   var pay=p.pay_link?'<p><a href="'+esc(p.pay_link)+'" target="_blank" rel="noopener">💳 Оплатити напряму</a></p>':"";
+   var lesson=p.lesson_link?'<p><a href="'+esc(p.lesson_link)+'" target="_blank" rel="noopener">📹 Відеоурок</a></p>':"";
+   return '<div class="prof"><b>'+esc(p.name)+'</b> · '+esc(p.topic)+
+     '<div class="st">'+esc([p.city,p.country,p.price].filter(Boolean).join(" · "))+'</div>'+
+     (p.about?'<p>'+esc(p.about)+'</p>':"")+pay+lesson+
+     '<form data-request="'+kind+'" data-target="'+esc(p.id)+'">'+
+     '<textarea name="text" rows="2" required placeholder="Твоя заявка"></textarea>'+
+     '<div class="row"><button type="submit">📨 Подати заявку</button>'+
+     '<button type="button" data-claim="'+kind+'" data-target="'+esc(p.id)+'">✅ Я оплатив</button></div></form></div>';
+ }
+ document.querySelectorAll("[data-catalog]").forEach(function(f){
+   f.addEventListener("submit",function(ev){ev.preventDefault();
+     var kind=f.getAttribute("data-catalog"),d=new FormData(f);
+     var list=document.querySelector('[data-catalog-list="'+kind+'"]');
+     list.innerHTML='<p class="st">Шукаю…</p>';
+     call({action:"catalog",kind:kind,city:d.get("city"),topic:d.get("topic")}).then(function(j){
+       list.innerHTML=j.profiles.length?j.profiles.map(function(p){return profCard(kind,p);}).join("")
+         :'<p class="st">Поки порожньо — чесно, без вигаданих карток. Зареєструйся першим нижче.</p>';
+       bindRequests(list);
+     }).catch(function(e){list.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
+   });
+ });
+ function bindRequests(root){
+   root.querySelectorAll("[data-request]").forEach(function(f){
+     f.addEventListener("submit",function(ev){ev.preventDefault();
+       var kind=f.getAttribute("data-request");
+       call({action:"request",kind:kind,target_id:f.getAttribute("data-target"),text:new FormData(f).get("text")})
+         .then(function(){msg(kind,"✅ Заявку надіслано. Статус — у «Мої заявки і статуси».");f.reset();})
+         .catch(function(e){msg(kind,"⚠️ "+e.message);});
+     });
+   });
+   root.querySelectorAll("[data-claim]").forEach(function(b){
+     b.addEventListener("click",function(){
+       var kind=b.getAttribute("data-claim");
+       call({action:"request",kind:kind,target_id:b.getAttribute("data-target"),claim:true,text:"Я оплатив — підтверди, будь ласка."})
+         .then(function(){msg(kind,"✅ Позначено «Я оплатив». Власник профілю підтвердить у своїх заявках.");})
+         .catch(function(e){msg(kind,"⚠️ "+e.message);});
+     });
+   });
+ }
+ document.querySelectorAll("[data-register]").forEach(function(f){
+   f.addEventListener("submit",function(ev){ev.preventDefault();
+     var kind=f.getAttribute("data-register"),d=new FormData(f),o={action:"register",kind:kind};
+     ["name","topic","city","country","price","about","pay_link","lesson_link"].forEach(function(k){o[k]=d.get(k)||"";});
+     call(o).then(function(){msg(kind,"✅ Профіль збережено і видно в каталозі застосунку.");})
+       .catch(function(e){msg(kind,"⚠️ "+e.message);});
+   });
+ });
+ var vf=document.querySelector("[data-video-request]");
+ if(vf)vf.addEventListener("submit",function(ev){ev.preventDefault();
+   call({action:"request",kind:"video",text:new FormData(vf).get("text")})
+     .then(function(){msg("video","✅ Заявку на монтаж прийнято. Статус нижче у «Мої заявки».");vf.reset();refreshMy();})
+     .catch(function(e){msg("video","⚠️ "+e.message);});
+ });
+ var ST={new:"🆕 Нова",accepted:"✅ Прийнята",declined:"❌ Відхилена",done:"🏁 Виконана",cancelled:"🚫 Скасована"};
+ function reqLine(r,inbox){
+   var btns="";
+   if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+r.id+'" data-st="declined">Відхилити</button>';
+   if(inbox&&r.status==="accepted")btns=' <button type="button" data-set="'+r.id+'" data-st="done">Виконано</button>';
+   if(!inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="cancelled">Скасувати</button>';
+   return '<div class="prof"><b>'+esc(r.target_name||r.kind)+'</b> · '+(ST[r.status]||esc(r.status))+
+     (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p><div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
+ }
+ function refreshMy(){
+   var box=document.querySelector("[data-my-list]");if(!box)return;
+   box.innerHTML='<p class="st">Оновлюю…</p>';
+   call({action:"my"}).then(function(j){
+     var html="<h4>Мої заявки</h4>"+(j.mine.length?j.mine.map(function(r){return reqLine(r,false);}).join(""):'<p class="st">Ще немає.</p>');
+     html+="<h4>Заявки мені</h4>"+(j.inbox.length?j.inbox.map(function(r){return reqLine(r,true);}).join(""):'<p class="st">Ще немає.</p>');
+     box.innerHTML=html;
+     box.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){
+       call({action:"set_status",request_id:b.getAttribute("data-set"),status:b.getAttribute("data-st")})
+         .then(refreshMy).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
+     });});
+   }).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
+ }
+ var rb=document.querySelector("[data-my-refresh]");
+ if(rb)rb.addEventListener("click",refreshMy);
 })();
 </script>
 </body>
