@@ -776,7 +776,7 @@ if (tg) {
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","profile"];
-var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage/functions",channelshop:"manage/channel",home_smart:"manage/content"};
+var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage/functions",channelshop:"manage/channel",home_smart:"manage/content"};
 var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
@@ -827,7 +827,7 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 
 // Folders: manage page grouped into category folders, search across functions.
 var FOLDER_SECTIONS={video:["content"],teachers:["teachers"],masters:["masters"],auto:["auto"],channel:["channel"]};
-var SECTION_FOLDER={content:"video",teachers:"teachers",masters:"masters",auto:"auto",channel:"channel",functions:"tools"};
+var SECTION_FOLDER={video:"video",content:"video",teachers:"teachers",masters:"masters",auto:"auto",channel:"channel",functions:"tools"};
 function openFolder(folder){
   var secs=FOLDER_SECTIONS[folder]||[];
   document.body.dataset.folder=folder;
@@ -863,7 +863,7 @@ if(fs&&fr){
     });
     if(q.length<2){ fr.style.display="none"; fr.innerHTML=""; return; }
     var hits=items.filter(function(i){return i.t.toLowerCase().indexOf(q)>-1;}).slice(0,8);
-    fr.innerHTML=hits.map(function(i){return '<a href="'+i.href+'">'+i.t.replace(/</g,"&lt;")+'<small>Відкрити в боті</small></a>';}).join("");
+    fr.innerHTML=hits.map(function(i){return '<a href="'+i.href+'">'+i.t.replace(/</g,"&lt;")+'<small>Відкрити</small></a>';}).join("");
     fr.style.display=hits.length?"block":"none";
   });
 }
@@ -875,7 +875,12 @@ safe(function(){
 });
 if (startPage) showPage(startPage, false);
 window.addEventListener("hashchange", function(){
-  showPage((location.hash || "").replace("#","") || "home", false);
+  var h=(location.hash || "").replace("#","");
+  var el=h&&document.getElementById(h);
+  if(el && h.indexOf("/")<0 && PAGES.indexOf(h)<0 && !ALIAS[h]){
+    el.scrollIntoView({behavior:"smooth",block:"start"}); return;
+  }
+  showPage(h || "home", false);
 });
 // Bot links: inside Telegram use openTelegramLink (plain navigation can
 // strand the WebView on t.me); in a normal browser keep the anchor.
@@ -1303,7 +1308,7 @@ else tick();
  }
  function profCard(kind,p){
    var pay=p.pay_link?'<p><a href="'+esc(p.pay_link)+'" target="_blank" rel="noopener">💳 Оплатити напряму</a></p>':"";
-   var lesson=p.lesson_link?'<p><a href="'+esc(p.lesson_link)+'" target="_blank" rel="noopener">📹 Відеоурок</a></p>':"";
+   var lesson="";
    return '<div class="prof"><b>'+esc(p.name)+'</b> · '+esc(p.topic)+
      '<div class="st">'+esc([p.city,p.country,p.price].filter(Boolean).join(" · "))+'</div>'+
      (p.about?'<p>'+esc(p.about)+'</p>':"")+pay+lesson+
@@ -1350,11 +1355,13 @@ else tick();
        .catch(function(e){msg(kind,"⚠️ "+e.message);});
    });
  });
- var vf=document.querySelector("[data-video-request]");
- if(vf)vf.addEventListener("submit",function(ev){ev.preventDefault();
-   call({action:"request",kind:"video",text:new FormData(vf).get("text")})
-     .then(function(){msg("video","✅ Заявку на монтаж прийнято. Статус нижче у «Мої заявки».");vf.reset();refreshMy();})
-     .catch(function(e){msg("video","⚠️ "+e.message);});
+ document.querySelectorAll("[data-video-request]").forEach(function(vf){
+  vf.addEventListener("submit",function(ev){ev.preventDefault();
+   var kind=vf.getAttribute("data-kind")||"video";
+   call({action:"request",kind:kind,text:new FormData(vf).get("text")})
+     .then(function(){msg(kind,"✅ Заявку прийнято. Статус у «Мої заявки».");vf.reset();refreshMy();})
+     .catch(function(e){msg(kind,"⚠️ "+e.message);});
+  });
  });
  var ST={new:"🆕 Нова",accepted:"✅ Прийнята",declined:"❌ Відхилена",done:"🏁 Виконана",cancelled:"🚫 Скасована"};
  function reqLine(r,inbox){
