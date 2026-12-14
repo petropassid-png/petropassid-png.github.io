@@ -363,7 +363,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=16"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=17"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -493,7 +493,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <div class="msec" id="sec-content"><h2>🎬 Відео і монтаж</h2>
 <div class="inapp" id="inapp-video">
 <h3>🎬 Замовити монтаж — прямо в застосунку</h3>
-<p><b>Крок 1.</b> Прикріпи відео з телефона або встав посилання. <b>Крок 2.</b> Опиши задачу. <b>Крок 3.</b> Натисни «Надіслати на монтаж» — заявка і статус будуть тут, у застосунку.</p>
+<p><b>Крок 1.</b> Прикріпи відео з телефона. <b>Крок 2.</b> Опиши задачу. <b>Крок 3.</b> Натисни «Надіслати на монтаж» — заявка і статус будуть тут, у застосунку.</p>
 <style>
 #video-upload-form .attach-wrap{position:relative;display:block;width:100%;border-radius:16px;-webkit-tap-highlight-color:transparent}
 #video-upload-form .attach-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:18px;border:2px dashed rgba(242,201,76,.75);border-radius:16px;background:rgba(242,201,76,.10);color:#f6d365;font-size:18px;font-weight:800;text-align:center;pointer-events:none;transition:transform .12s ease,background .12s ease}
@@ -505,7 +505,6 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 #video-upload-form{max-width:100%;box-sizing:border-box}#video-upload-form #video-submit-btn{position:relative;z-index:5;touch-action:manipulation;width:100%;max-width:100%;box-sizing:border-box;position:relative;z-index:5;touch-action:manipulation;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
 #video-upload-form #video-submit-btn:active{transform:scale(.99)}
 #video-upload-form #video-submit-btn:disabled{opacity:.65}
-#video-upload-form video{width:100%;max-height:320px;border-radius:14px;margin-top:12px;background:#000;display:none}
 #video-upload-form .file-info{margin-top:8px;font-size:14px;opacity:.9;word-break:break-all}
 #video-upload-form .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #video-upload-form .opts label{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;cursor:pointer}
@@ -529,9 +528,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <div id="video-steps"><span id="vstep1" class="on">1 · 📎 Відео</span><span id="vstep2">2 · ✍️ Опис</span><span id="vstep3">3 · 🎬 Монтаж</span></div>
 <form id="video-upload-form" novalidate>
 <div class="attach-wrap" id="video-attach-wrap"><div class="attach-btn" aria-hidden="true">📎 Прикріпити відео</div><input id="video-file" name="video_file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" aria-label="📎 Прикріпити відео"></div>
-<video id="video-preview" controls playsinline></video>
 <div id="video-attached"><b>✅ Відео прикріплено</b><div class="file-info" id="video-file-info"></div></div>
-<input type="text" inputmode="url" autocomplete="off" name="video_link" placeholder="Або посилання на відео: YouTube / Google Drive / Instagram">
 <textarea name="text" rows="3" placeholder="Що змонтувати: про що ролик, довжина, музика тільки якщо назвеш яку"></textarea>
 <select name="style" aria-label="Стиль монтажу">
 <option>Стиль: динамічний, з хуком у перші секунди</option>
@@ -1257,7 +1254,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=16";
+ sc.src="i18n.js?v=17";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -2016,7 +2013,6 @@ form.addEventListener("submit",function(ev){
 var form=document.getElementById("video-upload-form");
 if(!form)return;
 var fileInput=document.getElementById("video-file"),
-    preview=document.getElementById("video-preview"),
     info=document.getElementById("video-file-info"),
     msgEl=document.querySelector('[data-msg="video"]'),
     next=document.getElementById("video-next"),
@@ -2193,7 +2189,6 @@ if(fileInput){
       duration="";
       if(objUrl){try{URL.revokeObjectURL(objUrl);}catch(e){}objUrl=null;}
       if(!f){
-        if(preview){preview.removeAttribute("src");preview.style.display="none";}
         if(info)info.textContent="";
         if(attached)attached.style.display="none";
         setStep(1);
@@ -2209,22 +2204,21 @@ if(fileInput){
       }else if(msgEl&&msgEl.getAttribute("data-error")){
         msgEl.textContent="";msgEl.removeAttribute("data-error");
       }
-      if(preview){
-        preview.onloadedmetadata=function(){
+      /* duration only, no visible player window (owner request) */
+      try{
+        objUrl=URL.createObjectURL(f);
+        var meta=document.createElement("video");
+        meta.preload="metadata";meta.muted=true;
+        meta.onloadedmetadata=function(){
           try{
-            if(preview.duration&&isFinite(preview.duration)){
-              duration=fmtDur(preview.duration);
+            if(meta.duration&&isFinite(meta.duration)){
+              duration=fmtDur(meta.duration);
               if(info)info.textContent=base+" · "+duration;
             }
           }catch(e){}
         };
-        try{
-          objUrl=URL.createObjectURL(f);
-          preview.src=objUrl;
-          preview.style.display="block";
-          try{preview.load();}catch(e){}
-        }catch(e){preview.style.display="none";}
-      }
+        meta.src=objUrl;
+      }catch(e){}
     }catch(e){
       showMsg("⚠️ Не вдалося прочитати файл: "+errText(e)+". Спробуй прикріпити відео ще раз.",true);
     }
@@ -2242,11 +2236,10 @@ function onSend(ev){
   haptic("impact","medium");
   try{
     var d=new FormData(form),
-        f=currentFile(),
-        link=String(getField(d,"video_link")||"").trim();
+        f=currentFile();
 
-    if(!f&&!link){
-      fail("⚠️ Спочатку натисни «📎 Прикріпити відео» або встав посилання на відео.");
+    if(!f){
+      fail("⚠️ Спочатку натисни «📎 Прикріпити відео».");
       pulseAttach();
       return;
     }
@@ -2271,18 +2264,13 @@ function onSend(ev){
     if(cover)opts.push("обкладинка");
     var text="🎬 ВІДЕО НА МОНТАЖ\n"
       +(f?("Файл: "+f.name+" ("+fmtSize(f.size)+(duration?", "+duration:"")+")\n"):"")
-      +(link?("Посилання на відео: "+link+"\n"):"")
       +(style?style+"\n":"")
       +"Опції: "+(opts.join(", ")||"без додаткових")+"\n"
       +"Задача: "+(task||"—");
 
     setStep(3);
 
-    if(f){
-      uploadFile(f,text,task,subs,voice,cover,style,lang);
-    }else{
-      sendLinkRequest(text);
-    }
+    uploadFile(f,text,task,subs,voice,cover,style,lang);
   }catch(e){
     fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
   }
@@ -2361,40 +2349,6 @@ function uploadFile(f,text,task,subs,voice,cover,style,lang){
   }catch(e){
     if(once())fail("⚠️ Не вдалося почати завантаження: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
   }
-}
-
-function sendLinkRequest(text){
-  setBtn("⏳ Надсилаю заявку…");
-  setProgress(30,"📨 Надсилаю заявку…");
-  showMsg("Надсилаю заявку…");
-  var status=0;
-  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({action:"request",kind:"video",initData:tg.initData,text:text})})
-   .then(function(r){
-     status=r.status;
-     return r.json().then(function(j){return j;},function(){return null;});
-   })
-   .then(function(j){
-     try{
-       if(status===401){fail("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Передати на монтаж» ще раз.");return;}
-       if(status===429){fail("⚠️ Забагато заявок за годину (ліміт). Зачекай трохи і спробуй ще раз.");return;}
-       if(status<200||status>=300||!j||j.ok===false){
-         var reason=(j&&j.error)?String(j.error):("код "+status);
-         fail("⚠️ Не вдалося надіслати заявку ("+reason+"). Натисни «Передати на монтаж» ще раз.");
-         return;
-       }
-       setProgress(100,"✅ Заявку прийнято");
-       haptic("notify","success");
-       showMsg("✅ Заявку на монтаж прийнято. Статус — у «Мої заявки і статуси» нижче.");
-       done(true);
-       goToMyRequests("<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Зараз відкрию «Мої заявки»: там файл в очікуванні, статус і готове відео для перегляду та скачування.");
-     }catch(e){
-       fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
-     }
-   })
-   ["catch"](function(e){
-     fail("⚠️ Не вдалося надіслати: "+errText(e)+". Перевір інтернет і натисни ще раз.");
-   });
 }
 
 form.addEventListener("submit",function(ev){
