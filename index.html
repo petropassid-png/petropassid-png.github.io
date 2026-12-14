@@ -279,38 +279,78 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 .inapp .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .inapp .prof{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;margin:8px 0}
 .inapp .st{font-size:.85em;opacity:.8}.inapp .msg{min-height:1.2em}
+
+/* Approved homepage 2026-12-14: scoped to Overview only. */
+#page-home .home-top{display:flex;align-items:center;gap:10px;margin:2px 0 0}
+#page-home .home-logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#f2c94c,#b97f10);box-shadow:0 6px 18px rgba(212,160,32,.35)}
+#page-home .home-logo svg{width:24px;height:24px}
+#page-home .home-brand{flex:1;min-width:0}
+#page-home .home-brand b{font-family:"Playfair Display",Georgia,serif;font-size:19px;letter-spacing:.2px;display:block;line-height:1.1;color:#f5efe2}
+#page-home .home-brand span{font-size:12px;color:#b9ad93;display:block;line-height:1.35;margin-top:2px}
+#page-home .home-lang{display:flex;flex:none;background:rgba(255,255,255,.06);border:1px solid rgba(242,201,76,.25);border-radius:999px;padding:3px;gap:2px}
+#page-home .home-lang button{font-family:inherit;font-style:normal;font-size:11.5px;font-weight:700;color:#cfc4a8;padding:5px 8px;border:0;border-radius:999px;background:transparent;cursor:pointer;min-height:30px}
+#page-home .home-lang button.on{background:linear-gradient(140deg,#f2c94c,#d9a41f);color:#241a02}
+#page-home .home-hero{margin-top:16px;border-radius:26px;padding:22px 20px 20px;color:#2a1e03;position:relative;overflow:hidden;display:block;text-decoration:none;background:linear-gradient(150deg,#f6d365 0%,#e3ac2e 55%,#c98f14 100%);box-shadow:0 16px 36px rgba(212,160,32,.28);transition:transform .15s}
+#page-home .home-hero:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.22);pointer-events:none}
+#page-home .home-hero:active,#page-home .home-card:active{transform:scale(.985)}
+#page-home .home-tag{display:inline-block;background:rgba(42,30,3,.85);color:#f6d365;font-size:11.5px;font-weight:800;letter-spacing:.6px;padding:5px 10px;border-radius:999px;text-transform:uppercase;position:relative;z-index:1}
+#page-home .home-hero h1{font-family:"Playfair Display",Georgia,serif;font-size:31px;line-height:1.14;margin:12px 0 8px;position:relative;z-index:1}
+#page-home .home-hero p{font-size:14.5px;line-height:1.45;color:#4a3808;position:relative;z-index:1;max-width:300px;margin:0}
+#page-home .home-cta{margin-top:16px;width:100%;border-radius:16px;background:#fffaf0;color:#7a5603;font-size:16.5px;font-weight:800;padding:15px;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:1;box-shadow:0 8px 20px rgba(90,60,0,.25);text-align:center}
+#page-home .home-cta svg{width:21px;height:21px;flex:none}
+#page-home .home-price{margin-top:10px;font-size:12.5px;font-weight:700;color:#5c450a;text-align:center;position:relative;z-index:1}
+#page-home .home-need{font-family:"Manrope",sans-serif;font-size:17px;font-weight:800;margin:22px 2px 12px;color:#f5efe2}
+#page-home .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#page-home .home-card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(242,201,76,.16);border-radius:20px;padding:15px 14px 13px;position:relative;display:block;color:#f5efe2;text-decoration:none;transition:transform .15s,border-color .15s}
+#page-home .home-card:hover{border-color:rgba(242,201,76,.38)}
+#page-home .home-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+#page-home .home-card .ic svg{width:22px;height:22px}
+#page-home .home-card b{font-size:15.5px;display:block;line-height:1.3}
+#page-home .home-card span.desc{font-size:12px;color:#b9ad93;line-height:1.35;display:block;margin-top:3px}
+#page-home .home-card .arr{position:absolute;top:13px;right:13px;color:#8a7d5c;font-size:15px}
+#page-home .home-card.wide{grid-column:1/-1;display:flex;align-items:center;gap:13px}
+#page-home .home-card.wide .ic{margin:0;flex:none}
+#page-home .home-card.wide .wide-copy{flex:1;min-width:0}
+#page-home .home-steps{margin-top:18px;display:flex;gap:9px}
+#page-home .home-step{flex:1;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:11px 10px;text-align:center}
+#page-home .home-step i{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 7px;border-radius:50%;background:linear-gradient(140deg,#f2c94c,#c98f14);color:#241a02;font-style:normal;font-weight:800;font-size:12.5px}
+#page-home .home-step p{font-size:11.5px;line-height:1.35;color:#d8cdb2;margin:0}
+@media(max-width:380px){#page-home .home-brand b{font-size:17px}#page-home .home-brand span{font-size:11px}#page-home .home-lang button{padding:5px 6px;font-size:11px}#page-home .home-hero h1{font-size:28px}}
+@media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <section class="page active" id="page-home">
-  <div class="topbar">
-    <div class="avatar" aria-hidden="true">🎬</div>
-    <div class="logo">Odesit AI Studio<small>Готовий монтаж з твого відео</small></div>
-    <a class="freepill" href="https://t.me/OdesitStudioBot?start=pay">💎 Відео від $10</a>
+  <div class="home-top">
+    <div class="home-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#241a02" stroke-width="2"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg></div>
+    <div class="home-brand"><b>Odesit AI Studio</b><span>Відео, уроки, майстри й авто — в одному місці</span></div>
+    <div class="home-lang" role="group" aria-label="Мова застосунку"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="ru">RU</button></div>
   </div>
-  <div class="langbar" role="group" aria-label="Мова застосунку"><span>🌍 Мова застосунку</span><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="ru">RU</button></div>
-  <a class="hero" href="#manage/video" data-goto="manage/video">
-    <span class="big" aria-hidden="true">🎬</span>
-    <b>Надішли відео — отримай готовий монтаж</b>
-    <span>Субтитри слово за словом, хук, обкладинка й підпис. Відео за тарифами від $10.</span>
-    <span class="go">🎬 Надіслати відео на монтаж</span>
+
+  <a class="home-hero" href="#manage/video" data-goto="manage/video">
+    <span class="home-tag">Монтаж відео</span>
+    <h1>Надішли відео —<br>отримай готовий ролик</h1>
+    <p>Субтитри слово за словом, хук у перші секунди, обкладинка й підпис.</p>
+    <span class="home-cta"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5603" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg>Надіслати відео на монтаж</span>
+    <span class="home-price">Тарифи від $10 · статус заявки прямо тут</span>
   </a>
-  <div class="panel">
-    <h3>Як це працює</h3>
-    <div class="step"><span class="num">1.</span><span>Опиши задачу у формі в застосунку — заявка і статус тут.</span></div>
-    <div class="step"><span class="num">2.</span><span>Команда монтує 9:16: субтитри, темп, обкладинка. Музика — тільки якщо попросиш і назвеш яку.</span></div>
-    <div class="step"><span class="num">3.</span><span>Отримай готовий ролик. Публікація — тільки після твого підтвердження.</span></div>
+
+  <h2 class="home-need">Що тобі треба?</h2>
+  <div class="home-grid">
+    <a class="home-card" href="#manage/video" data-goto="manage/video"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(242,201,76,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9"/></svg></span><b>Відео і монтаж</b><span class="desc">Reels, кліпи, субтитри, озвучка</span></a>
+    <a class="home-card" href="#manage/teachers" data-goto="manage/teachers"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(46,160,113,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 12v4.5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5V12M21 9.5V15"/></svg></span><b>Вчителі</b><span class="desc">Уроки всіх предметів, групи, оплата</span></a>
+    <a class="home-card" href="#manage/masters" data-goto="manage/masters"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(249,115,22,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><b>Майстри</b><span class="desc">Сантехнік, електрик, ремонт у твоєму місті</span></a>
+    <a class="home-card" href="#manage/auto" data-goto="manage/auto"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(56,189,248,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><path d="M4 16 5.6 9.5A2 2 0 0 1 7.5 8h9a2 2 0 0 1 1.9 1.5L20 16M4 16h16M4 16v3M20 16v3"/><circle cx="7.5" cy="16" r="1.6"/><circle cx="16.5" cy="16" r="1.6"/></svg></span><b>Авто</b><span class="desc">Пошук за країною, моделлю і ціною</span></a>
+    <a class="home-card wide" href="#manage/channel" data-goto="manage/channel"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(167,139,250,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" aria-hidden="true"><path d="M4 11v3l11 5V5L4 10zM15 8.5a4 4 0 0 1 0 7M7 14v5a1.5 1.5 0 0 0 3 0v-4"/></svg></span><span class="wide-copy"><b>Мій канал</b><span class="desc">Автопости, новини і контент для Telegram-каналу</span></span></a>
   </div>
-  <div class="bizgrid">
-    <a class="bizcard" href="#manage/video" data-goto="manage/video"><span class="ic">▶️</span><b>Пробне відео</b><span>Замов у папці Відео в застосунку</span></a>
-    <a class="bizcard" href="#tariffs" data-goto="tariffs"><span class="ic">📊</span><b>Мій баланс і тариф</b><span>Тарифи й оплата Stars</span></a>
-  </div>
-  <div class="bizgrid">
-    <a class="bizcard" href="#manage/teachers" data-goto="manage/teachers"><span class="ic">🎓</span><b>Вчителі всіх предметів</b><span>Мови, математика, програмування, музика й інші: учні 1-на-1 і малі групи</span></a>
-    <a class="bizcard" href="#manage/masters" data-goto="manage/masters"><span class="ic">🔧</span><b>Майстри ремонту</b><span>Сантехнік, електрик і інші: обери майстра і подай заявку</span></a>
-    <a class="bizcard" href="#manage/auto" data-goto="manage/auto"><span class="ic">🚗</span><b>Пошук авто</b><span>Модель, двигун і ціна — рекомендації за країною</span></a>
+
+  <div class="home-steps">
+    <div class="home-step"><i>1</i><p>Обери папку і опиши задачу</p></div>
+    <div class="home-step"><i>2</i><p>Команда робить, статус тут</p></div>
+    <div class="home-step"><i>3</i><p>Отримай готовий результат</p></div>
   </div>
 </section>
 
@@ -1194,6 +1234,12 @@ var curLang=detectLang();
 (function(){var extra={"en":{"Канал":"Channel","Бот-адмін і пости в Premium":"Bot admin and posts in Premium","Канал, контент і функції":"Channel, content and features","Відео, вчителі, майстри, авто і канал — кожне у своїй папці":"Channel, content, features, teachers and cars — all in one place","Пости і бізнес-інструменти":"Posts and business tools","вітання, кнопки теми і перша чернетка тобі на підтвердження однією кнопкою, без спаму в канал. Довіреним клієнтам автопостинг.":"a greeting, topic buttons and the first draft for your one-tap approval, no spam in the channel. Auto-posting for trusted clients.","📢 Пости каналу":"📢 Channel posts","Чернетки, бухгалтер і просування.":"Drafts, accountant and promotion.","Канал — тільки в Преміум $100. Підписка закінчилась — постинг сам зупиняється.":"The channel is Premium $100 only. When the subscription ends, posting stops automatically."},"no":{"Канал":"Kanal","Бот-адмін і пости в Premium":"Bot-admin og innlegg i Premium","Канал, контент і функції":"Kanal, innhold og funksjoner","Відео, вчителі, майстри, авто і канал — кожне у своїй папці":"Kanal, innhold, funksjoner, lærere og biler — alt på ett sted","Пости і бізнес-інструменти":"Innlegg og bedriftsverktøy","📢 Пости каналу":"📢 Kanalinnlegg","Чернетки, бухгалтер і просування.":"Utkast, regnskapsfører og promotering.","Канал — тільки в Преміум $100. Підписка закінчилась — постинг сам зупиняється.":"Kanalen er kun Premium $100. Når abonnementet utløper, stopper publiseringen automatisk."},"ru":{"Канал":"Канал","Бот-адмін і пости в Premium":"Бот-админ и посты в Premium","Канал, контент і функції":"Канал, контент и функции","Відео, вчителі, майстри, авто і канал — кожне у своїй папці":"Канал, контент, функции, учителя и авто — всё в одном месте","Пости і бізнес-інструменти":"Посты и бизнес-инструменты","📢 Пости каналу":"📢 Посты канала","Чернетки, бухгалтер і просування.":"Черновики, бухгалтер и продвижение.","Канал — тільки в Преміум $100. Підписка закінчилась — постинг сам зупиняється.":"Канал — только в Premium $100. Подписка закончилась — постинг сам останавливается."}};for(var l in extra){I18N[l]=I18N[l]||{};for(var k in extra[l])I18N[l][k]=extra[l][k];}})();
 ;(function(){var extra={"en": {"📍 Моє місто": "📍 My city", "📍 Обрати місто": "📍 Choose city", "📚 Майстри мого міста": "📚 Masters in my city", "🔎 Пошук: категорія + місто": "🔎 Search: category + city", "🧑‍🔧 Реєстрація майстра": "🧑‍🔧 Master registration", "🧑‍🔧 Зареєструватися майстром": "🧑‍🔧 Register as a master"}, "no": {"📍 Моє місто": "📍 Byen min", "📍 Обрати місто": "📍 Velg by", "📚 Майстри мого міста": "📚 Håndverkere i byen min", "🔎 Пошук: категорія + місто": "🔎 Søk: kategori + by", "🧑‍🔧 Реєстрація майстра": "🧑‍🔧 Registrering av håndverker", "🧑‍🔧 Зареєструватися майстром": "🧑‍🔧 Registrer deg som håndverker"}, "ru": {"📍 Моє місто": "📍 Мой город", "📍 Обрати місто": "📍 Выбрать город", "📚 Майстри мого міста": "📚 Мастера моего города", "🔎 Пошук: категорія + місто": "🔎 Поиск: категория + город", "🧑‍🔧 Реєстрація майстра": "🧑‍🔧 Регистрация мастера", "🧑‍🔧 Зареєструватися майстром": "🧑‍🔧 Зарегистрироваться мастером"}};for(var l in extra){I18N[l]=I18N[l]||{};for(var k in extra[l])I18N[l][k]=extra[l][k];}})();
 ;(function(){var extra={"en": {"🤖 AI-чат": "🤖 AI chat", "Питання і відповіді прямо в застосунку": "Questions and answers right in the app", "Відео, вчителі, майстри, авто і канал — кожне у своїй папці": "Video, teachers, masters, cars, channel and AI chat — each in its own folder", "🤖 Запитай AI — прямо в застосунку": "🤖 Ask AI — right in the app", "Це наш AI-чат на Claude від Odesit AI Studio, а не вбудований AI Telegram: у Telegram немає офіційного AI, який можна вбудувати в Mini App. Відповідь приходить сюди, без переходу в бот. Одне питання списує 1 повідомлення з ліміту твого тарифу (Стандарт 200, Про 600, Преміум 2000).": "This is our Claude AI chat from Odesit AI Studio, not a built-in Telegram AI: Telegram has no official AI that can be embedded in a Mini App. The answer arrives here, without going to the bot. One question uses 1 message from your plan limit (Standard 200, Pro 600, Premium 2000).", "🤖 Запитати": "🤖 Ask"}, "no": {"🤖 AI-чат": "🤖 AI-chat", "Питання і відповіді прямо в застосунку": "Spørsmål og svar rett i appen", "Відео, вчителі, майстри, авто і канал — кожне у своїй папці": "Video, lærere, håndverkere, biler, kanal og AI-chat — hver i sin mappe", "🤖 Запитай AI — прямо в застосунку": "🤖 Spør AI — rett i appen", "Це наш AI-чат на Claude від Odesit AI Studio, а не вбудований AI Telegram: у Telegram немає офіційного AI, який можна вбудувати в Mini App. Відповідь приходить сюди, без переходу в бот. Одне питання списує 1 повідомлення з ліміту твого тарифу (Стандарт 200, Про 600, Преміум 2000).": "Dette er vår Claude AI-chat fra Odesit AI Studio, ikke en innebygd Telegram-AI: Telegram har ingen offisiell AI som kan bygges inn i en Mini App. Svaret kommer hit, uten å gå til boten. Ett spørsmål bruker 1 melding fra abonnementsgrensen din (Standard 200, Pro 600, Premium 2000).", "🤖 Запитати": "🤖 Spør"}, "ru": {"🤖 AI-чат": "🤖 AI-чат", "Питання і відповіді прямо в застосунку": "Вопросы и ответы прямо в приложении", "Відео, вчителі, майстри, авто і канал — кожне у своїй папці": "Видео, учителя, мастера, авто, канал и AI-чат — каждое в своей папке", "🤖 Запитай AI — прямо в застосунку": "🤖 Спроси AI — прямо в приложении", "Це наш AI-чат на Claude від Odesit AI Studio, а не вбудований AI Telegram: у Telegram немає офіційного AI, який можна вбудувати в Mini App. Відповідь приходить сюди, без переходу в бот. Одне питання списує 1 повідомлення з ліміту твого тарифу (Стандарт 200, Про 600, Преміум 2000).": "Это наш AI-чат на Claude от Odesit AI Studio, а не встроенный AI Telegram: у Telegram нет официального AI, который можно встроить в Mini App. Ответ приходит сюда, без перехода в бот. Один вопрос списывает 1 сообщение из лимита твоего тарифа (Стандарт 200, Про 600, Премиум 2000).", "🤖 Запитати": "🤖 Спросить"}};for(var l in extra){I18N[l]=I18N[l]||{};for(var k in extra[l])I18N[l][k]=extra[l][k];}})();
+// Approved homepage translations 2026-12-14.
+;(function(){var extra={
+"en":{"Відео, уроки, майстри й авто — в одному місці":"Video, lessons, masters and cars — in one place","Монтаж відео":"Video editing","Надішли відео —":"Send a video —","отримай готовий ролик":"get a finished clip","Субтитри слово за словом, хук у перші секунди, обкладинка й підпис.":"Word-by-word subtitles, a hook in the first seconds, cover and caption.","Надіслати відео на монтаж":"Send video for editing","Тарифи від $10 · статус заявки прямо тут":"Plans from $10 · request status right here","Що тобі треба?":"What do you need?","Відео і монтаж":"Video and editing","Reels, кліпи, субтитри, озвучка":"Reels, clips, subtitles, voiceover","Уроки всіх предметів, групи, оплата":"Lessons in all subjects, groups, payment","Сантехнік, електрик, ремонт у твоєму місті":"Plumber, electrician, repairs in your city","Пошук за країною, моделлю і ціною":"Search by country, model and price","Мій канал":"My channel","Автопости, новини і контент для Telegram-каналу":"Auto-posts, news and content for your Telegram channel","Обери папку і опиши задачу":"Choose a folder and describe the task","Команда робить, статус тут":"The team works, status is here","Отримай готовий результат":"Get the finished result"},
+"no":{"Відео, уроки, майстри й авто — в одному місці":"Video, timer, håndverkere og biler — på ett sted","Монтаж відео":"Videoredigering","Надішли відео —":"Send en video —","отримай готовий ролик":"få en ferdig video","Субтитри слово за словом, хук у перші секунди, обкладинка й підпис.":"Undertekster ord for ord, hook i de første sekundene, forside og tekst.","Надіслати відео на монтаж":"Send video til redigering","Тарифи від $10 · статус заявки прямо тут":"Priser fra $10 · status på forespørselen her","Що тобі треба?":"Hva trenger du?","Відео і монтаж":"Video og redigering","Reels, кліпи, субтитри, озвучка":"Reels, klipp, undertekster, stemme","Уроки всіх предметів, групи, оплата":"Timer i alle fag, grupper, betaling","Сантехнік, електрик, ремонт у твоєму місті":"Rørlegger, elektriker, reparasjoner i byen din","Пошук за країною, моделлю і ціною":"Søk etter land, modell og pris","Мій канал":"Min kanal","Автопости, новини і контент для Telegram-каналу":"Automatisk publisering, nyheter og innhold til Telegram-kanalen","Обери папку і опиши задачу":"Velg en mappe og beskriv oppgaven","Команда робить, статус тут":"Teamet jobber, status vises her","Отримай готовий результат":"Få det ferdige resultatet"},
+"ru":{"Відео, уроки, майстри й авто — в одному місці":"Видео, уроки, мастера и авто — в одном месте","Монтаж відео":"Монтаж видео","Надішли відео —":"Пришли видео —","отримай готовий ролик":"получи готовый ролик","Субтитри слово за словом, хук у перші секунди, обкладинка й підпис.":"Субтитры слово за словом, хук в первые секунды, обложка и подпись.","Надіслати відео на монтаж":"Отправить видео на монтаж","Тарифи від $10 · статус заявки прямо тут":"Тарифы от $10 · статус заявки прямо здесь","Що тобі треба?":"Что тебе нужно?","Відео і монтаж":"Видео и монтаж","Reels, кліпи, субтитри, озвучка":"Reels, клипы, субтитры, озвучка","Уроки всіх предметів, групи, оплата":"Уроки всех предметов, группы, оплата","Сантехнік, електрик, ремонт у твоєму місті":"Сантехник, электрик, ремонт в твоём городе","Пошук за країною, моделлю і ціною":"Поиск по стране, модели и цене","Мій канал":"Мой канал","Автопости, новини і контент для Telegram-каналу":"Автопосты, новости и контент для Telegram-канала","Обери папку і опиши задачу":"Выбери папку и опиши задачу","Команда робить, статус тут":"Команда работает, статус здесь","Отримай готовий результат":"Получи готовый результат"}
+};for(var l in extra){I18N[l]=I18N[l]||{};for(var k in extra[l])I18N[l][k]=extra[l][k];}})();
 function applyLang(lang){
  curLang=LANGS.indexOf(lang)>-1?lang:"uk";
  try{localStorage.setItem("odesit-lang",curLang);}catch(e){}
