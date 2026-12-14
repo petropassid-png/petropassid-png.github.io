@@ -502,14 +502,14 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 #video-upload-form #video-file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px;z-index:3;-webkit-tap-highlight-color:transparent}
 #video-upload-form .attach-wrap.pulse .attach-btn{animation:attachPulse .55s ease 3}
 @keyframes attachPulse{50%{background:rgba(242,201,76,.38);transform:scale(1.02)}}
-#video-upload-form #video-submit-btn{position:relative;z-index:5;touch-action:manipulation;width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
+#video-upload-form{max-width:100%;box-sizing:border-box}#video-upload-form #video-submit-btn{width:100%;max-width:100%;box-sizing:border-box;position:relative;z-index:5;touch-action:manipulation;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
 #video-upload-form #video-submit-btn:active{transform:scale(.99)}
 #video-upload-form #video-submit-btn:disabled{opacity:.65}
 #video-upload-form video{width:100%;max-height:320px;border-radius:14px;margin-top:12px;background:#000;display:none}
 #video-upload-form .file-info{margin-top:8px;font-size:14px;opacity:.9;word-break:break-all}
 #video-upload-form .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #video-upload-form .opts label{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;cursor:pointer}
-#video-upload-form select,#video-upload-form input[type=url]{width:100%;margin:8px 0;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-size:15px;box-sizing:border-box}
+#video-upload-form select,#video-upload-form input[type=url],#video-upload-form input[type=text],#video-upload-form textarea{width:100%;max-width:100%;box-sizing:border-box;margin:8px 0;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-size:15px;box-sizing:border-box}
 #video-steps{display:flex;gap:8px;margin:12px 0}
 #video-steps span{flex:1;text-align:center;padding:10px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:800;opacity:.55;transition:all .25s}
 #video-steps span.on{opacity:1;border-color:#f2c94c;background:rgba(242,201,76,.16);color:#f6d365;transform:translateY(-2px)}
@@ -1270,6 +1270,7 @@ function applyLangNow(lang){
  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){
+   if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest("[data-no-i18n]"))return;
    if(!origText.has(n))origText.set(n,n.nodeValue);
    var orig=origText.get(n), key=orig.trim().replace(/\s+/g," ");
    if(!key)return;
@@ -2009,7 +2010,6 @@ form.addEventListener("submit",function(ev){
 
 <!-- Video attach / order flow -->
 <script>
-/* upload-button v2 by Claude Opus, verified by Muse */
 (function(){
 "use strict";
 var form=document.getElementById("video-upload-form");
@@ -2019,360 +2019,136 @@ var fileInput=document.getElementById("video-file"),
     info=document.getElementById("video-file-info"),
     msgEl=document.querySelector('[data-msg="video"]'),
     next=document.getElementById("video-next"),
-    attachWrap=document.getElementById("video-attach-wrap"),
-    attached=document.getElementById("video-attached"),
-    upBox=document.getElementById("upload-progress"),
-    upFill=document.getElementById("upload-fill"),
-    upStage=document.getElementById("upload-stage"),
+    attachWrap=document.getElementById("video-attach-wrap"),attached=document.getElementById("video-attached"),upBox=document.getElementById("upload-progress"),upFill=document.getElementById("upload-fill"),upStage=document.getElementById("upload-stage"),
     submitBtn=document.getElementById("video-submit-btn"),
-    busy=false,
+    busy=false, selectedFile=null, lastTap=0, watchdog=null,
     tg=(window.Telegram&&window.Telegram.WebApp)||null,
     API="https://odesit-stats.odesit-studio.workers.dev/api/app",
-    UPLOAD="https://odesit-stats.odesit-studio.workers.dev/api/upload",
-    MAX_BYTES=95*1048576,
-    duration="",
-    objUrl=null,
-    btnLabel=submitBtn?submitBtn.textContent:"🎬 Передати на монтаж";
-
-function getLang(){
-  var l="";
-  try{l=document.documentElement.getAttribute("lang")||"";}catch(e){}
-  if(!l){try{l=window.localStorage.getItem("odesit-lang")||"";}catch(e){}}
-  l=String(l||"uk").toLowerCase().split("-")[0];
-  if(l==="nb"||l==="nn")l="no";
-  return l||"uk";
-}
-function fmtSize(b){
-  var l=getLang(),u;
-  b=Number(b)||0;
-  if(l==="uk"||l==="ru")u=[" МБ"," КБ"];else if(l==="no")u=[" MB"," kB"];else u=[" MB"," KB"];
-  if(b>1048576)return (b/1048576).toFixed(1)+u[0];
-  return Math.max(1,Math.round(b/1024))+u[1];
-}
-function fmtDur(sec){
-  var l=getLang(),s=Math.round(sec),unit=(l==="uk"||l==="ru")?" с":" s";
-  if(s>=60){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
-  return s+unit;
-}
-function esc(s){
-  return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
-}
-function haptic(kind,val){
-  try{
-    if(tg&&tg.HapticFeedback){
-      if(kind==="impact")tg.HapticFeedback.impactOccurred(val);
-      else tg.HapticFeedback.notificationOccurred(val);
+    duration="";
+function fmtSize(b){var u=(typeof curLang!=="undefined"?curLang:"uk")==="uk"||(typeof curLang!=="undefined"?curLang:"uk")==="ru"?[" МБ"," КБ"]:(typeof curLang!=="undefined"?curLang:"uk")==="no"?[" MB"," kB"]:[" MB"," KB"];if(b>1048576)return (b/1048576).toFixed(1)+u[0];return Math.max(1,Math.round(b/1024))+u[1];}
+fileInput.addEventListener("click",function(){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("light");}catch(e){}});
+function setStep(n){[1,2,3].forEach(function(i){var el=document.getElementById("vstep"+i);if(!el)return;el.className=i<n?"done":(i===n?"on":"");});}
+form.addEventListener("input",function(){var f=fileInput.files&&fileInput.files[0];if(f)setStep(2);});
+fileInput.addEventListener("change",function(){
+  var f=fileInput.files&&fileInput.files[0];
+  selectedFile=f||null;
+  duration="";
+  if(!f){preview.style.display="none";info.textContent="";attached.style.display="none";setStep(1);return;}
+  attached.style.display="block";setStep(2);try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");}catch(e){}
+  try{info.setAttribute("data-no-i18n","1");info.textContent="✅ "+(f.name||"відео")+" · "+fmtSize(f.size||0)+" · натисни «🎬 Передати на монтаж» нижче";}catch(e){info.textContent="✅ Відео готове до передачі на монтаж";}
+  try{preview.src=URL.createObjectURL(f);preview.style.display="block";}catch(e){}
+  preview.onloadedmetadata=function(){
+    if(preview.duration&&isFinite(preview.duration)){
+      duration=Math.round(preview.duration)+" с";
+      info.textContent="✅ "+f.name+" · "+fmtSize(f.size)+" · "+duration;
     }
-  }catch(e){}
-}
-function setStep(n){
-  var i,el;
-  for(i=1;i<=3;i++){
-    el=document.getElementById("vstep"+i);
-    if(!el)continue;
-    el.className=i<n?"done":(i===n?"on":"");
-  }
-}
-function setBtn(t){if(submitBtn)submitBtn.textContent=t;}
-function showMsg(t,isErr){
-  if(!msgEl){if(isErr){try{alert(t);}catch(e){}}return;}
-  msgEl.textContent=t;
-  msgEl.style.display="block";
-  if(isErr)msgEl.setAttribute("data-error","1");else msgEl.removeAttribute("data-error");
-  try{msgEl.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
-}
-function setProgress(pc,stage){
-  if(upBox)upBox.style.display="block";
-  if(upFill)upFill.style.width=pc+"%";
-  if(upStage&&stage!=null)upStage.textContent=stage;
-}
-function hideProgress(){
-  if(upBox)upBox.style.display="none";
-  if(upFill)upFill.style.width="0%";
-}
-function startSending(){
-  busy=true;
-  if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}
-  setBtn("⏳ Передаю на монтаж…");
-  setProgress(3,"🎬 Передаю відео на монтаж…");
-}
-function done(ok){
-  busy=false;
-  if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");}
-  if(ok){
-    setBtn("✅ Надіслано на монтаж");
-    setTimeout(function(){if(!busy)setBtn(btnLabel);},6000);
-  }else{
-    hideProgress();
-    setStep(currentFile()?2:1);
-    setBtn(btnLabel);
-  }
-}
-function fail(t){
-  try{done(false);}catch(e){busy=false;if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");}}
-  haptic("notify","error");
-  showMsg(t,true);
-}
-function errText(e){
-  return (e&&e.message)?e.message:String(e||"невідома помилка");
-}
-function currentFile(){
-  return (fileInput&&fileInput.files&&fileInput.files[0])||null;
-}
-function getField(d,name){
-  var v=null;
-  try{v=d.get(name);}catch(e){}
-  if(v==null){
-    var el=form.elements?form.elements[name]:null;
-    if(el){
-      if(el.type==="checkbox")v=el.checked?(el.value||"1"):null;
-      else v=el.value;
-    }
-  }
-  return v;
-}
-function pulseAttach(){
-  if(!attachWrap)return;
-  attachWrap.classList.remove("pulse");
-  void attachWrap.offsetWidth;
-  attachWrap.classList.add("pulse");
-  try{attachWrap.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
-}
-function refreshStatuses(){
-  try{var rb=document.querySelector("[data-my-refresh]");if(rb)rb.click();}catch(e){}
-}
-function startPolling(){
-  refreshStatuses();
-  var poll=setInterval(refreshStatuses,20000);
-  setTimeout(function(){clearInterval(poll);},20*60000);
-}
-function showNext(html){
-  if(!next)return;
-  next.style.display="block";
-  next.innerHTML=html;
-  try{next.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
-}
-
-if(fileInput){
-  fileInput.addEventListener("click",function(){haptic("impact","light");});
-  fileInput.addEventListener("change",function(){
-    try{
-      var f=currentFile();
-      duration="";
-      if(objUrl){try{URL.revokeObjectURL(objUrl);}catch(e){}objUrl=null;}
-      if(!f){
-        if(preview){preview.removeAttribute("src");preview.style.display="none";}
-        if(info)info.textContent="";
-        if(attached)attached.style.display="none";
-        setStep(1);
-        return;
-      }
-      if(attached)attached.style.display="block";
-      setStep(2);
-      haptic("notify","success");
-      var base="✅ "+f.name+" · "+fmtSize(f.size);
-      if(info)info.textContent=base;
-      if(f.size>MAX_BYTES){
-        showMsg("⚠️ Відео більше 95 МБ ("+fmtSize(f.size)+"). Стисни його або надішли коротший ролик.",true);
-      }else if(msgEl&&msgEl.getAttribute("data-error")){
-        msgEl.textContent="";msgEl.removeAttribute("data-error");
-      }
-      if(preview){
-        preview.onloadedmetadata=function(){
-          try{
-            if(preview.duration&&isFinite(preview.duration)){
-              duration=fmtDur(preview.duration);
-              if(info)info.textContent=base+" · "+duration;
-            }
-          }catch(e){}
-        };
-        try{
-          objUrl=URL.createObjectURL(f);
-          preview.src=objUrl;
-          preview.style.display="block";
-          try{preview.load();}catch(e){}
-        }catch(e){preview.style.display="none";}
-      }
-    }catch(e){
-      showMsg("⚠️ Не вдалося прочитати файл: "+errText(e)+". Спробуй прикріпити відео ще раз.",true);
-    }
-  });
-}
-
-form.addEventListener("input",function(){
-  try{if(currentFile())setStep(2);}catch(e){}
+  };
 });
-
+var btnLabel=submitBtn?submitBtn.textContent:"";
+function setBtn(t){if(submitBtn){submitBtn.setAttribute("data-no-i18n","1");submitBtn.textContent=t;}}
+function showMsg(t){try{msgEl.setAttribute("data-no-i18n","1");msgEl.textContent=t;}catch(e){} try{if(upStage){upStage.setAttribute("data-no-i18n","1");upStage.textContent=t;}}catch(e){}}
+function instantFeedback(){try{upBox.style.display="block";upFill.style.width="5%";}catch(e){} setBtn("⏳ Передаю на монтаж…"); showMsg("⏳ Передаю відео на монтаж…");}
 function onSend(ev){
-  try{if(ev&&ev.preventDefault)ev.preventDefault();}catch(e){}
-  if(busy)return;
-  try{startSending();}catch(e){busy=true;}
-  haptic("impact","medium");
-  try{
-    var d=new FormData(form),
-        f=currentFile(),
-        link=String(getField(d,"video_link")||"").trim();
-
-    if(!f&&!link){
-      fail("⚠️ Спочатку натисни «📎 Прикріпити відео» або встав посилання на відео.");
-      pulseAttach();
-      return;
-    }
-    if(f&&f.size>MAX_BYTES){
-      fail("⚠️ Відео більше 95 МБ ("+fmtSize(f.size)+"). Стисни його або надішли коротший ролик.");
-      return;
-    }
-    if(!tg||!tg.initData){
-      fail("⚠️ Відкрий застосунок у Telegram через бота, щоб заявка пішла від твого імені.");
-      return;
-    }
-
-    var task=String(getField(d,"text")||"").trim(),
-        style=String(getField(d,"style")||""),
-        subs=!!getField(d,"subs"),
-        voice=!!getField(d,"voice"),
-        cover=!!getField(d,"cover"),
-        lang=getLang(),
-        opts=[];
-    if(subs)opts.push("субтитри слово за словом");
-    if(voice)opts.push("озвучка");
-    if(cover)opts.push("обкладинка");
-    var text="🎬 ВІДЕО НА МОНТАЖ\n"
-      +(f?("Файл: "+f.name+" ("+fmtSize(f.size)+(duration?", "+duration:"")+")\n"):"")
-      +(link?("Посилання на відео: "+link+"\n"):"")
-      +(style?style+"\n":"")
-      +"Опції: "+(opts.join(", ")||"без додаткових")+"\n"
-      +"Задача: "+(task||"—");
-
-    setStep(3);
-
-    if(f){
-      uploadFile(f,text,task,subs,voice,cover,style,lang);
-    }else{
-      sendLinkRequest(text);
-    }
-  }catch(e){
-    fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
-  }
+  if(ev){try{ev.preventDefault();}catch(e){}}
+  var now=Date.now(); if(now-lastTap<700)return; lastTap=now;
+  instantFeedback();
+  try{ onSendInner(); }catch(err){ busy=false; if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");} setBtn(btnLabel); showMsg("⚠️ Помилка: "+(err&&err.message||err)+". Натисни кнопку ще раз."); }
 }
-
-function uploadFile(f,text,task,subs,voice,cover,style,lang){
-  showMsg("Завантажую відео прямо в студію… Не закривай застосунок.");
-  setBtn("⏳ Передаю на монтаж… 0%");
-  setProgress(3,"⬆️ Відео передається у студію… 0%");
-  var up=new FormData();
-  up.append("file",f,f.name);
-  up.append("initData",tg.initData);
-  up.append("text",text);
-  up.append("task",task);
-  up.append("subs",subs?"1":"0");
-  up.append("voice",voice?"1":"0");
-  up.append("cover",cover?"1":"0");
-  up.append("style",style);
-  up.append("lang",lang);
-
-  var xhr=new XMLHttpRequest(),finished=false;
-  function once(){if(finished)return false;finished=true;return true;}
-  xhr.open("POST",UPLOAD,true);
-  xhr.timeout=600000;
-  if(xhr.upload){
+function onSendInner(){
+  if(busy){showMsg("⏳ Відео вже передається… зачекай, прогрес на кнопці.");return;}
+  var d=new FormData(form), f=(fileInput.files&&fileInput.files[0])||selectedFile,
+      link=(d.get("video_link")||"").toString().trim();
+  try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("medium");}catch(e){}
+  if(!f&&!link){showMsg("⚠️ Спочатку натисни «📎 Прикріпити відео» або встав посилання на відео.");if(attachWrap){attachWrap.classList.remove("pulse");void attachWrap.offsetWidth;attachWrap.classList.add("pulse");attachWrap.scrollIntoView({behavior:"smooth",block:"center"});}return;}
+  if(f&&f.size>95*1048576){showMsg("⚠️ Відео більше 95 МБ ("+fmtSize(f.size)+"). Стисни його або надішли коротший ролик.");return;}
+  if(!tg||!tg.initData){showMsg("⚠️ Відкрий застосунок у Telegram, щоб заявка пішла від твого імені.");return;}
+  var opts=[];
+  if(d.get("subs"))opts.push("субтитри слово за словом");
+  if(d.get("voice"))opts.push("озвучка");
+  if(d.get("cover"))opts.push("обкладинка");
+  var text="🎬 ВІДЕО НА МОНТАЖ\n"
+    +(f?("Файл: "+f.name+" ("+fmtSize(f.size)+(duration?", "+duration:"")+") — клієнт надішле файл боту наступним кроком\n"):"")
+    +(link?("Посилання на відео: "+link+"\n"):"")
+    +d.get("style")+"\nОпції: "+(opts.join(", ")||"без додаткових")+"\n"
+    +"Задача: "+((d.get("text")||"").toString().trim()||"Змонтувати відео за стилем студії: хук, субтитри, чистий звук");
+  busy=true;setStep(3);if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}upBox.style.display="block";upFill.style.width="3%";upStage.textContent="🎬 Передаю відео на монтаж…";
+  function done(ok){busy=false;if(watchdog){clearTimeout(watchdog);watchdog=null;}if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");}if(!ok){upBox.style.display="none";setStep(2);}setBtn(ok?"✅ Надіслано на монтаж":btnLabel);if(ok)setTimeout(function(){setBtn(btnLabel);},6000);}
+  if(f){
+    showMsg("Завантажую відео прямо в студію… Не закривай застосунок.");
+    setBtn("⏳ Передаю на монтаж… 0%");
+    var up=new FormData();
+    up.append("file",f);up.append("initData",tg.initData);up.append("text",text);
+    up.append("task",(d.get("text")||"").toString().trim()||"Змонтувати відео за стилем студії: хук, субтитри, чистий звук");
+    up.append("subs",d.get("subs")?"1":"0");up.append("voice",d.get("voice")?"1":"0");
+    up.append("cover",d.get("cover")?"1":"0");up.append("style",d.get("style")||"");
+    up.append("lang",(typeof curLang!=="undefined"&&curLang)||"uk");
+    var xhr=new XMLHttpRequest();
+    xhr.open("POST","https://odesit-stats.odesit-studio.workers.dev/api/upload",true);
+    xhr.timeout=600000;
     xhr.upload.onprogress=function(e){
-      try{
-        if(finished||!e.lengthComputable)return;
-        var pc=Math.min(99,Math.round(e.loaded/e.total*100));
-        setBtn("⏳ Передаю на монтаж… "+pc+"%");
-        setProgress(Math.max(3,pc),"⬆️ Відео передається у студію… "+pc+"%");
-        if(msgEl)msgEl.textContent="Завантажую відео прямо в студію… "+pc+"% · "+fmtSize(e.loaded)+" з "+fmtSize(e.total)+". Не закривай застосунок.";
-      }catch(err){}
+      if(e.lengthComputable){var pc=Math.min(99,Math.round(e.loaded/e.total*100));
+        setBtn("⏳ Передаю на монтаж… "+pc+"%");upFill.style.width=pc+"%";upStage.textContent="⬆️ Відео передається у студію… "+pc+"%";
+        msgEl.textContent="Завантажую відео прямо в студію… "+pc+"% · "+fmtSize(e.loaded)+" з "+fmtSize(e.total)+". Не закривай застосунок.";}
     };
-  }
-  xhr.onload=function(){
-    if(!once())return;
-    try{
-      var j=null;
-      try{j=JSON.parse(xhr.responseText);}catch(e){}
+    xhr.onload=function(){
+      var j=null;try{j=JSON.parse(xhr.responseText);}catch(e){}
       if(xhr.status>=200&&xhr.status<300&&j&&j.ok){
-        setProgress(100,"✅ Відео передано на монтаж");
-        haptic("notify","success");
+        upFill.style.width="100%";upStage.textContent="✅ Відео передано на монтаж";
         showMsg("✅ Відео передано на монтаж і оброблюється.");
-        var q=parseInt(j.queue_position,10)||1,
-            eta=parseInt(j.eta_minutes,10)||10;
+        next.style.display="block";
+        next.innerHTML="<b>🎬 Відео оброблюється</b><br><span style=\"font-size:20px;font-weight:900;color:#f6d365\">Черга № "+(j.queue_position||1)+"</span><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+(j.eta_minutes||10)+" хв. Статус оновлюється сам у «Мої заявки» нижче, готове відео скачаєш тут однією кнопкою. Бот тільки сповістить, що готово.";
+        var poll=setInterval(function(){var rb=document.querySelector("[data-my-refresh]");if(rb)rb.click();},20000);setTimeout(function(){clearInterval(poll);},20*60000);
+        var rb2=document.querySelector("[data-my-refresh]");if(rb2)rb2.click();
         done(true);
-        showNext("<b>🎬 Відео оброблюється</b><br><span style=\"font-size:20px;font-weight:900;color:#f6d365\">Черга № "+esc(q)+"</span><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+esc(eta)+" хв. Статус оновлюється сам у «Мої заявки» нижче, готове відео скачаєш тут однією кнопкою. Бот тільки сповістить, що готово.");
-        startPolling();
+        next.scrollIntoView({behavior:"smooth",block:"center"});
       }else if(xhr.status===401){
-        fail("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Передати на монтаж» ще раз.");
+        done(false);
+        showMsg("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Надіслати на монтаж» ще раз.");
       }else if(xhr.status===429){
-        fail("⚠️ Забагато завантажень за годину (ліміт). Зачекай трохи і спробуй ще раз.");
+        done(false);
+        showMsg("⚠️ Забагато завантажень за годину. Зачекай трохи і спробуй ще раз.");
       }else{
-        var reason=(j&&j.error)?String(j.error):("код "+xhr.status);
-        fail("⚠️ Студія не прийняла відео ("+reason+"). Файл не передано. Натисни «Передати на монтаж» ще раз.");
+        sendRequest();
       }
-    }catch(e){
-      fail("⚠️ Помилка після завантаження: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
-    }
-  };
-  xhr.onerror=function(){
-    if(!once())return;
-    fail("⚠️ Немає зв'язку зі студією. Відео не передано. Перевір інтернет і натисни «Передати на монтаж» ще раз.");
-  };
-  xhr.ontimeout=function(){
-    if(!once())return;
-    fail("⚠️ Завантаження зависло (повільний інтернет). Перевір зв'язок і натисни «Передати на монтаж» ще раз.");
-  };
-  xhr.onabort=function(){
-    if(!once())return;
-    fail("⚠️ Завантаження перервано. Натисни «Передати на монтаж» ще раз.");
-  };
-  try{
+    };
+    xhr.onerror=function(){ sendRequest(); };
+    xhr.ontimeout=function(){ done(false); showMsg("⚠️ Завантаження зависла (інтернет). Перевір зв'язок і натисни «Надіслати на монтаж» ще раз."); };
+    watchdog=setTimeout(function(){ if(busy){ try{xhr.abort();}catch(e){} done(false); showMsg("⚠️ Передача зависла (інтернет). Натисни «🎬 Передати на монтаж» ще раз."); } },120000);
     xhr.send(up);
-  }catch(e){
-    if(once())fail("⚠️ Не вдалося почати завантаження: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
+    return;
   }
-}
-
-function sendLinkRequest(text){
+  sendRequest();
+  function sendRequest(){
   setBtn("⏳ Надсилаю заявку…");
-  setProgress(30,"📨 Надсилаю заявку…");
   showMsg("Надсилаю заявку…");
-  var status=0;
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action:"request",kind:"video",initData:tg.initData,text:text})})
-   .then(function(r){
-     status=r.status;
-     return r.json().then(function(j){return j;},function(){return null;});
-   })
+   .then(function(r){return r.json();})
    .then(function(j){
-     try{
-       if(status===401){fail("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Передати на монтаж» ще раз.");return;}
-       if(status===429){fail("⚠️ Забагато заявок за годину (ліміт). Зачекай трохи і спробуй ще раз.");return;}
-       if(status<200||status>=300||!j||j.ok===false){
-         var reason=(j&&j.error)?String(j.error):("код "+status);
-         fail("⚠️ Не вдалося надіслати заявку ("+reason+"). Натисни «Передати на монтаж» ще раз.");
-         return;
-       }
-       setProgress(100,"✅ Заявку прийнято");
-       haptic("notify","success");
-       showMsg("✅ Заявку на монтаж прийнято. Статус — у «Мої заявки і статуси» нижче.");
-       done(true);
-       showNext("<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.");
-       refreshStatuses();
-     }catch(e){
-       fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
+     if(j&&j.ok===false)throw new Error(j.error||"Помилка");
+     showMsg("✅ Заявку на монтаж прийнято. Статус — у «Мої заявки і статуси» нижче.");
+     next.style.display="block";
+     if(link&&!f){
+       next.innerHTML="<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.";
+     }else{
+       next.innerHTML="<b>Лишився один крок 📤</b><br>Заявка вже у команди. Тепер надішли сам файл відео боту одним повідомленням: натисни кнопку, у чаті прикріпи той самий файл «"+String(f.name).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})+"» і відправ. Так команда отримає відео у повній якості."
+         +'<a href="https://t.me/OdesitStudioBot" id="video-send-bot">📤 Надіслати файл боту</a>';
+       var a=document.getElementById("video-send-bot");
+       a.addEventListener("click",function(e){
+         if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink("https://t.me/OdesitStudioBot");}
+       });
      }
+     done(true);
+     next.scrollIntoView({behavior:"smooth",block:"center"});
    })
-   ["catch"](function(e){
-     fail("⚠️ Не вдалося надіслати: "+errText(e)+". Перевір інтернет і натисни ще раз.");
-   });
+   .catch(function(e){done(false);showMsg("⚠️ Не вдалося надіслати: "+e.message+". Перевір інтернет і натисни ще раз.");});
+  }
 }
-
-form.addEventListener("submit",function(ev){
-  try{onSend(ev);}catch(e){fail("⚠️ Помилка: "+errText(e)+". Натисни ще раз.");}
-});
+form.addEventListener("submit",onSend);
 if(submitBtn){
-  submitBtn.addEventListener("click",function(ev){
-    try{onSend(ev);}catch(e){fail("⚠️ Помилка: "+errText(e)+". Натисни ще раз.");}
-  });
+  submitBtn.addEventListener("pointerdown",function(){instantFeedback();});
+  submitBtn.addEventListener("touchend",function(ev){onSend(ev);},{passive:false});
+  submitBtn.addEventListener("click",onSend);
 }
 })();
 </script>
