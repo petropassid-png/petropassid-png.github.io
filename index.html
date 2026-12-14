@@ -615,6 +615,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 <p>Напиши одним повідомленням модель, двигун і ціну — покажемо рекомендації картками з посиланнями на реальні майданчики країни.</p>
 <form class="carform" id="car-form">
 <label class="wide">Вільний запит<input id="car-q" type="text" placeholder="Toyota Camry 2.5 бензин автомат до 20000 Норвегія"></label>
+<label>Місто проживання<input id="car-city" name="city" type="text" placeholder="Підтягнеться автоматично"></label>
 <label>Країна<select id="car-country"><option value="">Будь-яка країна</option><option value="UA">🇺🇦 Україна · AutoRia</option><option value="NO">🇳🇴 Норвегія · Finn.no</option><option value="DE">🇩🇪 Німеччина · Mobile.de</option><option value="PL">🇵🇱 Польща · Otomoto</option><option value="SE">🇸🇪 Швеція · Blocket</option><option value="GB">🇬🇧 Британія · Auto Trader</option></select></label>
 <label>Марка<input id="car-make" type="text" placeholder="Toyota"></label>
 <label>Модель<input id="car-model" type="text" placeholder="Camry"></label>
@@ -696,6 +697,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
  function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function summary(f){
   var bits=[]; if(f.query)bits.push("🚗 "+f.query);
+  if(f.city)bits.push("📍 "+f.city);
   if(f.engine)bits.push(f.engine+" л");
   if(f.fuel)bits.push({petrol:"бензин",diesel:"дизель",electric:"електро",hybrid:"гібрид",gas:"газ"}[f.fuel]);
   if(f.gearbox)bits.push(f.gearbox==="automatic"?"автомат":"механіка");
@@ -727,6 +729,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
   var f=parseFree(document.getElementById("car-q").value);
   var v=function(id){return document.getElementById(id).value.trim();};
   if(v("car-country"))f.country=v("car-country");
+  if(v("car-city"))f.city=v("car-city");
   if(v("car-make"))f.make=v("car-make");
   if(v("car-model"))f.model=v("car-model");
   if(f.make||f.model)f.query=[f.make,f.model].filter(Boolean).join(" ");
@@ -1544,9 +1547,11 @@ else tick();
 </script>
 
 <script>
-// City auto-fill: saved city + live suggestions + geolocation (only with user permission).
+// Auto location: country + city of residence (geolocation only with user permission).
+// Saved location is applied to Teachers / Masters / Auto; manual edits always win.
 (function(){
- var KEY="odesit-city", CKEY="odesit-country";
+ var KEY="odesit-city", CKEY="odesit-country", CCKEY="odesit-country-code", MKEY="odesit-location-manual";
+ var SUPPORTED={UA:1,NO:1,DE:1,PL:1,SE:1,GB:1};
  var COMMON=["Берген","Осло","Ставангер","Тронгейм","Тромсе","Київ","Одеса","Львів","Харків","Дніпро","Вінниця","Черкаси","Полтава","Краків","Варшава","Гданськ","Вроцлав","Берлін","Гамбург","Мюнхен","Стокгольм","Гетеборг","Копенгаген","Лондон","Bergen","Oslo","Stavanger","Trondheim","Kyiv","Odesa","Lviv","Krakow","Warsaw","Berlin","London"];
  var dl=document.createElement("datalist");dl.id="city-suggestions";
  document.body.appendChild(dl);
@@ -1557,16 +1562,29 @@ else tick();
      var o=document.createElement("option");o.value=c;dl.appendChild(o);});
  }
  fillList(COMMON);
- function savedCity(){try{return localStorage.getItem(KEY)||"";}catch(e){return "";}}
- function saveCity(v,country){
+ function ls(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
+ function savedCity(){return ls(KEY);}
+ function savedCountry(){return ls(CKEY);}
+ function savedCode(){return ls(CCKEY);}
+ function isManual(){return ls(MKEY)==="1";}
+ function saveLocation(city,country,code,manual){
    try{
-     if(v)localStorage.setItem(KEY,v);
+     if(city)localStorage.setItem(KEY,city);
      if(country)localStorage.setItem(CKEY,country);
+     if(code)localStorage.setItem(CCKEY,String(code).toUpperCase());
+     if(manual!==undefined)localStorage.setItem(MKEY,manual?"1":"0");
    }catch(e){}
  }
- function setAllCities(v,country){
-   document.querySelectorAll('input[name="city"]').forEach(function(f){if(!f.value||f.dataset.autocity==="1"){f.value=v;f.dataset.autocity="1";}});
-   if(country)document.querySelectorAll('input[name="country"]').forEach(function(f){if(!f.value)f.value=country;});
+ // Apply saved/detected location everywhere: Teachers, Masters, Auto.
+ function applyLocation(city,country,code,force){
+   if(city)document.querySelectorAll('input[name="city"]').forEach(function(f){
+     if(force||!f.value||f.dataset.autocity==="1"){f.value=city;f.dataset.autocity="1";}});
+   if(country)document.querySelectorAll('input[name="country"]').forEach(function(f){
+     if(force||!f.value||f.dataset.autocountry==="1"){f.value=country;f.dataset.autocountry="1";}});
+   var sel=document.getElementById("car-country");
+   if(sel&&code&&SUPPORTED[String(code).toUpperCase()]&&(force||!sel.value||sel.dataset.autocountry==="1")){
+     sel.value=String(code).toUpperCase();sel.dataset.autocountry="1";
+   }
  }
  var timers={};
  function suggest(q){
@@ -1583,31 +1601,63 @@ else tick();
    if(f.dataset.citybound)return;f.dataset.citybound="1";
    f.setAttribute("list","city-suggestions");
    f.setAttribute("autocomplete","address-level2");
-   var sv=savedCity();
-   if(sv&&!f.value){f.value=sv;f.dataset.autocity="1";}
    f.addEventListener("input",function(){
      f.dataset.autocity="";
      var q=f.value.trim();
      clearTimeout(timers[q]);timers[q]=setTimeout(function(){suggest(q);},350);
    });
-   f.addEventListener("change",function(){if(f.value.trim())saveCity(f.value.trim());});
+   // Manual city change wins and is saved for all folders.
+   f.addEventListener("change",function(){
+     var v=f.value.trim();if(!v)return;
+     saveLocation(v,savedCountry(),savedCode(),true);
+     document.querySelectorAll('input[name="city"]').forEach(function(o){
+       if(o!==f&&(!o.value||o.dataset.autocity==="1")){o.value=v;o.dataset.autocity="1";}});
+   });
+ }
+ function bindCountry(f){
+   if(f.dataset.countrybound)return;f.dataset.countrybound="1";
+   f.setAttribute("autocomplete","country-name");
+   f.addEventListener("input",function(){f.dataset.autocountry="";});
+   f.addEventListener("change",function(){
+     var v=f.value.trim();if(!v)return;
+     saveLocation(savedCity(),v,savedCode(),true);
+     document.querySelectorAll('input[name="country"]').forEach(function(o){
+       if(o!==f&&(!o.value||o.dataset.autocountry==="1")){o.value=v;o.dataset.autocountry="1";}});
+   });
  }
  document.querySelectorAll('input[name="city"]').forEach(bindCity);
+ document.querySelectorAll('input[name="country"]').forEach(bindCountry);
+ var carSel=document.getElementById("car-country");
+ if(carSel)carSel.addEventListener("change",function(){
+   carSel.dataset.autocountry="";
+   if(carSel.value)saveLocation(savedCity(),savedCountry(),carSel.value,true);
+ });
+ // On load: saved residence city+country go into every folder automatically.
+ applyLocation(savedCity(),savedCountry(),savedCode(),false);
 
- // "My city" button in catalog search forms (teachers/masters): one tap -> permission -> city filled.
- document.querySelectorAll('form[data-catalog]').forEach(function(form){
+ // "My city" button in catalog search forms (teachers/masters) + Auto form.
+ function addLocateButton(form){
+   if(!form||form.dataset.locatebtn)return;
    var city=form.querySelector('input[name="city"]');if(!city)return;
+   form.dataset.locatebtn="1";
    var btn=document.createElement("button");
-   btn.type="button";btn.className="chip";btn.textContent="📍 Моє місто";
+   btn.type="button";btn.className="chip";btn.textContent="📍 Моє місто і країна";
    btn.style.cssText="margin-top:8px;width:100%";
    var status=document.createElement("p");status.className="st";status.setAttribute("aria-live","polite");
    var submit=form.querySelector('button[type="submit"]');
-   form.insertBefore(btn,submit);form.insertBefore(status,submit);
-   btn.addEventListener("click",function(){locate(city,status,true);});
- });
- function locate(city,status,ask){
+   if(submit){form.insertBefore(btn,submit);form.insertBefore(status,submit);}
+   else{form.appendChild(btn);form.appendChild(status);}
+   btn.addEventListener("click",function(){locate(status,true);});
+ }
+ document.querySelectorAll('form[data-catalog]').forEach(addLocateButton);
+ addLocateButton(document.getElementById("car-form"));
+
+ var locating=false;
+ function locate(status,ask){
+   if(locating)return;
    if(!navigator.geolocation){if(status)status.textContent="📍 Геолокація недоступна у цьому вікні. Введи місто вручну — підказки допоможуть.";return;}
-   if(status)status.textContent="📍 Визначаю місто…";
+   locating=true;
+   if(status)status.textContent="📍 Визначаю країну і місто…";
    navigator.geolocation.getCurrentPosition(function(pos){
      var lat=pos.coords.latitude,lon=pos.coords.longitude;
      var lang="uk";try{lang=localStorage.getItem("odesit-lang")||"uk";}catch(e){}
@@ -1617,25 +1667,40 @@ else tick();
          var a=(j&&j.address)||{};
          var name=a.city||a.town||a.village||a.municipality||a.county||"";
          if(!name)throw new Error("no city");
-         city.value=name;city.dataset.autocity="1";
-         saveCity(name,a.country||"");setAllCities(name,a.country||"");
-         if(status)status.textContent="📍 Твоє місто: "+name+(a.country?" · "+a.country:"");
-       }).catch(function(){if(status)status.textContent="📍 Не вдалося визначити місто. Введи вручну — підказки допоможуть.";});
+         var country=a.country||"", code=(a.country_code||"").toUpperCase();
+         saveLocation(name,country,code,false);
+         applyLocation(name,country,code,true);
+         if(status)status.textContent="📍 Твоя країна і місто: "+(country?country+" · ":"")+name+" — підставлено у Вчителі, Майстри й Авто. Можна змінити вручну.";
+       }).catch(function(){if(status)status.textContent="📍 Не вдалося визначити місто. Введи вручну — підказки допоможуть.";})
+       .finally(function(){locating=false;});
    },function(){
+     locating=false;
      if(status)status.textContent=ask?"📍 Дозвіл на геолокацію не дано. Введи місто вручну — підказки допоможуть, далі воно збережеться.":"";
    },{timeout:8000,maximumAge:600000});
  }
- // If permission was already granted earlier, fill silently without asking again.
+ // Automatic: if permission already granted and user did not set location manually,
+ // refresh residence country+city silently and apply to all folders.
  try{
-   if(navigator.permissions&&navigator.permissions.query){
+   if(!isManual()&&navigator.permissions&&navigator.permissions.query){
      navigator.permissions.query({name:"geolocation"}).then(function(st){
-       if(st.state==="granted"&&!savedCity()){
-         var first=document.querySelector('form[data-catalog] input[name="city"]');
-         if(first)locate(first,null,false);
-       }
+       if(st.state==="granted")locate(null,false);
      }).catch(function(){});
    }
  }catch(e){}
+ // First time (no saved city, permission not yet asked): ask once when the user
+ // opens Teachers / Masters / Auto, so the prompt has clear context.
+ var asked=false;
+ document.querySelectorAll('.foldercard[data-folder="teachers"],.foldercard[data-folder="masters"],.foldercard[data-folder="auto"]').forEach(function(card){
+   card.addEventListener("click",function(){
+     if(asked||savedCity()||isManual())return;
+     asked=true;
+     if(navigator.permissions&&navigator.permissions.query){
+       navigator.permissions.query({name:"geolocation"}).then(function(st){
+         if(st.state==="prompt")locate(null,false);
+       }).catch(function(){});
+     }
+   });
+ });
 })();
 </script>
 </body>
