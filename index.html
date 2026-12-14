@@ -1386,7 +1386,7 @@ document.querySelectorAll(".fn-toggle").forEach(function(b){
 });
 renderRegistry(REG_FALLBACK); renderMyFunctions();
 safe(function(){
-  fetch("studio-registry.json", {cache:"no-cache"}).then(function(r){
+  fetch("studio-registry.json").then(function(r){
     return r.ok ? r.json() : null;
   }).then(function(reg){ if (reg){renderRegistry(reg); applyLang(curLang);} }).catch(function(){});
 });
@@ -1560,6 +1560,7 @@ else tick();
    var btn=aiForm.querySelector("button[type=submit]");
    btn.disabled=true; bubble("me",esc(q)); aiForm.querySelector("[name=question]").value=""; var typing=bubble("ai typing","Dictator думає…"); aiStatus.textContent="";
    call({action:"ai_chat",question:q.slice(0,1000),lang:lang}).then(function(j){
+    if(j.status==="done"||j.status==="failed"){aiStatus.textContent="";btn.disabled=false;typing.className='dbubble ai';typing.textContent=j.status==="done"?j.answer:(j.error||t.fail);typing.scrollIntoView({behavior:'smooth',block:'end'});return;}
     var tries=0;
     (function poll(){
      tries++;
@@ -1574,11 +1575,11 @@ else tick();
        typing.textContent=t.timeout; btn.disabled=false;
       }else{
        if(tries===8)aiStatus.textContent=t.slow;
-       setTimeout(poll,4000);
+       setTimeout(poll,1500);
       }
      }).catch(function(e){
       if(tries>=45){aiStatus.textContent=t.fail+e.message;btn.disabled=false;}
-      else setTimeout(poll,4000);
+      else setTimeout(poll,1500);
      });
     })();
    }).catch(function(e){typing.textContent=t.fail+e.message;btn.disabled=false;});
@@ -1962,7 +1963,7 @@ form.addEventListener("submit",function(ev){
      if(link&&!f){
        next.innerHTML="<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.";
      }else{
-       next.innerHTML="<b>Лишився один крок 📤</b><br>Заявка вже у команди. Тепер надішли сам файл відео боту одним повідомленням: натисни кнопку, у чаті прикріпи той самий файл «"+f.name+"» і відправ. Так команда отримає відео у повній якості."
+       next.innerHTML="<b>Лишився один крок 📤</b><br>Заявка вже у команди. Тепер надішли сам файл відео боту одним повідомленням: натисни кнопку, у чаті прикріпи той самий файл «"+String(f.name).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})+"» і відправ. Так команда отримає відео у повній якості."
          +'<a href="https://t.me/OdesitStudioBot" id="video-send-bot">📤 Надіслати файл боту</a>';
        var a=document.getElementById("video-send-bot");
        a.addEventListener("click",function(e){
