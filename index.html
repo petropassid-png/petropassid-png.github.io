@@ -1760,5 +1760,71 @@ else tick();
  });
 })();
 </script>
+
+<!-- Gift premium link (personal, token hashed) -->
+<script>
+(function(){
+ var GIFT_HASH="8b8512aa82247b2a6b217c698838b9fb1f24a1fdee3af9f3f7316d84d39ca858";
+ var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+ var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+ function giftToken(){
+   try{
+     var q=new URLSearchParams(location.search).get("gift");
+     if(q)return q;
+     var h=new URLSearchParams((location.hash||"").replace(/^#/,"")).get("gift");
+     if(h)return h;
+     var sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"";
+     if(sp.indexOf("gift_")===0)return sp.slice(5);
+   }catch(e){}
+   return "";
+ }
+ function sha256(t){
+   return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){
+     return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");
+   });
+ }
+ function activated(){
+   try{return JSON.parse(localStorage.getItem("odesit-gift-premium")||"null");}catch(e){return null;}
+ }
+ function badge(){
+   if(document.getElementById("gift-badge"))return;
+   var d=document.createElement("div");d.id="gift-badge";
+   d.textContent="💎 Преміум активний — подарунок від Петра";
+   d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9998;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:8px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap";
+   document.body.appendChild(d);
+ }
+ function overlay(already){
+   var w=document.createElement("div");w.id="gift-overlay";
+   w.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,6,24,.82);backdrop-filter:blur(6px)";
+   w.innerHTML='<div style="max-width:420px;width:100%;text-align:center;background:linear-gradient(160deg,#2a1650,#17102e);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:32px 24px;color:#fff;font-family:system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)">'
+     +'<div style="font-size:56px;line-height:1">🎁</div>'
+     +'<h2 style="margin:14px 0 8px;font-size:28px">Привіт, Ольга! 👋</h2>'
+     +'<p style="margin:0 0 12px;font-size:16px;line-height:1.5;opacity:.92">Петро дарує тобі <b>преміум Odesit AI Studio</b> — безкоштовно 💎</p>'
+     +'<p style="margin:0 0 22px;font-size:14px;line-height:1.5;opacity:.75">Тариф СТУДІЯ: 100 відео на місяць, монтаж командою AI-агентів, субтитри, озвучка й обкладинки. Без оплати — просто користуйся.</p>'
+     +'<button id="gift-activate" type="button" style="width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer">'
+     +(already?"💎 Преміум уже активний — до застосунку":"Активувати преміум 🎁")+'</button>'
+     +'<p id="gift-note" style="margin:14px 0 0;font-size:13px;opacity:.65"></p></div>';
+   document.body.appendChild(w);
+   document.getElementById("gift-activate").addEventListener("click",function(){
+     var note=document.getElementById("gift-note");
+     if(!already){
+       try{localStorage.setItem("odesit-gift-premium",JSON.stringify({name:"Ольга",plan:"СТУДІЯ",gift:true,activated_at:new Date().toISOString()}));}catch(e){}
+       if(tg&&tg.initData){
+         fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+           body:JSON.stringify({action:"request",kind:"plan",initData:tg.initData,
+             text:"🎁 ПОДАРУНОК: Ольга активувала безкоштовний преміум (СТУДІЯ) за подарунковим посиланням Петра."})}).catch(function(){});
+       }
+       note.textContent="✅ Готово! Преміум активовано.";
+     }
+     badge();
+     setTimeout(function(){w.remove();},already?0:900);
+   });
+ }
+ var tok=giftToken();
+ if(activated())badge();
+ if(!tok||!window.crypto||!crypto.subtle)return;
+ sha256(tok).then(function(h){if(h===GIFT_HASH)overlay(!!activated());}).catch(function(){});
+})();
+</script>
 </body>
 </html>
