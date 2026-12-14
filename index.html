@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 3 відео безкоштовно, далі тарифи від $10/місяць.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#050505">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -305,6 +305,8 @@ button.plan{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .dcomposer button[type=submit]{background:linear-gradient(135deg,#c9972f,#f4d77d);color:#241803;font-weight:900}
 .dcomposer button:disabled{opacity:.5}
 .dcomposer .micbtn{margin:0;min-height:46px;padding:0}
+.dcomposer #liveBtn.rec{background:#b91c1c;color:#fff;animation:livepulse 1.2s infinite}
+@keyframes livepulse{50%{box-shadow:0 0 0 8px rgba(185,28,28,.25)}}
 .dnote{font-size:11.5px;color:#968b73;text-align:center;margin:8px 4px 0;line-height:1.5}
 nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 auto}
 </style>
@@ -358,7 +360,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=5"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=6"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -697,8 +699,10 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   </div>
   <form data-ai-chat class="dcomposer">
     <textarea name="question" rows="1" maxlength="1000" required placeholder="Напиши Dictator…"></textarea>
+    <button type="button" id="liveBtn" aria-label="Жива розмова з Dictator">🎧</button>
     <button type="submit" aria-label="Надіслати">➤</button>
   </form>
+  <p class="dnote">🎧 Жива розмова: натисни 🎧 і говори з Dictator голосом, до 2,5 хвилини.</p>
   <p class="msg" data-ai-status aria-live="polite"></p>
   <p class="dnote">1 повідомлення = 1 з ліміту тарифу (200 / 600 / 2.000). Чернетку перевір і надсилай сам. Значок: Telegram Dictator (MIT).</p>
   <span id="dictator-status" hidden></span>
@@ -1185,7 +1189,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=5";
+ sc.src="i18n.js?v=6";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1959,6 +1963,131 @@ document.getElementById("bc-send").addEventListener("click",function(){
     .catch(function(e){msg.textContent="⚠️ "+e.message;});
 });
 refresh();
+})();
+</script>
+
+<script>
+/* Gemini Live voice Dictator: Worker mints a 1-use ephemeral token,
+   app talks to Google directly over WSS. Session cap 150 s. */
+(function(){
+"use strict";
+var btn=document.getElementById("liveBtn");if(!btn)return;
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+var TXT={
+ uk:{connect:"🎧 Підключаю живий голос…",listen:"🎧 Слухаю… говори. Натисни 🎧 ще раз, щоб зупинити.",done:"🎧 Живу розмову завершено.",nomic:"🎙 Мікрофон недоступний у цьому вікні Telegram. Спробуй диктовку 🎙 або напиши текстом.",fail:"⚠️ Живий голос: "},
+ en:{connect:"🎧 Connecting live voice…",listen:"🎧 Listening… speak. Tap 🎧 again to stop.",done:"🎧 Live conversation ended.",nomic:"🎙 Microphone is unavailable in this Telegram window. Try dictation 🎙 or type instead.",fail:"⚠️ Live voice: "},
+ no:{connect:"🎧 Kobler til live-stemme…",listen:"🎧 Lytter… snakk. Trykk 🎧 igjen for å stoppe.",done:"🎧 Live-samtalen er avsluttet.",nomic:"🎙 Mikrofonen er ikke tilgjengelig i dette Telegram-vinduet. Prøv diktering 🎙 eller skriv i stedet.",fail:"⚠️ Live-stemme: "},
+ ru:{connect:"🎧 Подключаю живой голос…",listen:"🎧 Слушаю… говори. Нажми 🎧 ещё раз, чтобы остановить.",done:"🎧 Живой разговор завершён.",nomic:"🎙 Микрофон недоступен в этом окне Telegram. Попробуй диктовку 🎙 или напиши текстом.",fail:"⚠️ Живой голос: "}};
+function lang(){var l="uk";try{l=localStorage.getItem("odesit-lang")||"uk";}catch(e){}return TXT[l]?l:"uk";}
+function status(t){var el=document.querySelector("[data-ai-status]");if(el)el.textContent=t;}
+function bubble(cls){var chat=document.getElementById("dchat");var d=document.createElement("div");d.className="dbubble "+cls;chat.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d;}
+var ws=null,stream=null,ctx=null,proc=null,srcNode=null,stopTimer=null;
+var playCtx=null,nextPlay=0,sources=[];
+var inBubble=null,outBubble=null,inText="",outText="";
+function b64encode(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+function downsample(input,inRate){
+ var ratio=inRate/16000,outLen=Math.floor(input.length/ratio),out=new Int16Array(outLen);
+ for(var i=0;i<outLen;i++){var v=input[Math.floor(i*ratio)];v=Math.max(-1,Math.min(1,v));out[i]=v<0?v*32768:v*32767;}
+ return out.buffer;
+}
+function playPcm(b64){
+ try{
+  if(!playCtx)playCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(playCtx.state==="suspended")playCtx.resume();
+  var raw=atob(b64),bytes=new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  var pcm=new Int16Array(bytes.buffer,0,Math.floor(bytes.length/2));
+  var buf=playCtx.createBuffer(1,pcm.length,24000),ch=buf.getChannelData(0);
+  for(var j=0;j<pcm.length;j++)ch[j]=pcm[j]/32768;
+  var node=playCtx.createBufferSource();node.buffer=buf;node.connect(playCtx.destination);
+  var t=Math.max(playCtx.currentTime,nextPlay);node.start(t);nextPlay=t+buf.duration;
+  sources.push(node);node.onended=function(){sources=sources.filter(function(x){return x!==node;});};
+ }catch(e){}
+}
+function stopPlayback(){sources.forEach(function(n){try{n.stop();}catch(e){}});sources=[];nextPlay=0;}
+function cleanup(msg){
+ if(stopTimer){clearTimeout(stopTimer);stopTimer=null;}
+ if(proc){try{proc.disconnect();}catch(e){}proc=null;}
+ if(srcNode){try{srcNode.disconnect();}catch(e){}srcNode=null;}
+ if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+ if(ctx){try{ctx.close();}catch(e){}ctx=null;}
+ if(ws){try{ws.close(1000);}catch(e){}ws=null;}
+ stopPlayback();
+ btn.classList.remove("rec");btn.textContent="🎧";
+ inBubble=null;outBubble=null;inText="";outText="";
+ if(msg)status(msg);
+}
+function start(){
+ var l=lang(),t=TXT[l];
+ if(!tg||!tg.initData){status(t.fail+"Telegram");return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status(t.nomic);return;}
+ btn.disabled=true;status(t.connect);
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
+ .then(function(st){
+  stream=st;
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({action:"live_token",lang:l,initData:tg.initData})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||("HTTP "+r.status));return j;});});
+ })
+ .then(function(j){
+  btn.disabled=false;btn.classList.add("rec");btn.textContent="⏹";
+  ws=new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token="+encodeURIComponent(j.token));
+  ws.onopen=function(){
+   ws.send(JSON.stringify({setup:{model:"models/"+j.model,
+    generationConfig:{responseModalities:["AUDIO"]},
+    inputAudioTranscription:{},outputAudioTranscription:{}}}));
+  };
+  ws.onmessage=function(ev){
+   var handle=function(raw){
+    var d;try{d=JSON.parse(raw);}catch(e){return;}
+    if(d.setupComplete){
+     status(t.listen);
+     ctx=new (window.AudioContext||window.webkitAudioContext)();
+     srcNode=ctx.createMediaStreamSource(stream);
+     proc=ctx.createScriptProcessor(4096,1,1);
+     proc.onaudioprocess=function(e){
+      if(!ws||ws.readyState!==1)return;
+      var pcm=downsample(e.inputBuffer.getChannelData(0),ctx.sampleRate);
+      ws.send(JSON.stringify({realtimeInput:{audio:{data:b64encode(pcm),mimeType:"audio/pcm;rate=16000"}}}));
+     };
+     srcNode.connect(proc);proc.connect(ctx.destination);
+     stopTimer=setTimeout(function(){cleanup(t.done);},150000);
+     return;
+    }
+    var sc=d.serverContent;if(!sc)return;
+    if(sc.interrupted)stopPlayback();
+    if(sc.inputTranscription&&sc.inputTranscription.text){
+     if(!inBubble){inBubble=bubble("me");inText="";}
+     inText+=sc.inputTranscription.text;inBubble.textContent=inText;
+     inBubble.scrollIntoView({behavior:"smooth",block:"end"});
+    }
+    if(sc.outputTranscription&&sc.outputTranscription.text){
+     if(!outBubble){outBubble=bubble("ai");outText="";}
+     outText+=sc.outputTranscription.text;outBubble.textContent=outText;
+     outBubble.scrollIntoView({behavior:"smooth",block:"end"});
+    }
+    var parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
+    parts.forEach(function(part){if(part.inlineData&&part.inlineData.data)playPcm(part.inlineData.data);});
+    if(sc.turnComplete){inBubble=null;outBubble=null;inText="";outText="";}
+   };
+   if(typeof ev.data==="string")handle(ev.data);
+   else if(ev.data&&ev.data.text)ev.data.text().then(handle);
+  };
+  ws.onerror=function(){cleanup(t.fail+"WebSocket");};
+  ws.onclose=function(){if(ws)cleanup(t.done);};
+ })
+ .catch(function(e){
+  btn.disabled=false;
+  var m=String(e&&e.message||e);
+  if(/Permission|NotAllowed|denied|NotFound/i.test(m))cleanup(t.nomic);
+  else cleanup(t.fail+m);
+ });
+}
+btn.addEventListener("click",function(){
+ if(ws||stream)cleanup(TXT[lang()].done);
+ else start();
+});
 })();
 </script>
 </body>
