@@ -358,7 +358,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=4"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=5"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -712,6 +712,23 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     <h3>📊 Мій баланс</h3>
     <p>Твій тариф, заявки і статуси — прямо тут, у застосунку («Мої заявки і статуси» у Керуванні), без вигаданих цифр. Бот лише надсилає сповіщення про результат.</p>
     
+  </div>
+
+
+  <div class="panel" id="owner-broadcast" hidden>
+    <h3>📣 Розсилка власника</h3>
+    <p>Тільки для власника студії. Кожен користувач отримає текст своєю мовою. Хто написав /stop, розсилку не отримає.</p>
+    <p class="msg" id="bc-stats"></p>
+    <label>Українська<textarea id="bc-uk" rows="3" placeholder="Текст акції українською"></textarea></label>
+    <label>English<textarea id="bc-en" rows="3" placeholder="Offer text in English"></textarea></label>
+    <label>Norsk<textarea id="bc-no" rows="3" placeholder="Tilbudstekst på norsk"></textarea></label>
+    <label>Русский<textarea id="bc-ru" rows="3" placeholder="Текст акции по-русски"></textarea></label>
+    <div class="row">
+      <button type="button" id="bc-refresh">👥 Користувачі</button>
+      <button type="button" id="bc-test">🧪 Тест тільки мені</button>
+      <button type="button" id="bc-send">📣 Надіслати всім</button>
+    </div>
+    <p class="msg" id="bc-msg" aria-live="polite"></p>
   </div>
 
   <h2 id="plans-anchor">💎 Тарифи <span class="hint">відео на місяць</span></h2>
@@ -1168,7 +1185,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=4";
+ sc.src="i18n.js?v=5";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1895,6 +1912,53 @@ size();make();raf=requestAnimationFrame(tick);
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();},180);});
 document.addEventListener("visibilitychange",function(){if(document.hidden){run=false;cancelAnimationFrame(raf);}else if(!run){run=true;raf=requestAnimationFrame(tick);}});
 }catch(e){}
+})();
+</script>
+
+<script>
+/* Owner broadcast + user registry touch. Server enforces owner-only. */
+(function(){
+"use strict";
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+function call(payload){
+  if(!tg||!tg.initData)return Promise.reject(new Error("Відкрий застосунок у Telegram, щоб дії працювали від твого імені."));
+  payload.initData=tg.initData;
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||("HTTP "+r.status));return j;});});
+}
+function lang(){try{return localStorage.getItem("odesit-lang")||"uk";}catch(e){return "uk";}}
+if(tg&&tg.initData){call({action:"touch",lang:lang()}).catch(function(){});}
+var uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+if(uid!==7789590836)return;
+var box=document.getElementById("owner-broadcast");if(!box)return;
+box.hidden=false;
+var msg=document.getElementById("bc-msg"),stats=document.getElementById("bc-stats");
+function showStats(st){
+  if(!st)return;
+  stats.textContent="Користувачів: "+st.total+" · активних: "+st.active+" · відписалися: "+st.opt_out+
+    " · UA "+st.by_lang.uk+" / EN "+st.by_lang.en+" / NO "+st.by_lang.no+" / RU "+st.by_lang.ru;
+}
+function refresh(){call({action:"broadcast_stats"}).then(function(j){showStats(j.stats);}).catch(function(e){msg.textContent="⚠️ "+e.message;});}
+function texts(){return{uk:document.getElementById("bc-uk").value.trim(),
+  en:document.getElementById("bc-en").value.trim(),
+  no:document.getElementById("bc-no").value.trim(),
+  ru:document.getElementById("bc-ru").value.trim()};}
+document.getElementById("bc-refresh").addEventListener("click",refresh);
+document.getElementById("bc-test").addEventListener("click",function(){
+  msg.textContent="⏳ Надсилаю…";
+  call({action:"broadcast",mode:"test",lang:lang(),texts:texts()})
+    .then(function(j){msg.textContent="✅ Тест надіслано тобі в Telegram.";showStats(j.stats);})
+    .catch(function(e){msg.textContent="⚠️ "+e.message;});
+});
+document.getElementById("bc-send").addEventListener("click",function(){
+  if(!window.confirm("Надіслати розсилку всім користувачам?"))return;
+  msg.textContent="⏳ Надсилаю…";
+  call({action:"broadcast",mode:"send",confirm:true,texts:texts()})
+    .then(function(j){msg.textContent="✅ Надіслано: "+j.sent+" · помилок: "+j.failed;showStats(j.stats);})
+    .catch(function(e){msg.textContent="⚠️ "+e.message;});
+});
+refresh();
 })();
 </script>
 </body>
