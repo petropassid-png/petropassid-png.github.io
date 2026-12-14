@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 3 відео безкоштовно, далі тарифи від $10/місяць.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0A0A0C">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
 <title>Odesit AI Studio — монтаж відео командою AI-агентів</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -806,8 +806,8 @@ function safe(fn){ try{ fn(); }catch(e){} }
 if (tg) {
   safe(function(){ tg.ready(); });
   safe(function(){ tg.expand(); });
-  safe(function(){ tg.setHeaderColor("#050505"); });
-  safe(function(){ tg.setBackgroundColor("#050505"); });
+  safe(function(){ tg.setHeaderColor("#0A0A0C"); });
+  safe(function(){ tg.setBackgroundColor("#0A0A0C"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","ai","profile"];
@@ -821,7 +821,7 @@ function showPage(name, push){
   current = name;
   document.body.dataset.page = name;
   if (name === "manage" && sec) document.body.dataset.section = sec; else delete document.body.dataset.section;
-  safe(function(){ if(tg){ var c = (name==="manage" && sec==="teachers") ? "#0e2a23" : "#050505"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
+  safe(function(){ if(tg){ var c = (name==="manage" && sec==="teachers") ? "#0e2a23" : "#0A0A0C"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
   document.querySelectorAll(".secchips button").forEach(function(b){ b.classList.toggle("on", b.dataset.sec === sec); });
   document.querySelectorAll("nav button").forEach(function(b){
     var on = b.dataset.page === name;
@@ -2234,6 +2234,93 @@ btn.addEventListener("click",function(){
  if(ws||stream)cleanup(TXT[lang()].done);
  else start();
 });
+})();
+</script>
+
+<style id="vip-cinema">
+/* VIP cinema studio (Gemini concept), realistic inside Telegram WebApp.
+   Matte black, graphite cards, pale gold, purple neon, sharper radii. */
+:root{--vip-bg:#0A0A0C;--vip-card:#141418;--vip-gold:#D4AF37;--vip-gold2:#F4D77D;--vip-neon:#8B00FF;--vip-text:#E5E5EA;--vip-muted:#A79E8C}
+body{background-color:var(--vip-bg);color:var(--vip-text);
+background-image:radial-gradient(560px 300px at 88% -70px,rgba(212,175,55,.30),transparent 65%),radial-gradient(520px 320px at -14% 300px,rgba(139,0,255,.16),transparent 65%),radial-gradient(520px 360px at 112% 84%,rgba(212,175,55,.13),transparent 65%),radial-gradient(420px 260px at 50% 115%,rgba(139,0,255,.10),transparent 65%)}
+h1.pagetitle,h2,.logo,.plan .price,.statcard b{font-family:"Syne","Playfair Display",Georgia,serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
+h2{position:relative;padding-bottom:8px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:2px;border-radius:2px;
+background:linear-gradient(90deg,var(--vip-gold),rgba(212,175,55,0))}
+.card,.home-card,.info,.inapp,.team-compact,.foldercard,.fn-card,.statcard,.bizcard,.tutor-group-card{
+background:linear-gradient(165deg,rgba(139,0,255,.07),rgba(255,255,255,.015) 42%),var(--vip-card);
+border:1px solid rgba(212,175,55,.24);border-radius:12px;
+box-shadow:0 8px 32px rgba(139,0,255,.10),0 10px 28px rgba(0,0,0,.45)}
+.card:active,.home-card:active,.foldercard:active{border-color:rgba(244,215,125,.65)}
+.tile{border-radius:12px;border-color:rgba(212,175,55,.30);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.home-hero,.hero{border-radius:14px;box-shadow:0 16px 40px rgba(212,175,55,.30),0 8px 32px rgba(139,0,255,.18)}
+.home-cta,.free{border-radius:10px}
+.chip,.langbar button,.stats-period a{border-radius:9px}
+input,textarea,select{border-radius:10px!important}
+.dbubble{border-radius:14px}
+.dbubble.ai{background:linear-gradient(165deg,rgba(139,0,255,.10),rgba(255,255,255,.02)),var(--vip-card);border:1px solid rgba(212,175,55,.22)}
+.dcomposer{border-radius:14px;border:1px solid rgba(212,175,55,.28);background:rgba(20,20,24,.92)}
+.dcomposer #liveBtn{border:1.5px solid rgba(212,175,55,.75);box-shadow:0 0 0 3px rgba(212,175,55,.16),0 0 18px rgba(212,175,55,.30)}
+.dcomposer #liveBtn.rec{border-color:#ff4d4d;box-shadow:0 0 0 3px rgba(255,45,45,.22),0 0 20px rgba(255,45,45,.45)}
+/* REC statuses for the agent team */
+.agent-row{align-items:center;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid rgba(212,175,55,.10)}
+.agent-row::after{content:"● REC";flex:none;margin-left:auto;padding-left:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+font-size:9px;font-weight:800;letter-spacing:.14em;color:#ff4d4d;animation:vipRec 1.6s ease-in-out infinite}
+@keyframes vipRec{0%,100%{opacity:1}50%{opacity:.35}}
+/* Tariffs as closed-screening tickets */
+.plans{gap:13px}
+.plan{border-radius:12px;background:linear-gradient(165deg,rgba(139,0,255,.08),rgba(255,255,255,.015) 45%),var(--vip-card);
+border:1px solid rgba(212,175,55,.30);box-shadow:0 10px 32px rgba(0,0,0,.5);overflow:hidden}
+.plan::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+background:repeating-linear-gradient(180deg,var(--vip-gold) 0 7px,transparent 7px 14px);opacity:.75}
+.plan.hot{border-color:rgba(244,215,125,.80);box-shadow:0 12px 38px rgba(212,175,55,.32),0 8px 32px rgba(139,0,255,.16)}
+.plan.premium{border:1.5px solid var(--vip-gold);box-shadow:0 12px 40px rgba(212,175,55,.38)}
+.plan .price{color:var(--vip-gold2)}
+.plan ul{border-top:1px dashed rgba(212,175,55,.35)}
+.badge{border-radius:7px;letter-spacing:.05em;text-transform:uppercase}
+/* Big gold download button inside the app */
+.vip-download,a[download].vip-download{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+min-height:56px;margin-top:12px;padding:15px 17px;border-radius:10px;text-decoration:none;text-align:center;
+font-size:16px;font-weight:900;letter-spacing:.06em;color:#241803;
+background:linear-gradient(90deg,#C9972F,var(--vip-gold2) 55%,#C9972F);
+box-shadow:0 12px 34px rgba(212,175,55,.42);transition:transform .15s}
+.vip-download:active{transform:scale(.98)}
+[data-my-list] [data-download]{display:flex!important;align-items:center;justify-content:center;gap:9px;width:100%!important;
+min-height:56px;margin-top:12px;padding:15px 17px!important;border:0!important;border-radius:10px!important;
+font-size:16px!important;font-weight:900!important;letter-spacing:.06em;color:#241803!important;cursor:pointer;
+background:linear-gradient(90deg,#C9972F,var(--vip-gold2) 55%,#C9972F)!important;
+box-shadow:0 12px 34px rgba(212,175,55,.42);transition:transform .15s}
+[data-my-list] [data-download]:active{transform:scale(.98)}
+[data-my-list] [data-download]:disabled{opacity:.65}
+.prof{border-radius:12px;border-color:rgba(212,175,55,.26);background:rgba(20,20,24,.75)}
+.prof .st{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+/* Film-strip VIP dock */
+nav{border-radius:14px;background:rgba(10,10,12,.94);border:1px solid rgba(212,175,55,.34);
+box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 24px rgba(139,0,255,.14)}
+nav::before{content:"";position:absolute;left:14px;right:14px;top:4px;height:4px;pointer-events:none;opacity:.55;
+background:repeating-linear-gradient(90deg,rgba(212,175,55,.85) 0 7px,transparent 7px 16px);border-radius:2px}
+nav button{border-radius:10px}
+nav button.on{color:var(--vip-gold2);background:rgba(212,175,55,.13);box-shadow:inset 0 0 0 1px rgba(212,175,55,.35)}
+.support-fab{border:1.5px solid rgba(212,175,55,.7);box-shadow:0 10px 30px rgba(212,175,55,.40)}
+@media (prefers-reduced-motion:reduce){.agent-row::after{animation:none}.vip-download{transition:none}}
+</style>
+<script>
+/* VIP cinema: camera-shutter haptic on main actions + gold styling for any
+   download link that appears in My requests. Telegram WebApp only, safe no-op outside. */
+(function(){"use strict";
+ var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+ document.addEventListener("click",function(e){
+   var t=e.target&&e.target.closest?e.target.closest(".plan,.vip-download,.home-cta,.free,#liveBtn"):null;
+   if(t&&tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred("medium");}catch(err){}}
+ },true);
+ function mark(){
+   document.querySelectorAll("[data-my-list] a[href]").forEach(function(a){
+     if(/скачати|завантажити|download|скачать|last ned/i.test(a.textContent||""))a.classList.add("vip-download");
+   });
+ }
+ mark();
+ var box=document.querySelector("[data-my-list]");
+ if(box&&window.MutationObserver){new MutationObserver(mark).observe(box,{childList:true,subtree:true});}
 })();
 </script>
 </body>
