@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео, веде твій Telegram-канал. Перші 3 відео безкоштовно.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#050505">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -327,7 +327,6 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
     <button type="button" class="foldercard" data-folder="masters" data-keys="майстри ремонт сантехнік електрик послуги заявка"><span class="ic">🔧</span><b>Майстри</b><span>Ремонт і послуги, заявка майстру</span></button>
     <button type="button" class="foldercard" data-folder="auto" data-keys="авто машина купити модель двигун ціна країна"><span class="ic">🚗</span><b>Авто</b><span>Пошук авто за країною і ціною</span></button>
     <button type="button" class="foldercard" data-folder="channel" data-keys="канал пости бізнес"><span class="ic">📢</span><b>Канал</b><span>Пости і бізнес-інструменти</span></button>
-    <button type="button" class="foldercard" data-folder="growth" data-keys="ріст статистика продажі акаунти підписники"><span class="ic">📈</span><b>Ріст</b><span>Статистика продажів і акаунтів</span></button>
     <button type="button" class="foldercard" data-folder="tools" data-keys="інструменти функції фото голос переклад помічник"><span class="ic">🧩</span><b>Інструменти</b><span>Фото, голос, переклад і помічники</span></button>
   </div>
   <div class="msec" id="sec-channel"><h2>📢 Канал</h2>
@@ -390,7 +389,6 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 <div class="fn-card"><b>🖼 Картинки й дизайн</b> <span class="fn-status">Доступно</span><p>AI-картинки FLUX і Krea, обкладинки й пости.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=image">Запустити</a></div></div>
 <div class="fn-card"><b>🎙 Озвучка</b> <span class="fn-status">Доступно</span><p>Живий голос ElevenLabs для відео й постів.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=voiceover">Запустити</a></div></div>
 <div class="fn-card"><b>📢 Пости каналу</b> <span class="fn-status">Premium</span><p>Чернетки, бухгалтер і просування.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=channel">Запустити</a></div></div>
-<div class="fn-card"><b>📊 Статистика</b> <span class="fn-status">Доступно</span><p>Продажі, акаунти, приріст і відтік підписників.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=biz_account_stats">Запустити</a></div></div>
 <div class="fn-card"><b>🚗 Пошук авто</b> <span class="fn-status">Доступно</span><p>Модель, двигун і ціна одним запитом — рекомендації майданчиків за країною.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=car_search">Запустити</a></div></div>
 <div class="fn-card"><b>🧰 Всі інструменти</b> <span class="fn-status">Доступно</span><p>Canva, Runway, FLUX, ElevenLabs і ще.</p><div class="fn-actions"><a href="https://t.me/OdesitStudioBot?start=studio_tools">Запустити</a></div></div>
 </div>
@@ -738,36 +736,6 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 
 
 
-<section class="page" id="page-agents">
-  <h1 class="pagetitle">📈 Ріст і статистика</h1>
-  <div class="sub">Продажі, замовлення, кліки й акаунти твого каналу — реальні цифри відкриває бот тільки власнику</div>
-  <div class="stats-period" aria-label="Період статистики">
-    <a href="https://t.me/OdesitStudioBot?start=biz_stats_today">Сьогодні</a>
-    <a href="https://t.me/OdesitStudioBot?start=biz_stats_7">7 днів</a>
-    <a href="https://t.me/OdesitStudioBot?start=biz_stats_30">30 днів</a>
-  </div>
-  <h2>💰 Продажі</h2>
-  <div class="panel"><h3>Продажі з'являться після підключення каналу</h3><p>Виручка, замовлення, середній чек і воронка рахуються з журналу бота — без вигаданих цифр. Точні дані за період покаже бот власнику.</p>
-  <a class="free" href="https://t.me/OdesitStudioBot?start=biz_sales_stats">💰 Моя статистика продажів у боті</a></div>
-  <h2>📡 Моя статистика прямо тут</h2>
-  <div class="panel" id="live-stats"><p id="live-status">🟢 Живі дані власника оновлюються автоматично</p>
-  <div id="owner-dashboard"></div>
-  <a class="free" href="https://t.me/OdesitStudioBot?start=biz_account_stats">📊 Моя статистика в боті</a></div>
-  <h2>🔌 Підключені акаунти</h2>
-  <div class="panel"><p>Кожен твій канал окремо в боті: назва, тип, підписники зараз, приріст, відтік, чистий ріст, пости, кліки, замовлення й продажі за період. Тільки акаунти власника — чужі дані не показуються.</p>
-  <a class="free" href="https://t.me/OdesitStudioBot?start=biz_account_stats">👥 Мої підключені акаунти в боті</a></div>
-  <h2>📊 Приріст / відтік / чистий ріст</h2>
-  <div class="note">Бот робить щоденний знімок кількості підписників. Telegram Bot API дає тільки загальну кількість, тому приріст і відтік рахуються за різницею знімків, а не поіменно. Історію до першого знімка бот не вигадує.</div>
-  <h2>🤖 Telegram-бот студії</h2>
-  <div class="note">Статистика бота агрегована, без імен і ID клієнтів у застосунку. Точні цифри відкриває бот власнику каналу.</div>
-  <div class="honest"><h3>Звідки цифри</h3><ul><li>Продажі й виручка — тільки з журналу бота та продажів, підтверджених власником.</li><li>Підписників бот перевіряє через Telegram, якщо він адміністратор каналу.</li><li>Telegram Bot API не дає повної історії переглядів і охоплення, тому бот не вигадує ці цифри.</li><li>Статичний застосунок не бачить приватних даних клієнта: особиста статистика відкривається тільки в боті власнику каналу.</li></ul></div>
-  <details class="more"><summary>🤖 Команда й інструменти студії</summary>
-  <div class="grid" id="agents-grid"></div>
-  <div class="info" id="tools-list"></div>
-  <div class="note">Нові безкоштовні інструменти підключаємо при оновленнях — вони з'являться тут автоматично. Показуємо тільки ті, що реально працюють.</div>
-  </details>
-  <a class="free" href="https://t.me/OdesitStudioBot?start=video">🎬 Дати задачу команді</a>
-</section>
 
 
 <section class="page" id="page-profile">
@@ -814,7 +782,6 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 <nav aria-label="Розділи застосунку">
   <button type="button" class="on" data-page="home" aria-current="page"><i aria-hidden="true">🏠</i>Огляд</button>
   <button type="button" data-page="manage"><i aria-hidden="true">🛠</i>Керування</button>
-  <button type="button" data-page="agents"><i aria-hidden="true">📈</i>Ріст</button>
   <button type="button" data-page="profile"><i aria-hidden="true">💎</i>Тарифи</button>
 </nav>
 <script>
@@ -829,8 +796,8 @@ if (tg) {
   safe(function(){ tg.setBackgroundColor("#050505"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
-var PAGES = ["home","manage","agents","profile"];
-var ALIAS = {plans:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/functions",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage/functions",channelshop:"manage/channel",home_smart:"manage/content"};
+var PAGES = ["home","manage","profile"];
+var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/functions",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage/functions",channelshop:"manage/channel",home_smart:"manage/content"};
 var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
@@ -883,7 +850,6 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 var FOLDER_SECTIONS={video:["content"],teachers:["teachers"],masters:["masters"],auto:["auto"],channel:["channel"],tools:["functions"]};
 var SECTION_FOLDER={content:"video",teachers:"teachers",masters:"masters",auto:"auto",channel:"channel",functions:"tools"};
 function openFolder(folder){
-  if(folder==="growth"){ showPage("agents",true); return; }
   var secs=FOLDER_SECTIONS[folder]||[];
   document.body.dataset.folder=folder;
   document.querySelectorAll("#page-manage .msec").forEach(function(el){
@@ -1277,56 +1243,6 @@ function renderRegistry(reg){
 }
 
 
-// Live owner statistics: secure API validating Telegram initData.
-// Auto-refresh every 30s; every block shows its source update time.
-var STATS_API_URL="https://odesit-stats.odesit-studio.workers.dev/api/stats";
-var LIVE_L={
- uk:{allaccounts:"🔌 Всі мої підключені акаунти",connected:"підключено",available:"доступно",noanalytics:"аналітика недоступна",agentbots:"ботів-агентів",publishing:"публікація",live:"🟢 Живі дані",updated:"оновлено",token:"🟢 Сервер статистики працює, дані синхронізуються автоматично. Якщо цифри не з'явились, відкрий застосунок із Telegram.",followers:"підписників",today:"сьогодні",posts:"постів",stories:"сторіс",dms:"непрочитаних DM",views30:"переглядів за 30 днів",songs:"пісень",users:"користувачів",paid:"платних",top:"🏆 Топ відео",subs:"підписників",status:"статус",latest:"останній пост"},
- en:{allaccounts:"🔌 All my connected accounts",connected:"connected",available:"available",noanalytics:"analytics unavailable",agentbots:"agent bots",publishing:"publishing",live:"🟢 Live data",updated:"updated",token:"🟢 Stats server is live and data syncs automatically. If numbers do not appear, open the app from Telegram.",followers:"followers",today:"today",posts:"posts",stories:"stories",dms:"unread DMs",views30:"views in 30 days",songs:"songs",users:"users",paid:"paid",top:"🏆 Top videos",subs:"subscribers",status:"status",latest:"latest post"},
- no:{allaccounts:"🔌 Alle tilkoblede kontoer mine",connected:"tilkoblet",available:"tilgjengelig",noanalytics:"analyse utilgjengelig",agentbots:"agent-boter",publishing:"publisering",live:"🟢 Live-data",updated:"oppdatert",token:"🟡 Statistikkserveren er klar og data synkroniseres. Ett steg gjenstår for eieren: ny bot-token via det sikre skjemaet — da vises tallene rett her. Foreløpig viser boten nøyaktige data.",followers:"følgere",today:"i dag",posts:"innlegg",stories:"stories",dms:"uleste DM",views30:"visninger på 30 dager",songs:"sanger",users:"brukere",paid:"betalte",top:"🏆 Toppvideoer",subs:"abonnenter",status:"status",latest:"siste innlegg"},
- ru:{allaccounts:"🔌 Все мои подключённые аккаунты",connected:"подключено",available:"доступно",noanalytics:"аналитика недоступна",agentbots:"ботов-агентов",publishing:"публикация",live:"🟢 Живые данные",updated:"обновлено",token:"🟡 Сервер статистики готов, данные синхронизируются. Остался один шаг владельца: новый токен бота через защищённую форму — и цифры появятся прямо здесь. Пока точные данные открывает бот.",followers:"подписчиков",today:"сегодня",posts:"постов",stories:"сторис",dms:"непрочитанных DM",views30:"просмотров за 30 дней",songs:"песен",users:"пользователей",paid:"платных",top:"🏆 Топ видео",subs:"подписчиков",status:"статус",latest:"последний пост"}};
-function liveT(){return LIVE_L[curLang]||LIVE_L.uk;}
-function fmtTime(ts){if(!ts)return"—";var d=new Date(ts*1000);return d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
-function num(v){if(v==null||isNaN(Number(v)))return"—";var n=Math.round(Number(v)),neg=n<0;n=Math.abs(n);var out=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"-":"")+out;}
-function dashCard(title,body,ts){var t=liveT();return '<div class="fn-card"><b>'+esc(title)+'</b><p>'+body+'<br><small>'+t.updated+' '+fmtTime(ts)+'</small></p></div>';}
-function renderDashboard(dash){
-  var box=document.getElementById("owner-dashboard"); if(!box||!dash||!dash.blocks)return false;
-  var b=dash.blocks,t=liveT(),html="";
-  if(b.instagram)html+=dashCard("📸 Instagram @"+b.instagram.handle,
-    "👥 "+num(b.instagram.followers)+" "+t.followers+" ("+(b.instagram.followers_today_delta>=0?"+":"")+num(b.instagram.followers_today_delta)+" "+t.today+") • 📝 "+num(b.instagram.posts)+" "+t.posts+" • ⭕ "+num(b.instagram.stories_active)+" "+t.stories+" • 📩 "+num(b.instagram.unread_dms)+" "+t.dms,b.instagram.source_updated_at);
-  if(b.top_reels)html+=dashCard(t.top,(b.top_reels.items||[]).map(function(r){return esc(r.label)+": 👁 "+num(r.views)+" ❤️ "+num(r.likes);}).join("<br>"),b.top_reels.source_updated_at);
-  if(b.tiktok)html+=dashCard("🎵 TikTok @"+b.tiktok.handle,
-    "👥 "+num(b.tiktok.followers)+" "+t.followers+" • 👁 "+num(b.tiktok.views_30d)+" "+t.views30,b.tiktok.source_updated_at);
-  if(b.x)html+=dashCard("𝕏 @"+b.x.handle,t.status+": "+esc(b.x.status||"—")+" • "+t.latest+": "+esc(b.x.latest_post_date||"—"),b.x.source_updated_at);
-  if(b.vibes)html+=dashCard("🎧 ODESIT VIBES","👥 "+num(b.vibes.subscribers)+" "+t.subs+" • 🎵 "+num(b.vibes.songs)+" "+t.songs,b.vibes.source_updated_at);
-  if(b.news)html+=dashCard("📰 ODESIT NEWS","👥 "+num(b.news.subscribers)+" "+t.subs,b.news.source_updated_at);
-  if(b.studio_bot)html+=dashCard("🤖 Odesit AI Studio","👥 "+num(b.studio_bot.users)+" "+t.users+" • ⭐ "+num(b.studio_bot.paid)+" "+t.paid,b.studio_bot.source_updated_at);
-  if(dash.accounts&&dash.accounts.length){
-    html+='<div class="fn-card"><b>'+t.allaccounts+'</b><p>'+dash.accounts.map(function(a){
-      var st=a.status==="connected"?("🟢 "+t.connected):("🟡 "+t.available);
-      var m=a.metric==null?t.noanalytics:(num(a.metric)+" "+(a.metric_label==="agent-bots"?t.agentbots:a.metric_label==="publishing"?t.publishing:a.metric_label==="users"?t.users:a.metric_label==="subscribers"?t.subs:t.followers));
-      return esc(a.platform)+" @"+esc(a.handle)+" — "+st+" • "+m+(a.source_updated_at?" • "+t.updated+" "+fmtTime(a.source_updated_at):"");
-    }).join("<br>")+'</p></div>';
-  }
-  if(html){box.innerHTML=html;return true;}
-  return false;
-}
-function renderLiveStats(){
-  var status=document.getElementById("live-status");
-  if(!STATS_API_URL||!tg||!tg.initData){if(status)status.textContent=liveT().token;return;}
-  fetch(STATS_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({initData:tg.initData,days:30})})
-   .then(function(r){return r.ok?r.json():{ok:false,code:r.status};})
-   .then(function(d){
-     var t=liveT();
-     if(d&&d.ok&&renderDashboard(d.dashboard)){
-       if(status)status.textContent=t.live+" • "+t.updated+" "+fmtTime(d.updated_at);
-       return;
-     }
-     if(status)status.textContent=t.token;
-   }).catch(function(){ if(status)status.textContent=liveT().token; });
-}
-setInterval(function(){ if(!document.hidden)renderLiveStats(); },30000);
 // My functions: client selection saved locally.
 function myFunctions(){ try{return JSON.parse(localStorage.getItem("odesit-my-functions")||"[]");}catch(e){return[];} }
 function renderMyFunctions(){
@@ -1352,7 +1268,7 @@ document.querySelectorAll(".fn-toggle").forEach(function(b){
     renderMyFunctions();
   });
 });
-renderRegistry(REG_FALLBACK); renderMyFunctions(); renderLiveStats();
+renderRegistry(REG_FALLBACK); renderMyFunctions();
 safe(function(){
   fetch("studio-registry.json", {cache:"no-cache"}).then(function(r){
     return r.ok ? r.json() : null;
