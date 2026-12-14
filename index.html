@@ -369,7 +369,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=19"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=20"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -762,6 +762,19 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     
   </div>
 
+
+
+  <div class="panel" id="byok-panel">
+    <h3>🔑 Мій ключ Anthropic</h3>
+    <p>Підключи власний ключ Anthropic — і Dictator працюватиме за твій баланс, а не за баланс студії. Ключ зберігається тільки зашифрованим на сервері студії, у застосунку не показується і нікому не передається. Видалити можна будь-коли.</p>
+    <p class="msg" id="byok-status" aria-live="polite"></p>
+    <label>Ключ Anthropic<input type="password" id="byok-key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="sk-ant-…"></label>
+    <div class="row">
+      <button type="button" id="byok-save">🔑 Підключити ключ</button>
+      <button type="button" id="byok-delete" hidden>🗑 Видалити ключ</button>
+    </div>
+    <p class="msg" id="byok-msg" aria-live="polite"></p>
+  </div>
 
   <div class="panel" id="owner-broadcast" hidden>
     <h3>📣 Розсилка власника</h3>
@@ -1260,7 +1273,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=19";
+ sc.src="i18n.js?v=20";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -2461,6 +2474,57 @@ window.__odesitSnow={pause:function(){if(run){run=false;cancelAnimationFrame(raf
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();},180);});
 document.addEventListener("visibilitychange",function(){if(document.hidden){run=false;cancelAnimationFrame(raf);last=0;}else if(!run&&!document.body.classList.contains("live-active")){run=true;last=0;raf=requestAnimationFrame(tick);}});
 }catch(e){}
+})();
+</script>
+
+
+<script>
+/* Client Anthropic key (BYOK): the key is sent once over HTTPS to the
+   Worker, validated there and stored AES-GCM encrypted. The app never
+   receives it back and never displays it; the input is cleared after save. */
+(function(){
+"use strict";
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+var TXT={
+ uk:{checking:"⏳ Перевіряю статус ключа…",on:"✅ Твій ключ Anthropic підключено. Dictator працює за твій баланс.",off:"Ключ ще не підключено — Dictator працює за баланс студії.",saving:"⏳ Перевіряю ключ в Anthropic…",saved:"✅ Ключ підключено і збережено зашифрованим.",deleted:"🗑 Ключ видалено. Dictator знову працює за баланс студії.",empty:"Встав ключ Anthropic, який починається з sk-ant-.",confirmDel:"Видалити твій ключ Anthropic зі студії?",openTg:"Відкрий застосунок у Telegram, щоб дії працювали від твого імені."},
+ en:{checking:"⏳ Checking key status…",on:"✅ Your Anthropic key is connected. Dictator uses your balance.",off:"No key connected yet — Dictator uses the studio balance.",saving:"⏳ Checking the key with Anthropic…",saved:"✅ Key connected and stored encrypted.",deleted:"🗑 Key deleted. Dictator uses the studio balance again.",empty:"Paste your Anthropic key starting with sk-ant-.",confirmDel:"Delete your Anthropic key from the studio?",openTg:"Open the app in Telegram so actions run as you."},
+ no:{checking:"⏳ Sjekker nøkkelstatus…",on:"✅ Anthropic-nøkkelen din er koblet til. Dictator bruker saldoen din.",off:"Ingen nøkkel tilkoblet ennå — Dictator bruker studiosaldoen.",saving:"⏳ Sjekker nøkkelen hos Anthropic…",saved:"✅ Nøkkelen er tilkoblet og lagret kryptert.",deleted:"🗑 Nøkkelen er slettet. Dictator bruker studiosaldoen igjen.",empty:"Lim inn Anthropic-nøkkelen som starter med sk-ant-.",confirmDel:"Slette Anthropic-nøkkelen din fra studioet?",openTg:"Åpne appen i Telegram slik at handlinger kjøres som deg."},
+ ru:{checking:"⏳ Проверяю статус ключа…",on:"✅ Твой ключ Anthropic подключён. Dictator работает за твой баланс.",off:"Ключ ещё не подключён — Dictator работает за баланс студии.",saving:"⏳ Проверяю ключ в Anthropic…",saved:"✅ Ключ подключён и сохранён зашифрованным.",deleted:"🗑 Ключ удалён. Dictator снова работает за баланс студии.",empty:"Вставь ключ Anthropic, который начинается с sk-ant-.",confirmDel:"Удалить твой ключ Anthropic из студии?",openTg:"Открой приложение в Telegram, чтобы действия работали от твоего имени."}
+};
+function lang(){try{var l=localStorage.getItem("odesit-lang")||"uk";return TXT[l]?l:"uk";}catch(e){return "uk";}}
+function t(k){return TXT[lang()][k];}
+function call(payload){
+  if(!tg||!tg.initData)return Promise.reject(new Error(t("openTg")));
+  payload.initData=tg.initData;
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||("HTTP "+r.status));return j;});});
+}
+var status=document.getElementById("byok-status"),msg=document.getElementById("byok-msg"),
+    input=document.getElementById("byok-key"),save=document.getElementById("byok-save"),
+    del=document.getElementById("byok-delete");
+if(!status||!input||!save||!del)return;
+function show(connected){status.textContent=connected?t("on"):t("off");del.hidden=!connected;}
+status.textContent=t("checking");
+call({action:"anthropic_key_status"}).then(function(j){show(!!j.connected);})
+  .catch(function(){status.textContent=t("off");});
+save.addEventListener("click",function(){
+  var key=input.value.trim();
+  if(!key){msg.textContent="⚠️ "+t("empty");return;}
+  save.disabled=true;msg.textContent=t("saving");
+  call({action:"anthropic_key_set",key:key}).then(function(){
+    input.value="";show(true);msg.textContent=t("saved");
+  }).catch(function(e){msg.textContent="⚠️ "+e.message;})
+    .then(function(){save.disabled=false;});
+});
+del.addEventListener("click",function(){
+  if(!window.confirm(t("confirmDel")))return;
+  del.disabled=true;
+  call({action:"anthropic_key_delete"}).then(function(){
+    input.value="";show(false);msg.textContent=t("deleted");
+  }).catch(function(e){msg.textContent="⚠️ "+e.message;})
+    .then(function(){del.disabled=false;});
+});
 })();
 </script>
 
