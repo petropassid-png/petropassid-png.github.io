@@ -275,10 +275,10 @@
   ],
   "updated_at": "2026-12-14",
   "features": {
-    "free_trial": "First 3 videos free; then START $10 / PRO $25 / STUDIO $60 per month",
+    "free_trial": "First 3 videos free with limits (720p, watermark); then only full Premium $60/month (4700 Stars, 100 videos, 1080p, no watermark)",
     "premium_instagram": "Story drafts 60/month, 9:16 brand images, NO/UA/EN, Telegram controls; publishing only after official Meta connection and owner confirmation",
     "owner_user_stats": "Owner-only Telegram button: total/new/active users, free trials, paid plans",
-    "premium_shop_channel": "Channel/shop management by separate agreement (not included in STUDIO $60); cart, delivery, price analyst, accountant PDF/CSV",
+    "premium_shop_channel": "Channel/shop management by separate agreement (not included in Premium $60); cart, delivery, price analyst, accountant PDF/CSV",
     "honest_limits": [
       "Mini App visits are not counted exactly without a server",
       "Client Instagram autoposting needs official Meta OAuth",
