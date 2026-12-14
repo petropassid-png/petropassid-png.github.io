@@ -762,14 +762,31 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 
 
 <section class="page" id="page-ai">
-  <h1 class="pagetitle">🤖 AI</h1>
-  <h2>🤖 AI-чат</h2>
+  <h1 class="pagetitle">🎙 Dictator</h1>
+  <div class="sub">Диктовка, розбір повідомлень і чернетки відповідей. Нічого не надсилається без твого підтвердження.</div>
+<h2>🎙 Dictator</h2>
+<div class="panel"><h3>🎙 Диктовка голосом</h3>
+<p>Натисни мікрофон біля поля і говори українською — текст з'явиться тут. Потім скопіюй куди треба. Нічого нікуди не надсилається без твого підтвердження.</p>
+<textarea id="dictator-text" rows="4" placeholder="Тут з'явиться надиктований текст…"></textarea>
+<div class="fn-actions"><button type="button" class="free" id="dictator-copy">📋 Копіювати текст</button><button type="button" class="free" id="dictator-clear">🧹 Очистити</button></div>
+<p class="msg" id="dictator-status" aria-live="polite"></p></div>
+<div class="panel"><h3>✉️ Розбір повідомлення і чернетка відповіді</h3>
+<p>Встав повідомлення, яке тобі написали. Dictator розбере суть: від кого, чого хочуть, чи треба терміново — і підготує чернетку відповіді. Спочатку чернетка, надсилання тільки після твого підтвердження. Історію не видаляємо.</p>
+<textarea id="dictator-msg" rows="4" placeholder="Встав сюди повідомлення для розбору…"></textarea>
+<div class="fn-actions"><button type="button" class="free" id="dictator-draft">✍️ Розібрати і зробити чернетку</button></div>
+<p class="msg">Чернетку покаже AI-чат. Перевір її і тільки тоді надсилай сам.</p></div>
+<div class="honest"><h3>Правила Dictator</h3><ul>
+<li>Ніколи не надсилає повідомлення від твого імені і не видаляє історію без твого явного підтвердження. Спочатку чернетка.</li>
+<li>Відповідає стисло, структуровано й українською.</li>
+<li>У непрочитаних чатах виділяє суть: від кого, чого хочуть, чи потрібен терміновий фідбек.</li>
+<li>Чесно: це функція Dictator у нашому застосунку, а не macOS-застосунок Telegram Dictator — він у Mini App не вбудовується. Диктовка працює через розпізнавання мови твого телефона; якщо Telegram його блокує, натисни мікрофон на клавіатурі телефона.</li>
+</ul></div>
 <div class="inapp" id="inapp-ai">
-<h3>🤖 Запитай AI — прямо в застосунку</h3>
-<p>Це наш AI-чат на Claude від Odesit AI Studio, а не вбудований AI Telegram: у Telegram немає офіційного AI, який можна вбудувати в Mini App. Відповідь приходить сюди, без переходу в бот. Одне питання списує 1 повідомлення з ліміту твого тарифу (Стандарт 200, Про 600, Преміум 2000).</p>
+<h3>🎙 Запитай Dictator</h3>
+<p>Dictator працює на Claude від Odesit AI Studio. Одне питання списує 1 повідомлення з ліміту твого тарифу (Стандарт 200, Про 600, Преміум 2000). Чернетку перевір і тільки тоді надсилай сам.</p>
 <form data-ai-chat>
-<textarea name="question" rows="3" maxlength="1000" required placeholder="Твоє питання AI (до 1000 символів)"></textarea>
-<button type="submit">🤖 Запитати</button></form>
+<textarea name="question" rows="3" maxlength="1000" required placeholder="Твоє питання Dictator (до 1000 символів)"></textarea>
+<button type="submit">🎙 Запитати Dictator</button></form>
 <p class="msg" data-ai-status aria-live="polite"></p>
 <div data-ai-answer></div>
 </div>
@@ -815,7 +832,7 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 <nav aria-label="Розділи застосунку">
   <button type="button" class="on" data-page="home" aria-current="page"><i aria-hidden="true">🏠</i>Огляд</button>
   <button type="button" data-page="manage"><i aria-hidden="true">🛠</i>Керування</button>
-  <button type="button" data-page="ai"><i aria-hidden="true">🤖</i>AI</button>
+  <button type="button" data-page="ai"><i aria-hidden="true">🎙</i>Dictator</button>
   <button type="button" data-page="profile"><i aria-hidden="true">💎</i>Тарифи</button>
 </nav>
 <script>
@@ -1495,6 +1512,64 @@ else tick();
    }).catch(function(e){aiStatus.textContent=t.fail+e.message;btn.disabled=false;});
   });
  }
+})();
+</script>
+<script>
+// Dictator: voice dictation into text fields + draft helper. Never sends anything.
+(function(){
+ var css=document.createElement("style");
+ css.textContent=".micbtn{margin-top:6px;min-height:40px;border-radius:12px;border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.12);color:#f4d77d;font-weight:800;padding:8px 14px;cursor:pointer}.micbtn.rec{background:#b91c1c;color:#fff;border-color:#b91c1c}.micwrap{display:block}";
+ document.head.appendChild(css);
+ var LANG={uk:"uk-UA",en:"en-US",no:"nb-NO",ru:"ru-RU"};
+ function lang(){var l="uk";try{l=localStorage.getItem("odesit-lang")||"uk";}catch(e){}return LANG[l]||"uk-UA";}
+ function toast(t){var el=document.getElementById("dictator-status");if(el)el.textContent=t;}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var active=null;
+ function dictate(field,btn){
+  if(active){active.stop();return;}
+  if(!SR){toast("🎙 Розпізнавання мови недоступне у цьому вікні Telegram. Натисни мікрофон на клавіатурі телефона і диктуй у поле.");field.focus();return;}
+  var rec=new SR();rec.lang=lang();rec.interimResults=false;rec.maxAlternatives=1;
+  active=rec;btn.classList.add("rec");btn.textContent="⏹ Слухаю… натисни щоб зупинити";
+  rec.onresult=function(ev){
+   var txt="";for(var i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript;
+   txt=txt.trim();if(!txt)return;
+   var cur=field.value;field.value=cur?(cur.replace(/\s+$/,"")+" "+txt):txt;
+   field.dispatchEvent(new Event("input",{bubbles:true}));toast("✅ Надиктовано. Перевір текст перед надсиланням.");
+  };
+  rec.onerror=function(ev){toast("🎙 Не вдалося розпізнати ("+(ev.error||"помилка")+"). Спробуй мікрофон на клавіатурі телефона.");};
+  rec.onend=function(){active=null;btn.classList.remove("rec");btn.textContent="🎙 Диктувати";};
+  try{rec.start();}catch(e){active=null;btn.classList.remove("rec");btn.textContent="🎙 Диктувати";}
+ }
+ function addMic(field){
+  if(field.dataset.mic)return;field.dataset.mic="1";
+  var btn=document.createElement("button");btn.type="button";btn.className="micbtn";btn.textContent="🎙 Диктувати";
+  btn.setAttribute("aria-label","Диктувати голосом у це поле");
+  btn.addEventListener("click",function(){dictate(field,btn);});
+  field.insertAdjacentElement("afterend",btn);
+ }
+ function scan(root){
+  (root||document).querySelectorAll("textarea,input[type=text],input[type=search],input:not([type])").forEach(function(f){
+   var n=(f.name||f.id||"").toLowerCase();
+   if(/pay_link|lesson_link|price|engine|year|mileage/.test(n))return;
+   addMic(f);
+  });
+ }
+ scan(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n.parentNode||document);});});}).observe(document.body,{childList:true,subtree:true});
+ var copy=document.getElementById("dictator-copy"),clear=document.getElementById("dictator-clear"),txt=document.getElementById("dictator-text");
+ if(copy&&txt)copy.addEventListener("click",function(){
+  txt.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt.value).then(function(){toast("📋 Скопійовано.");},function(){document.execCommand("copy");toast("📋 Скопійовано.");});
+  else{document.execCommand("copy");toast("📋 Скопійовано.");}
+ });
+ if(clear&&txt)clear.addEventListener("click",function(){txt.value="";toast("");txt.focus();});
+ var draft=document.getElementById("dictator-draft"),msg=document.getElementById("dictator-msg");
+ if(draft&&msg)draft.addEventListener("click",function(){
+  var m=msg.value.trim();if(!m){toast("Встав спочатку повідомлення для розбору.");msg.focus();return;}
+  var q=document.querySelector('[data-ai-chat] [name="question"]');
+  if(q){q.value=("Ти Dictator. Розбери повідомлення стисло українською: від кого, чого хочуть, чи треба терміновий фідбек. Потім дай чернетку відповіді. Нічого не надсилай, тільки чернетка.\n\nПовідомлення:\n"+m).slice(0,1000);
+   q.scrollIntoView({behavior:"smooth",block:"center"});toast("✍️ Запит готовий нижче. Натисни «Запитати Dictator» і перевір чернетку.");}
+ });
 })();
 </script>
 </body>
