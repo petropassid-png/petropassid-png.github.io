@@ -1946,18 +1946,75 @@ body.kb-open .support-fab{opacity:0;pointer-events:none;transform:translateY(24p
 })();
 </script>
 <script>
-/* Light snowfall, respects reduced motion, pauses when tab hidden */
+/* Cinematic snowfall: depth layers, soft-focus far/near flakes, slow swirl,
+   gentle wind gusts. Pre-rendered sprites + capped count/DPR keep it light.
+   Respects reduced motion, pauses when tab hidden. */
 (function(){
 try{
 if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var c=document.getElementById("ny-snow");if(!c||!c.getContext)return;
-var x=c.getContext("2d"),W=0,H=0,flakes=[],raf=0,run=true;
-function size(){var d=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
-function make(){flakes=[];var n=Math.min(70,Math.max(30,Math.floor(W/9)));for(var i=0;i<n;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.9,s:.25+Math.random()*.65,ph:Math.random()*6.28,sw:.2+Math.random()*.5,g:Math.random()<.22});}}
-function tick(t){if(!run)return;x.clearRect(0,0,W,H);for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.ph)*f.sw*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=f.g?"rgba(244,215,125,.55)":"rgba(255,255,255,.62)";x.fill();}raf=requestAnimationFrame(tick);}
+var x=c.getContext("2d"),W=0,H=0,flakes=[],raf=0,run=true,last=0;
+function sprite(gold,soft){
+  var s=document.createElement("canvas");s.width=s.height=64;
+  var g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);
+  var core=gold?"244,215,125":"255,255,255";
+  if(soft){ /* out-of-focus bokeh flake: diffuse disc, no hard edge */
+    gr.addColorStop(0,"rgba("+core+",.55)");
+    gr.addColorStop(.55,"rgba("+core+",.28)");
+    gr.addColorStop(1,"rgba("+core+",0)");
+  }else{    /* in-focus flake: bright core melting into soft halo */
+    gr.addColorStop(0,"rgba("+core+",1)");
+    gr.addColorStop(.35,"rgba("+core+",.85)");
+    gr.addColorStop(.7,"rgba("+core+",.25)");
+    gr.addColorStop(1,"rgba("+core+",0)");
+  }
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return s;
+}
+var SPR={w:sprite(false,false),g:sprite(true,false),wb:sprite(false,true),gb:sprite(true,true)};
+function size(){var d=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+function make(){
+  flakes=[];
+  var n=Math.min(95,Math.max(42,Math.floor(W*H/9500)));
+  for(var i=0;i<n;i++){
+    var z=Math.pow(Math.random(),1.35); /* 0 far .. 1 near, more far flakes */
+    var gold=Math.random()<.16;
+    flakes.push({
+      x:Math.random()*W,y:Math.random()*H,z:z,
+      r:.7+z*z*3.4+Math.random()*.7,          /* near flakes larger */
+      vy:14+z*46+Math.random()*10,            /* px/s, near falls faster (parallax) */
+      sway:6+z*22,                             /* swirl amplitude grows with depth */
+      f:.25+Math.random()*.45,                 /* swirl frequency, slow */
+      ph:Math.random()*6.283,
+      tw:.5+Math.random()*.9,                  /* twinkle speed */
+      a:.18+z*.62,                             /* far dim, near brighter */
+      img:(z<.22||z>.86)?(gold?SPR.gb:SPR.wb):(gold?SPR.g:SPR.w) /* far+nearest out of focus */
+    });
+  }
+  flakes.sort(function(a,b){return a.z-b.z;});
+}
+function tick(t){
+  if(!run)return;
+  var dt=last?Math.min((t-last)/1000,.05):.016;last=t;
+  /* slow cinematic wind: layered gusts, never jerky */
+  var wind=Math.sin(t/9000)*9+Math.sin(t/3700+1.7)*5+Math.sin(t/17000+4)*7;
+  x.clearRect(0,0,W,H);
+  for(var i=0;i<flakes.length;i++){
+    var f=flakes[i];
+    f.y+=f.vy*dt;
+    f.x+=(wind*(.25+f.z)+Math.cos(t/1000*f.f*6.283+f.ph)*f.sway*f.f)*dt;
+    if(f.y>H+10){f.y=-10;f.x=Math.random()*W;}
+    if(f.x>W+12)f.x=-12;else if(f.x<-12)f.x=W+12;
+    var tw=.78+.22*Math.sin(t/1000*f.tw*6.283+f.ph*3);
+    var d=f.r*4.6; /* sprite includes halo */
+    x.globalAlpha=Math.min(1,f.a*tw);
+    x.drawImage(f.img,f.x-d/2,f.y-d/2,d,d);
+  }
+  x.globalAlpha=1;
+  raf=requestAnimationFrame(tick);
+}
 size();make();raf=requestAnimationFrame(tick);
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();},180);});
-document.addEventListener("visibilitychange",function(){if(document.hidden){run=false;cancelAnimationFrame(raf);}else if(!run){run=true;raf=requestAnimationFrame(tick);}});
+document.addEventListener("visibilitychange",function(){if(document.hidden){run=false;cancelAnimationFrame(raf);last=0;}else if(!run){run=true;last=0;raf=requestAnimationFrame(tick);}});
 }catch(e){}
 })();
 </script>
