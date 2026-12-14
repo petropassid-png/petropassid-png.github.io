@@ -269,6 +269,18 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 #folder-search-results{display:none;margin:10px 0}
 #folder-search-results a{display:block;padding:12px 14px;margin:8px 0;border:1px solid rgba(212,175,55,.35);border-radius:14px;color:#f5ecd2;text-decoration:none;background:rgba(20,18,12,.92)}
 #folder-search-results small{opacity:.75;display:block;margin-top:2px}
+
+/* Compact team block on home only (Dictator stays clean) */
+.team-compact{margin-top:16px;background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.18);border-radius:16px;padding:12px 14px}
+.team-compact summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#f4d77d;list-style:none}
+.team-compact summary::-webkit-details-marker{display:none}
+#agents-grid{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.agent-row{display:flex;gap:9px;align-items:baseline;font-size:12.5px;line-height:1.35;color:#d8cdb2;text-decoration:none}
+.agent-row b{color:#fff;white-space:nowrap}
+.agent-row .ic{flex:none}
+.tools-compact{margin-top:11px;padding-top:10px;border-top:1px solid rgba(212,175,55,.14);font-size:12px;color:#b8ad96;line-height:1.5}
+.tools-compact b{color:#f4d77d}
+button.plan{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 </style>
 <style>
 /* Dictator chat (icon: TelegramMessenger/Dictator, MIT, Copyright (c) 2026 Telegram Messenger LLP) */
@@ -369,6 +381,11 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
     <a class="home-card wide" href="#manage/channel" data-goto="manage/channel"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(167,139,250,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" aria-hidden="true"><path d="M4 11v3l11 5V5L4 10zM15 8.5a4 4 0 0 1 0 7M7 14v5a1.5 1.5 0 0 0 3 0v-4"/></svg></span><span class="wide-copy"><b>Мій канал</b><span class="desc">Автопости, новини і контент для Telegram-каналу</span></span></a>
   </div>
 
+  <details class="team-compact" id="team-sec">
+    <summary>👥 Команда агентів — хто за що відповідає</summary>
+    <div id="agents-grid"></div>
+    <div class="tools-compact"><b>Інструменти студії:</b> <span id="tools-list"></span></div>
+  </details>
   <div class="home-steps">
     <div class="home-step"><i>1</i><p>Обери папку і опиши задачу</p></div>
     <div class="home-step"><i>2</i><p>Команда робить, статус тут</p></div>
@@ -376,7 +393,6 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
   </div>
 </section>
 
-<section class="sec" id="team-sec"><h2>Команда агентів</h2><div class="grid" id="agents-grid"></div><h2>Інструменти студії</h2><div id="tools-list"></div></section>
 <section class="page" id="page-manage">
   <h1 class="pagetitle">🛠 Керування</h1>
   <div class="sub">Відео, вчителі, майстри, авто і канал — кожне у своїй папці</div>
@@ -787,7 +803,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 
   <div class="panel">
     <h3>📊 Мій баланс</h3>
-    <p>Реальні ліміти, тариф і дата закінчення підписки показує бот — там твої справжні цифри, без вигаданих.</p>
+    <p>Твій тариф, заявки і статуси — прямо тут, у застосунку («Мої заявки і статуси» у Керуванні), без вигаданих цифр. Бот лише надсилає сповіщення про результат.</p>
     
   </div>
 
@@ -801,21 +817,31 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
     </div>
   </div>
   <div class="plans">
-    <a class="plan" href="https://t.me/OdesitStudioBot?start=free"><span class="price">🎁 $0</span><span class="name">Безкоштовно</span>
-      <ul><li>3 відео</li><li>Базовий монтаж 720p</li><li>Субтитри</li><li>З водяним знаком студії</li></ul></a>
-    <a class="plan" href="https://t.me/OdesitStudioBot?start=pay_standard"><span class="price">⭐ $10</span><span class="name">СТАРТ</span>
-      <ul><li>10 відео на місяць</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри слово за словом</li><li>Озвучка Gemini TTS</li><li>Обкладинка</li></ul></a>
-    <a class="plan hot" href="https://t.me/OdesitStudioBot?start=pay_pro"><span class="badge">🔥 Популярний</span><span class="price">🚀 $25</span><span class="name">ПРО</span>
-      <ul><li>30 відео на місяць</li><li>Усе зі СТАРТу</li><li>Пріоритетна черга</li><li>Сценарій-хук від Сценариста</li><li>Перевірка Контролера</li><li>2 правки на відео</li></ul></a>
-    <a class="plan premium" href="https://t.me/OdesitStudioBot?start=pay_premium"><span class="badge">👑 Максимум</span><span class="price">💎 $60</span><span class="name">СТУДІЯ</span>
-      <ul><li>100 відео на місяць</li><li>Усе з ПРО</li><li>Необмежені правки в межах ліміту</li><li>Особистий пріоритет</li><li>Щомісячний звіт</li></ul></a>
+    <button type="button" class="plan" data-plan="Безкоштовно $0 — 3 відео"><span class="price">🎁 $0</span><span class="name">Безкоштовно</span>
+      <ul><li>3 відео</li><li>Базовий монтаж 720p</li><li>Субтитри</li><li>З водяним знаком студії</li></ul></button>
+    <button type="button" class="plan" data-plan="СТАРТ $10/місяць — 10 відео"><span class="price">⭐ $10</span><span class="name">СТАРТ</span>
+      <ul><li>10 відео на місяць</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри слово за словом</li><li>Озвучка Gemini TTS</li><li>Обкладинка</li></ul></button>
+    <button type="button" class="plan hot" data-plan="ПРО $25/місяць — 30 відео"><span class="badge">🔥 Популярний</span><span class="price">🚀 $25</span><span class="name">ПРО</span>
+      <ul><li>30 відео на місяць</li><li>Усе зі СТАРТу</li><li>Пріоритетна черга</li><li>Сценарій-хук від Сценариста</li><li>Перевірка Контролера</li><li>2 правки на відео</li></ul></button>
+    <button type="button" class="plan premium" data-plan="СТУДІЯ $60/місяць — 100 відео"><span class="badge">👑 Максимум</span><span class="price">💎 $60</span><span class="name">СТУДІЯ</span>
+      <ul><li>100 відео на місяць</li><li>Усе з ПРО</li><li>Необмежені правки в межах ліміту</li><li>Особистий пріоритет</li><li>Щомісячний звіт</li></ul></button>
   </div>
-  <div class="note">Перед оплатою бот показує опис функцій тарифу. Оплата Revolut / PayPal / Monobank / ⭐ Stars у боті, активація автоматично без кодів ✅ Спочатку 3 відео безкоштовно, далі тарифи від $10/місяць.</div>
+
+  <div class="inapp" id="plan-request">
+    <h3>💎 Обрати тариф — прямо в застосунку</h3>
+    <p>Натисни тариф вище або напиши тут. Заявка, реквізити оплати й статус — у застосунку; бот лише надішле сповіщення про результат.</p>
+    <form data-video-request data-kind="plan"><textarea name="text" rows="2" required placeholder="Який тариф і що треба: наприклад, ПРО $25, відео для Instagram"></textarea>
+    <button type="submit">💎 Надіслати заявку на тариф</button></form>
+    <p class="msg" data-msg="plan"></p>
+  </div>
+  <div class="note">Заявка на тариф — прямо в застосунку, без переходу в чат-бот. Реквізити оплати (Revolut / PayPal / Monobank / ⭐ Stars) і статус активації зʼявляться тут, бот лише надішле сповіщення ✅ Спочатку 3 відео безкоштовно, далі тарифи від $10/місяць.</div>
 
   <h2>🛠 Допомога</h2>
   <div class="info">
-    Питання або проблема? Напиши в техпідтримку:<br>
-    <a href="https://t.me/OdesitStudioBot?start=support">🛠 Звернення в техпідтримку</a>
+    Питання або проблема? Напиши прямо тут, у застосунку:
+    <form data-video-request data-kind="support"><textarea name="text" rows="2" required placeholder="Що сталося або що треба допомогти"></textarea>
+    <button type="submit">🛠 Надіслати в техпідтримку</button></form>
+    <p class="msg" data-msg="support"></p>
     <a href="https://t.me/ODESITNEWS">📰 ODESIT NEWS — AI-новини з офіційних джерел</a>
     <a href="https://t.me/ODESITVIBES">🎧 ODESIT VIBES — музика студії</a>
     <a href="https://www.instagram.com/odesit.ai.studio/">📸 Instagram @odesit.ai.studio</a>
@@ -1283,17 +1309,13 @@ function renderRegistry(reg){
   ag.innerHTML = (reg.agents||[]).filter(function(a){
     return a.enabled && /^[a-z0-9_-]{1,40}$/.test(String(a.id||""));
   }).map(function(a){
-    return '<a class="card agent" href="#inapp-video" data-goto="manage/video">' +
-      '<div class="ic" aria-hidden="true">' + esc(a.icon) + '</div><b>' + esc(a.name_uk) + '</b>' +
-      '<span>' + esc(a.role_uk) + '</span>' +
-      (a.tasks_uk ? '<span>' + esc(a.tasks_uk) + '</span>' : '') +
-      '<span class="st">● у команді</span></a>';
+    return '<a class="agent-row" href="#manage/video" data-goto="manage/video">' +
+      '<span class="ic" aria-hidden="true">' + esc(a.icon) + '</span><b>' + esc(a.name_uk) + '</b>' +
+      '<span>— ' + esc(a.role_uk) + '</span></a>';
   }).join("");
-  tl.innerHTML = (reg.tools||[]).filter(function(t){return t.enabled;}).map(function(t){
-    return '<div class="toolrow"><div class="ic" aria-hidden="true">' + esc(t.icon) + '</div>' +
-      '<div><b>' + esc(t.name) + '</b><span>' + esc(t.desc_uk) + '</span></div>' +
-      '<div class="ok">✅ підключено</div></div>';
-  }).join("");
+  tl.textContent = (reg.tools||[]).filter(function(t){return t.enabled;}).map(function(t){
+    return t.icon + " " + t.name;
+  }).join(" · ");
   document.querySelectorAll('#agents-grid a[href^="https://t.me/"]').forEach(function(a){
     a.addEventListener("click", function(ev){
       if (!tg || !tg.openTelegramLink) return;
@@ -1439,6 +1461,15 @@ else tick();
      .catch(function(e){msg(kind,"⚠️ "+e.message);});
   });
  });
+
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=document.querySelector('#plan-request textarea[name="text"]');
+      if(f){f.value="Хочу тариф: "+b.getAttribute("data-plan");f.focus();}
+      var box=document.getElementById("plan-request");
+      if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
  var ST={new:"🆕 Нова",accepted:"✅ Прийнята",declined:"❌ Відхилена",done:"🏁 Виконана",cancelled:"🚫 Скасована"};
  function reqLine(r,inbox){
    var btns="";
