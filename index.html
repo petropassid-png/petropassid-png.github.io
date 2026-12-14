@@ -359,8 +359,32 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
 <script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=3"><\/script>');}}catch(e){}</script>
+<style>
+/* New Year background: delicate snow + garland lights over dark luxury bg */
+#ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#ny-bg canvas{position:absolute;inset:0;width:100%;height:100%}
+#ny-garland{position:absolute;top:0;left:0;right:0;height:54px;opacity:.85;
+background:
+radial-gradient(circle 3px at 6% 18px,rgba(244,215,125,.95) 98%,transparent),
+radial-gradient(circle 2.5px at 14% 30px,rgba(255,120,120,.9) 98%,transparent),
+radial-gradient(circle 3px at 23% 20px,rgba(140,230,180,.9) 98%,transparent),
+radial-gradient(circle 2.5px at 32% 32px,rgba(244,215,125,.95) 98%,transparent),
+radial-gradient(circle 3px at 41% 21px,rgba(150,190,255,.9) 98%,transparent),
+radial-gradient(circle 2.5px at 50% 33px,rgba(255,170,220,.9) 98%,transparent),
+radial-gradient(circle 3px at 59% 20px,rgba(244,215,125,.95) 98%,transparent),
+radial-gradient(circle 2.5px at 68% 31px,rgba(140,230,180,.9) 98%,transparent),
+radial-gradient(circle 3px at 77% 19px,rgba(255,120,120,.9) 98%,transparent),
+radial-gradient(circle 2.5px at 86% 30px,rgba(244,215,125,.95) 98%,transparent),
+radial-gradient(circle 3px at 94% 18px,rgba(150,190,255,.9) 98%,transparent);
+filter:drop-shadow(0 0 6px rgba(244,215,125,.55));
+animation:nyTwinkle 2.6s ease-in-out infinite alternate}
+@keyframes nyTwinkle{from{opacity:.55}to{opacity:.95}}
+.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#ny-garland{animation:none}}
+</style>
 </head>
 <body>
+<div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div>
 <div class="wrap">
 
 <section class="page active" id="page-home">
@@ -1844,6 +1868,22 @@ body.kb-open .support-fab{opacity:0;pointer-events:none;transform:translateY(24p
      else update();
    });
  }
+})();
+</script>
+<script>
+/* Light snowfall, respects reduced motion, pauses when tab hidden */
+(function(){
+try{
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=document.getElementById("ny-snow");if(!c||!c.getContext)return;
+var x=c.getContext("2d"),W=0,H=0,flakes=[],raf=0,run=true;
+function size(){var d=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+function make(){flakes=[];var n=Math.min(70,Math.max(30,Math.floor(W/9)));for(var i=0;i<n;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.9,s:.25+Math.random()*.65,ph:Math.random()*6.28,sw:.2+Math.random()*.5,g:Math.random()<.22});}}
+function tick(t){if(!run)return;x.clearRect(0,0,W,H);for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.ph)*f.sw*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=f.g?"rgba(244,215,125,.55)":"rgba(255,255,255,.62)";x.fill();}raf=requestAnimationFrame(tick);}
+size();make();raf=requestAnimationFrame(tick);
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();},180);});
+document.addEventListener("visibilitychange",function(){if(document.hidden){run=false;cancelAnimationFrame(raf);}else if(!run){run=true;raf=requestAnimationFrame(tick);}});
+}catch(e){}
 })();
 </script>
 </body>
