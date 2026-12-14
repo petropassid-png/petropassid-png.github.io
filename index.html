@@ -358,7 +358,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=3"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=4"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1168,7 +1168,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=3";
+ sc.src="i18n.js?v=4";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1185,6 +1185,12 @@ function applyLangNow(lang){
    var orig=origText.get(n), key=orig.trim().replace(/\s+/g," ");
    if(!key)return;
    var translated=curLang==="uk"?key:dict[key];
+   if(!translated&&curLang!=="uk"&&/[А-Яа-яІіЇїЄєҐґ]/.test(key)){
+     // Dynamic concatenated strings: translate known fragments inside the node.
+     var out=key, frags=Object.keys(dict).filter(function(k){return k.length>7&&out.indexOf(k)>-1;}).sort(function(a,b){return b.length-a.length;});
+     frags.forEach(function(k){out=out.split(k).join(dict[k]);});
+     if(out!==key)translated=out;
+   }
    if(translated)n.nodeValue=orig.replace(orig.trim(),translated);
  });
  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(function(el){
@@ -1782,7 +1788,7 @@ var fileInput=document.getElementById("video-file"),
     tg=(window.Telegram&&window.Telegram.WebApp)||null,
     API="https://odesit-stats.odesit-studio.workers.dev/api/app",
     duration="";
-function fmtSize(b){if(b>1048576)return (b/1048576).toFixed(1)+" МБ";return Math.max(1,Math.round(b/1024))+" КБ";}
+function fmtSize(b){var u=curLang==="uk"||curLang==="ru"?[" МБ"," КБ"]:curLang==="no"?[" MB"," kB"]:[" MB"," KB"];if(b>1048576)return (b/1048576).toFixed(1)+u[0];return Math.max(1,Math.round(b/1024))+u[1];}
 fileInput.addEventListener("change",function(){
   var f=fileInput.files&&fileInput.files[0];
   duration="";
