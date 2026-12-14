@@ -2011,16 +2011,25 @@ var btn=document.getElementById("liveBtn");if(!btn)return;
 var tg=(window.Telegram&&window.Telegram.WebApp)||null;
 var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
 var TXT={
- uk:{connect:"🎧 Підключаю живий голос…",listen:"🎧 Слухаю… говори. Натисни 🎧 ще раз, щоб зупинити.",done:"🎧 Живу розмову завершено.",nomic:"🎙 Мікрофон недоступний у цьому вікні Telegram. Спробуй диктовку 🎙 або напиши текстом.",fail:"⚠️ Живий голос: "},
- en:{connect:"🎧 Connecting live voice…",listen:"🎧 Listening… speak. Tap 🎧 again to stop.",done:"🎧 Live conversation ended.",nomic:"🎙 Microphone is unavailable in this Telegram window. Try dictation 🎙 or type instead.",fail:"⚠️ Live voice: "},
- no:{connect:"🎧 Kobler til live-stemme…",listen:"🎧 Lytter… snakk. Trykk 🎧 igjen for å stoppe.",done:"🎧 Live-samtalen er avsluttet.",nomic:"🎙 Mikrofonen er ikke tilgjengelig i dette Telegram-vinduet. Prøv diktering 🎙 eller skriv i stedet.",fail:"⚠️ Live-stemme: "},
- ru:{connect:"🎧 Подключаю живой голос…",listen:"🎧 Слушаю… говори. Нажми 🎧 ещё раз, чтобы остановить.",done:"🎧 Живой разговор завершён.",nomic:"🎙 Микрофон недоступен в этом окне Telegram. Попробуй диктовку 🎙 или напиши текстом.",fail:"⚠️ Живой голос: "}};
+ uk:{connect:"🎧 Підключаю живий голос…",listen:"🎧 Слухаю… говори. Натисни 🎧 ще раз, щоб зупинити.",done:"🎧 Живу розмову завершено.",task:"✅ Заявку на монтаж створено і надіслано команді студії. Статус — у «Мої заявки».",nomic:"🎙 Мікрофон недоступний у цьому вікні Telegram. Спробуй диктовку 🎙 або напиши текстом.",fail:"⚠️ Живий голос: "},
+ en:{connect:"🎧 Connecting live voice…",listen:"🎧 Listening… speak. Tap 🎧 again to stop.",done:"🎧 Live conversation ended.",task:"✅ Your video editing request has been created and sent to the studio team. Track it under “My requests”.",nomic:"🎙 Microphone is unavailable in this Telegram window. Try dictation 🎙 or type instead.",fail:"⚠️ Live voice: "},
+ no:{connect:"🎧 Kobler til live-stemme…",listen:"🎧 Lytter… snakk. Trykk 🎧 igjen for å stoppe.",done:"🎧 Live-samtalen er avsluttet.",task:"✅ Forespørselen om videoredigering er opprettet og sendt til studioteamet. Følg den under «Mine forespørsler».",nomic:"🎙 Mikrofonen er ikke tilgjengelig i dette Telegram-vinduet. Prøv diktering 🎙 eller skriv i stedet.",fail:"⚠️ Live-stemme: "},
+ ru:{connect:"🎧 Подключаю живой голос…",listen:"🎧 Слушаю… говори. Нажми 🎧 ещё раз, чтобы остановить.",done:"🎧 Живой разговор завершён.",task:"✅ Заявка на монтаж создана и отправлена команде студии. Статус — в «Мои заявки».",nomic:"🎙 Микрофон недоступен в этом окне Telegram. Попробуй диктовку 🎙 или напиши текстом.",fail:"⚠️ Живой голос: "}};
 function lang(){var l="uk";try{l=localStorage.getItem("odesit-lang")||"uk";}catch(e){}return TXT[l]?l:"uk";}
 function status(t){var el=document.querySelector("[data-ai-status]");if(el)el.textContent=t;}
 function bubble(cls){var chat=document.getElementById("dchat");var d=document.createElement("div");d.className="dbubble "+cls;chat.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d;}
 var ws=null,stream=null,ctx=null,proc=null,srcNode=null,stopTimer=null;
 var playCtx=null,nextPlay=0,sources=[];
 var inBubble=null,outBubble=null,inText="",outText="";
+var sessionId=null,fullIn="",fullOut="",taskNotified=false;
+function sendTranscript(){
+ if(!sessionId||(!fullIn.trim()&&!fullOut.trim()))return;
+ fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+  body:JSON.stringify({action:"live_transcript",session_id:sessionId,lang:lang(),user_text:fullIn.slice(0,4000),ai_text:fullOut.slice(0,4000),initData:tg.initData})})
+ .then(function(r){return r.json();}).then(function(j){
+  if(j&&j.request_created&&!taskNotified){taskNotified=true;status(TXT[lang()].task);}
+ }).catch(function(){});
+}
 function b64encode(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
 function downsample(input,inRate){
  var ratio=inRate/16000,outLen=Math.floor(input.length/ratio),out=new Int16Array(outLen);
@@ -2050,8 +2059,9 @@ function cleanup(msg){
  if(ctx){try{ctx.close();}catch(e){}ctx=null;}
  if(ws){try{ws.close(1000);}catch(e){}ws=null;}
  stopPlayback();
+ sendTranscript();
  btn.classList.remove("rec");btn.textContent="🎧";
- inBubble=null;outBubble=null;inText="";outText="";
+ inBubble=null;outBubble=null;inText="";outText="";sessionId=null;fullIn="";fullOut="";taskNotified=false;
  if(msg)status(msg);
 }
 function start(){
@@ -2059,6 +2069,7 @@ function start(){
  if(!tg||!tg.initData){status(t.fail+"Telegram");return;}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status(t.nomic);return;}
  btn.disabled=true;status(t.connect);
+ sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;fullIn="";fullOut="";taskNotified=false;
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
  .then(function(st){
   stream=st;
@@ -2095,17 +2106,17 @@ function start(){
     if(sc.interrupted)stopPlayback();
     if(sc.inputTranscription&&sc.inputTranscription.text){
      if(!inBubble){inBubble=bubble("me");inText="";}
-     inText+=sc.inputTranscription.text;inBubble.textContent=inText;
+     inText+=sc.inputTranscription.text;fullIn+=sc.inputTranscription.text;inBubble.textContent=inText;
      inBubble.scrollIntoView({behavior:"smooth",block:"end"});
     }
     if(sc.outputTranscription&&sc.outputTranscription.text){
      if(!outBubble){outBubble=bubble("ai");outText="";}
-     outText+=sc.outputTranscription.text;outBubble.textContent=outText;
+     outText+=sc.outputTranscription.text;fullOut+=sc.outputTranscription.text;outBubble.textContent=outText;
      outBubble.scrollIntoView({behavior:"smooth",block:"end"});
     }
     var parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
     parts.forEach(function(part){if(part.inlineData&&part.inlineData.data)playPcm(part.inlineData.data);});
-    if(sc.turnComplete){inBubble=null;outBubble=null;inText="";outText="";}
+    if(sc.turnComplete){inBubble=null;outBubble=null;inText="";outText="";fullIn+="\n";fullOut+="\n";sendTranscript();}
    };
    if(typeof ev.data==="string")handle(ev.data);
    else if(ev.data&&ev.data.text)ev.data.text().then(handle);
