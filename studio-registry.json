@@ -103,6 +103,16 @@
       "enabled": true
     },
     {
+      "id": "gemini",
+      "icon": "✨",
+      "name_uk": "Gemini",
+      "name_en": "Gemini",
+      "role_uk": "Голос, аналіз відео, субтитри, жива розмова",
+      "role_en": "Voice, video analysis, subtitles, live conversation",
+      "action": "menu_video",
+      "enabled": true
+    },
+    {
       "id": "accountant",
       "icon": "🧾",
       "name_uk": "Кваліфікований бухгалтер",
@@ -245,6 +255,22 @@
       "desc_uk": "Меми і GIF-вставки; ключ треба перегенерувати власнику",
       "desc_en": "Memes and GIF inserts; owner should regenerate the key",
       "enabled": false
+    },
+    {
+      "id": "gemini-live",
+      "icon": "🎧",
+      "name": "Gemini Live",
+      "desc_uk": "Жива голосова розмова в Dictator",
+      "desc_en": "Live voice conversation in Dictator",
+      "enabled": true
+    },
+    {
+      "id": "gemini-video",
+      "icon": "🎬",
+      "name": "Gemini Video",
+      "desc_uk": "Аналіз відео: сцени, субтитри, хук",
+      "desc_en": "Video analysis: scenes, subtitles, hook",
+      "enabled": true
     }
   ],
   "updated_at": "2026-12-14",
@@ -260,7 +286,10 @@
       "FLUX/Runway credits must be checked before heavy generation",
       "Tella trial expires 2026-12-20; do not pay without Petro approval"
     ],
-    "animated_subtitles": "Word-by-word big red bold pop/bounce subtitles (Oswald Bold, Cyrillic), speech rhythm, lower-center not on face; generator video-toolkit/animated_subtitles.py"
+    "animated_subtitles": "Word-by-word big red bold pop/bounce subtitles (Oswald Bold, Cyrillic), speech rhythm, lower-center not on face; generator video-toolkit/animated_subtitles.py",
+    "gemini_live": "Live voice conversation in Dictator, up to 2.5 minutes, user language",
+    "gemini_video_analysis": "Automatic for uploads up to 15 MB: scenes with timecodes, subtitles, hook script",
+    "luxury_style": "Clean cinematic 9:16 video, no on-screen text unless client asks, cuts to music rhythm; trending song added from official Instagram library at publishing"
   },
   "subtitles_library": "~/workspace/video-toolkit/subtitles-library/presets.json — 18 стилів, шрифти з кирилицею у ~/workspace/video-toolkit/fonts",
   "subtitle_library": {
