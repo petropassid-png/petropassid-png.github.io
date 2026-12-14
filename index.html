@@ -363,7 +363,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=15"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=16"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -510,13 +510,27 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 #video-upload-form .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #video-upload-form .opts label{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;cursor:pointer}
 #video-upload-form select,#video-upload-form input[type=url]{width:100%;margin:8px 0;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-size:15px;box-sizing:border-box}
+#video-steps{display:flex;gap:8px;margin:12px 0}
+#video-steps span{flex:1;text-align:center;padding:10px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:800;opacity:.55;transition:all .25s}
+#video-steps span.on{opacity:1;border-color:#f2c94c;background:rgba(242,201,76,.16);color:#f6d365;transform:translateY(-2px)}
+#video-steps span.done{opacity:1;border-color:#3ddc84;color:#3ddc84}
+#video-attached{display:none;margin-top:12px;padding:14px;border:2px solid #3ddc84;border-radius:16px;background:rgba(61,220,132,.10);animation:attachIn .35s ease}
+@keyframes attachIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#video-attached b{color:#3ddc84;font-size:17px}
+#upload-progress{display:none;margin-top:14px}
+#upload-progress .bar{height:16px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#upload-progress .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a,#f2c94c);background-size:200% 100%;animation:shimmer 1.1s linear infinite;transition:width .25s ease}
+@keyframes shimmer{to{background-position:-200% 0}}
+#video-submit-btn.sending{animation:sendPulse .8s ease-in-out infinite}
+@keyframes sendPulse{50%{transform:scale(.985);filter:brightness(1.12)}}
 #video-next{display:none;margin-top:14px;padding:14px;border:1px solid rgba(242,201,76,.55);border-radius:14px;background:rgba(242,201,76,.08)}
 #video-next a{display:block;text-align:center;padding:15px;border-radius:13px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:800;text-decoration:none;margin-top:10px}
 </style>
+<div id="video-steps"><span id="vstep1" class="on">1 · 📎 Відео</span><span id="vstep2">2 · ✍️ Опис</span><span id="vstep3">3 · 🎬 Монтаж</span></div>
 <form id="video-upload-form" novalidate>
 <div class="attach-wrap" id="video-attach-wrap"><div class="attach-btn" aria-hidden="true">📎 Прикріпити відео</div><input id="video-file" name="video_file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" aria-label="📎 Прикріпити відео"></div>
 <video id="video-preview" controls playsinline></video>
-<div class="file-info" id="video-file-info"></div>
+<div id="video-attached"><b>✅ Відео прикріплено</b><div class="file-info" id="video-file-info"></div></div>
 <input type="text" inputmode="url" autocomplete="off" name="video_link" placeholder="Або посилання на відео: YouTube / Google Drive / Instagram">
 <textarea name="text" rows="3" placeholder="Що змонтувати: про що ролик, довжина, музика тільки якщо назвеш яку"></textarea>
 <select name="style" aria-label="Стиль монтажу">
@@ -529,7 +543,8 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <label><input type="checkbox" name="voice"> Озвучка</label>
 <label><input type="checkbox" name="cover" checked> Обкладинка</label>
 </div>
-<button type="button" id="video-submit-btn">🎬 Надіслати на монтаж</button>
+<button type="button" id="video-submit-btn">🎬 Передати на монтаж</button>
+<div id="upload-progress"><div class="bar"><div class="fill" id="upload-fill"></div></div><p class="file-info" id="upload-stage"></p></div>
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
@@ -1242,7 +1257,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=15";
+ sc.src="i18n.js?v=16";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1486,7 +1501,7 @@ else tick();
    var pipe="";
    if(r.pipeline){
      var pr=Math.max(0,Math.min(100,r.pipeline.progress||0));
-     pipe='<p><b>'+esc(PIPE[r.pipeline.stage]||r.pipeline.stage)+'</b>'+(r.pipeline.eta_minutes&&r.pipeline.stage!=="done"?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':"")+'</p>'
+     pipe='<p><b>'+esc(PIPE[r.pipeline.stage]||r.pipeline.stage)+'</b>'+(r.pipeline.queue_position&&r.pipeline.stage!=="done"?' · <span style="color:#f6d365;font-weight:900">Черга № '+r.pipeline.queue_position+'</span>':"")+(r.pipeline.eta_minutes&&r.pipeline.stage!=="done"?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':"")+'</p>'
        +'<div style="height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a)"></div></div>';
      if(r.result_available)pipe+='<button type="button" data-watch="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">▶️ Дивитися відео</button>'
       +'<button type="button" data-save-gallery="'+r.id+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Зберегти у «Фото» (галерею)</button>'
@@ -2003,7 +2018,7 @@ var fileInput=document.getElementById("video-file"),
     info=document.getElementById("video-file-info"),
     msgEl=document.querySelector('[data-msg="video"]'),
     next=document.getElementById("video-next"),
-    attachWrap=document.getElementById("video-attach-wrap"),
+    attachWrap=document.getElementById("video-attach-wrap"),attached=document.getElementById("video-attached"),upBox=document.getElementById("upload-progress"),upFill=document.getElementById("upload-fill"),upStage=document.getElementById("upload-stage"),
     submitBtn=document.getElementById("video-submit-btn"),
     busy=false,
     tg=(window.Telegram&&window.Telegram.WebApp)||null,
@@ -2011,10 +2026,12 @@ var fileInput=document.getElementById("video-file"),
     duration="";
 function fmtSize(b){var u=curLang==="uk"||curLang==="ru"?[" МБ"," КБ"]:curLang==="no"?[" MB"," kB"]:[" MB"," KB"];if(b>1048576)return (b/1048576).toFixed(1)+u[0];return Math.max(1,Math.round(b/1024))+u[1];}
 fileInput.addEventListener("click",function(){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("light");}catch(e){}});
+function setStep(n){[1,2,3].forEach(function(i){var el=document.getElementById("vstep"+i);if(!el)return;el.className=i<n?"done":(i===n?"on":"");});}
+form.addEventListener("input",function(){var f=fileInput.files&&fileInput.files[0];if(f)setStep(2);});
 fileInput.addEventListener("change",function(){
   var f=fileInput.files&&fileInput.files[0];
   duration="";
-  if(!f){preview.style.display="none";info.textContent="";return;}
+  if(!f){preview.style.display="none";info.textContent="";attached.style.display="none";setStep(1);return;} attached.style.display="block";setStep(2);try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");}catch(e){}
   info.textContent="✅ "+f.name+" · "+fmtSize(f.size);
   try{preview.src=URL.createObjectURL(f);preview.style.display="block";}catch(e){}
   preview.onloadedmetadata=function(){
@@ -2045,11 +2062,11 @@ function onSend(ev){
     +(link?("Посилання на відео: "+link+"\n"):"")
     +d.get("style")+"\nОпції: "+(opts.join(", ")||"без додаткових")+"\n"
     +"Задача: "+((d.get("text")||"").toString().trim()||"—");
-  busy=true;if(submitBtn)submitBtn.disabled=true;
-  function done(ok){busy=false;if(submitBtn){submitBtn.disabled=false;setBtn(ok?"✅ Надіслано на монтаж":btnLabel);if(ok)setTimeout(function(){setBtn(btnLabel);},6000);}}
+  busy=true;setStep(3);if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}upBox.style.display="block";upFill.style.width="3%";upStage.textContent="🎬 Передаю відео на монтаж…";
+  function done(ok){busy=false;if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");}if(!ok){upBox.style.display="none";setStep(2);}setBtn(ok?"✅ Надіслано на монтаж":btnLabel);if(ok)setTimeout(function(){setBtn(btnLabel);},6000);}}
   if(f){
     showMsg("Завантажую відео прямо в студію… Не закривай застосунок.");
-    setBtn("⏳ Завантажую відео… 0%");
+    setBtn("⏳ Передаю на монтаж… 0%");
     var up=new FormData();
     up.append("file",f);up.append("initData",tg.initData);up.append("text",text);
     up.append("task",(d.get("text")||"").toString().trim());
@@ -2061,15 +2078,17 @@ function onSend(ev){
     xhr.timeout=600000;
     xhr.upload.onprogress=function(e){
       if(e.lengthComputable){var pc=Math.min(99,Math.round(e.loaded/e.total*100));
-        setBtn("⏳ Завантажую відео… "+pc+"%");
+        setBtn("⏳ Передаю на монтаж… "+pc+"%");upFill.style.width=pc+"%";upStage.textContent="⬆️ Відео передається у студію… "+pc+"%";
         msgEl.textContent="Завантажую відео прямо в студію… "+pc+"% · "+fmtSize(e.loaded)+" з "+fmtSize(e.total)+". Не закривай застосунок.";}
     };
     xhr.onload=function(){
       var j=null;try{j=JSON.parse(xhr.responseText);}catch(e){}
       if(xhr.status>=200&&xhr.status<300&&j&&j.ok){
-        showMsg("✅ Відео прийнято в автоматичний монтаж. Статус і готове відео для скачування — у «Мої заявки і статуси».");
+        upFill.style.width="100%";upStage.textContent="✅ Відео передано на монтаж";
+        showMsg("✅ Відео передано на монтаж і оброблюється.");
         next.style.display="block";
-        next.innerHTML="<b>Монтаж уже йде 🎬</b><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+(j.eta_minutes||10)+" хв. Готове відео скачаєш тут, у застосунку, однією кнопкою. Бот тільки сповістить, що готово.";
+        next.innerHTML="<b>🎬 Відео оброблюється</b><br><span style=\"font-size:20px;font-weight:900;color:#f6d365\">Черга № "+(j.queue_position||1)+"</span><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+(j.eta_minutes||10)+" хв. Статус оновлюється сам у «Мої заявки» нижче, готове відео скачаєш тут однією кнопкою. Бот тільки сповістить, що готово.";
+        var poll=setInterval(function(){var rb=document.querySelector("[data-my-refresh]");if(rb)rb.click();},20000);setTimeout(function(){clearInterval(poll);},20*60000);
         var rb2=document.querySelector("[data-my-refresh]");if(rb2)rb2.click();
         done(true);
         next.scrollIntoView({behavior:"smooth",block:"center"});
@@ -2114,7 +2133,6 @@ function onSend(ev){
    })
    .catch(function(e){done(false);showMsg("⚠️ Не вдалося надіслати: "+e.message+". Перевір інтернет і натисни ще раз.");});
   }
-}
 form.addEventListener("submit",onSend);
 if(submitBtn)submitBtn.addEventListener("click",onSend);
 })();
