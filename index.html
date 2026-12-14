@@ -186,6 +186,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f4
 .stats-period{display:flex;gap:8px;margin:14px 0}.stats-period a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#f5ecd2;background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;font-weight:800}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.statcard{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px;min-height:92px}.statcard b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:#f4d77d}.statcard span{display:block;margin-top:5px;color:#e8dcb8;font-size:13px;line-height:1.4}.funnel{display:grid;gap:8px;margin:12px 0}.funnel div{min-height:44px;display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:12px;padding:10px 13px}.chart-empty{height:118px;display:flex;align-items:flex-end;gap:10px;padding:14px;border:1px dashed rgba(212,175,55,.4);border-radius:16px}.chart-empty i{flex:1;height:8px;background:rgba(212,175,55,.25);border-radius:8px}.stats-actions{display:grid;gap:10px;margin:14px 0}.stats-actions a{min-height:48px}
 @media(max-width:360px){.stats-grid{grid-template-columns:1fr}.stats-period{flex-direction:column}}
 .fn-grid{display:grid;gap:10px;margin:12px 0}.fn-card{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px}.fn-card.sel{border-color:#f4d77d;box-shadow:0 0 0 1px #f4d77d inset}.fn-card b{font-family:"Manrope",sans-serif;font-size:16px}.fn-card p{margin:6px 0;color:#e8dcb8;font-size:13px;line-height:1.45}.fn-status{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(212,175,55,.14);color:#f4d77d;font-size:12px;font-weight:800}.fn-actions{display:flex;gap:8px;margin-top:10px}.fn-actions a,.fn-actions button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;text-decoration:none}.fn-actions a{background:linear-gradient(180deg,#f4d77d,#c9972f);color:#171106}.fn-actions button{background:#1d1d1d;color:#f5ecd2;border:1px solid rgba(212,175,55,.4);cursor:pointer;font-family:inherit}
+
+/* Teachers theme: chalkboard + paper, scoped to this tab only */
+body[data-page="teachers"]{background:#0e2a23;color:#f3efe0;background-image:radial-gradient(620px 340px at 90% -80px,rgba(45,212,191,.28),transparent 65%),radial-gradient(520px 320px at -10% 300px,rgba(251,146,60,.20),transparent 65%),radial-gradient(560px 380px at 110% 85%,rgba(34,197,94,.18),transparent 65%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 34px)}
+body[data-page="teachers"] nav{background:rgba(10,38,31,.92);border-color:rgba(94,234,212,.35)}
+body[data-page="teachers"] nav button{color:#b7d8cf}
+body[data-page="teachers"] nav button.on{background:linear-gradient(135deg,#fb923c,#f43f5e);color:#fff7ed}
+#page-teachers .pagetitle{color:#ecfdf5}
+#page-teachers .sub{color:#c7e8dd}
+#page-teachers .panel,#page-teachers .fn-card,#page-teachers .info,#page-teachers .honest{background:linear-gradient(180deg,#fffaf0,#f4eedc);border:1px solid #d9cfb0;color:#1b1a17;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+#page-teachers .panel h3,#page-teachers .honest h3{font-family:"Playfair Display",Georgia,serif;color:#0f766e;font-size:19px}
+#page-teachers .panel p,#page-teachers .fn-card p,#page-teachers .info,#page-teachers .honest li{color:#3f3a2d}
+#page-teachers .fn-card b{color:#134e4a}
+#page-teachers .fn-status{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
+#page-teachers .fn-actions a{background:linear-gradient(135deg,#fb923c,#f43f5e);color:#fff7ed;box-shadow:0 8px 20px rgba(244,63,94,.28)}
+#page-teachers .langbar span{color:#134e4a;font-weight:800}
+#page-teachers .langbar button{background:#ecfdf5;border-color:#99f6e4;color:#134e4a}
+#page-teachers .langbar button.on{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#ecfdf5}
+#page-teachers .step .num{color:#e11d48}
+#page-teachers .free{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#ecfdf5;box-shadow:0 12px 30px rgba(20,184,166,.35)}
 </style>
 </head>
 <body>
@@ -514,6 +533,8 @@ function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
   if (PAGES.indexOf(name) === -1) name = "home";
   current = name;
+  document.body.dataset.page = name;
+  safe(function(){ if(tg){ var c = name==="teachers" ? "#0e2a23" : "#050505"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
   document.querySelectorAll("nav button").forEach(function(b){
     var on = b.dataset.page === name;
     b.classList.toggle("on", on);
