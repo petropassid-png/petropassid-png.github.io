@@ -358,7 +358,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f4
     <div class="statcard"><b>—</b><span>Охоплення й перегляди постів</span></div>
   </div>
   <h2>📡 Моя статистика прямо тут</h2>
-  <div class="panel" id="live-stats"><p>Підключи сервер статистики — і твої реальні цифри з'являться прямо в застосунку. Поки що точні дані відкриває бот тільки власнику каналу.</p>
+  <div class="panel" id="live-stats"><p id="live-status">🟡 Живі дані: підключаюсь до сервера статистики…</p>
+  <div id="owner-dashboard"></div>
   <a class="free" href="https://t.me/OdesitStudioBot?start=biz_account_stats">📊 Моя статистика в боті</a></div>
   <h2>🔌 Підключені акаунти</h2>
   <div class="panel"><p>Кожен твій канал окремо в боті: назва, тип, підписники зараз, приріст, відтік, чистий ріст, пости, кліки, замовлення й продажі за період. Тільки акаунти власника — чужі дані не показуються.</p>
@@ -476,7 +477,7 @@ if (tg) {
   safe(function(){ tg.setBackgroundColor("#050505"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
-var PAGES = ["home","studio","shop","agents","profile"];
+var PAGES = ["home","studio","shop","agents","functions","profile"];
 var ALIAS = {plans:"profile",balance:"profile",help:"profile",channel:"shop",home_smart:"studio"};
 var current = "home";
 function showPage(name, push){
@@ -848,30 +849,56 @@ function renderRegistry(reg){
 }
 
 
-// Live owner statistics: only via secure API validating Telegram initData.
-// Empty URL = no public HTTPS API host yet -> honest connect-server state.
+// Live owner statistics: secure API validating Telegram initData.
+// Auto-refresh every 30s; every block shows its source update time.
 var STATS_API_URL="https://odesit-stats.odesit-studio.workers.dev/api/stats";
+var LIVE_L={
+ uk:{allaccounts:"🔌 Всі мої підключені акаунти",connected:"підключено",available:"доступно",noanalytics:"аналітика недоступна",agentbots:"ботів-агентів",publishing:"публікація",live:"🟢 Живі дані",updated:"оновлено",token:"🟡 Сервер статистики готовий, дані синхронізуються. Лишився один крок власника: новий токен бота через захищену форму — і цифри з'являться прямо тут. Поки що точні дані відкриває бот.",followers:"підписників",today:"сьогодні",posts:"постів",stories:"сторіс",dms:"непрочитаних DM",views30:"переглядів за 30 днів",songs:"пісень",users:"користувачів",paid:"платних",top:"🏆 Топ відео",subs:"підписників",status:"статус",latest:"останній пост"},
+ en:{allaccounts:"🔌 All my connected accounts",connected:"connected",available:"available",noanalytics:"analytics unavailable",agentbots:"agent bots",publishing:"publishing",live:"🟢 Live data",updated:"updated",token:"🟡 The stats server is ready and data is syncing. One owner step remains: the new bot token via the secure form — then numbers appear right here. For now the bot shows exact data.",followers:"followers",today:"today",posts:"posts",stories:"stories",dms:"unread DMs",views30:"views in 30 days",songs:"songs",users:"users",paid:"paid",top:"🏆 Top videos",subs:"subscribers",status:"status",latest:"latest post"},
+ no:{allaccounts:"🔌 Alle tilkoblede kontoer mine",connected:"tilkoblet",available:"tilgjengelig",noanalytics:"analyse utilgjengelig",agentbots:"agent-boter",publishing:"publisering",live:"🟢 Live-data",updated:"oppdatert",token:"🟡 Statistikkserveren er klar og data synkroniseres. Ett steg gjenstår for eieren: ny bot-token via det sikre skjemaet — da vises tallene rett her. Foreløpig viser boten nøyaktige data.",followers:"følgere",today:"i dag",posts:"innlegg",stories:"stories",dms:"uleste DM",views30:"visninger på 30 dager",songs:"sanger",users:"brukere",paid:"betalte",top:"🏆 Toppvideoer",subs:"abonnenter",status:"status",latest:"siste innlegg"},
+ ru:{allaccounts:"🔌 Все мои подключённые аккаунты",connected:"подключено",available:"доступно",noanalytics:"аналитика недоступна",agentbots:"ботов-агентов",publishing:"публикация",live:"🟢 Живые данные",updated:"обновлено",token:"🟡 Сервер статистики готов, данные синхронизируются. Остался один шаг владельца: новый токен бота через защищённую форму — и цифры появятся прямо здесь. Пока точные данные открывает бот.",followers:"подписчиков",today:"сегодня",posts:"постов",stories:"сторис",dms:"непрочитанных DM",views30:"просмотров за 30 дней",songs:"песен",users:"пользователей",paid:"платных",top:"🏆 Топ видео",subs:"подписчиков",status:"статус",latest:"последний пост"}};
+function liveT(){return LIVE_L[curLang]||LIVE_L.uk;}
+function fmtTime(ts){if(!ts)return"—";var d=new Date(ts*1000);return d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
+function num(v){return v==null?"—":Number(v).toLocaleString();}
+function dashCard(title,body,ts){var t=liveT();return '<div class="fn-card"><b>'+esc(title)+'</b><p>'+body+'<br><small>'+t.updated+' '+fmtTime(ts)+'</small></p></div>';}
+function renderDashboard(dash){
+  var box=document.getElementById("owner-dashboard"); if(!box||!dash||!dash.blocks)return false;
+  var b=dash.blocks,t=liveT(),html="";
+  if(b.instagram)html+=dashCard("📸 Instagram @"+b.instagram.handle,
+    "👥 "+num(b.instagram.followers)+" "+t.followers+" ("+(b.instagram.followers_today_delta>=0?"+":"")+num(b.instagram.followers_today_delta)+" "+t.today+") • 📝 "+num(b.instagram.posts)+" "+t.posts+" • ⭕ "+num(b.instagram.stories_active)+" "+t.stories+" • 📩 "+num(b.instagram.unread_dms)+" "+t.dms,b.instagram.source_updated_at);
+  if(b.top_reels)html+=dashCard(t.top,(b.top_reels.items||[]).map(function(r){return esc(r.label)+": 👁 "+num(r.views)+" ❤️ "+num(r.likes);}).join("<br>"),b.top_reels.source_updated_at);
+  if(b.tiktok)html+=dashCard("🎵 TikTok @"+b.tiktok.handle,
+    "👥 "+num(b.tiktok.followers)+" "+t.followers+" • 👁 "+num(b.tiktok.views_30d)+" "+t.views30,b.tiktok.source_updated_at);
+  if(b.x)html+=dashCard("𝕏 @"+b.x.handle,t.status+": "+esc(b.x.status||"—")+" • "+t.latest+": "+esc(b.x.latest_post_date||"—"),b.x.source_updated_at);
+  if(b.vibes)html+=dashCard("🎧 ODESIT VIBES","👥 "+num(b.vibes.subscribers)+" "+t.subs+" • 🎵 "+num(b.vibes.songs)+" "+t.songs,b.vibes.source_updated_at);
+  if(b.news)html+=dashCard("📰 ODESIT NEWS","👥 "+num(b.news.subscribers)+" "+t.subs,b.news.source_updated_at);
+  if(b.studio_bot)html+=dashCard("🤖 Odesit AI Studio","👥 "+num(b.studio_bot.users)+" "+t.users+" • ⭐ "+num(b.studio_bot.paid)+" "+t.paid,b.studio_bot.source_updated_at);
+  if(dash.accounts&&dash.accounts.length){
+    html+='<div class="fn-card"><b>'+t.allaccounts+'</b><p>'+dash.accounts.map(function(a){
+      var st=a.status==="connected"?("🟢 "+t.connected):("🟡 "+t.available);
+      var m=a.metric==null?t.noanalytics:(num(a.metric)+" "+(a.metric_label==="agent-bots"?t.agentbots:a.metric_label==="publishing"?t.publishing:a.metric_label==="users"?t.users:a.metric_label==="subscribers"?t.subs:t.followers));
+      return esc(a.platform)+" @"+esc(a.handle)+" — "+st+" • "+m+(a.source_updated_at?" • "+t.updated+" "+fmtTime(a.source_updated_at):"");
+    }).join("<br>")+'</p></div>';
+  }
+  if(html){box.innerHTML=html;return true;}
+  return false;
+}
 function renderLiveStats(){
-  var box=document.getElementById("live-stats");
-  if(!box||!STATS_API_URL||!tg||!tg.initData)return;
+  var status=document.getElementById("live-status");
+  if(!STATS_API_URL||!tg||!tg.initData){if(status)status.textContent=liveT().token;return;}
   fetch(STATS_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({initData:tg.initData,days:30})})
-   .then(function(r){return r.ok?r.json():null;})
+   .then(function(r){return r.ok?r.json():{ok:false,code:r.status};})
    .then(function(d){
-     if(!d||!d.ok||!d.stats)return;
-     var st=d.stats, html="";
-     (st.accounts||[]).forEach(function(a){
-       var dl=a.delta;
-       html+='<div class="fn-card"><b>📢 '+esc(a.title)+'</b><p>'+
-         esc(a.topic)+' • 👥 '+(a.subs==null?"—":a.subs)+
-         (dl?' • +'+dl.growth+' / -'+dl.outflow+' / '+(dl.net>=0?"+":"")+dl.net:'')+
-         '<br>📝 '+a.posts+' • 👆 '+a.clicks+' • 🛒 '+a.orders+' • ✅ '+a.sales+'</p></div>';
-     });
-     if(st.bot)html+='<div class="fn-card"><b>🤖 Telegram-бот</b><p>👥 '+
-       (st.bot.users==null?"—":st.bot.users)+' • ⭐ '+(st.bot.paid==null?"—":st.bot.paid)+'</p></div>';
-     if(html){box.innerHTML=html;}
-   }).catch(function(){});
+     var t=liveT();
+     if(d&&d.ok&&renderDashboard(d.dashboard)){
+       if(status)status.textContent=t.live+" • "+t.updated+" "+fmtTime(d.updated_at);
+       return;
+     }
+     if(status)status.textContent=t.token;
+   }).catch(function(){ if(status)status.textContent=liveT().token; });
 }
+setInterval(function(){ if(!document.hidden)renderLiveStats(); },30000);
 // My functions: client selection saved locally.
 function myFunctions(){ try{return JSON.parse(localStorage.getItem("odesit-my-functions")||"[]");}catch(e){return[];} }
 function renderMyFunctions(){
