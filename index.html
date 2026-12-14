@@ -817,30 +817,18 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
     </div>
   </div>
   <div class="plans">
-    <button type="button" class="plan" data-plan="Безкоштовно $0 — 3 відео"><span class="price">🎁 $0</span><span class="name">Безкоштовно</span>
+    <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">Безкоштовно</span>
       <ul><li>3 відео</li><li>Базовий монтаж 720p</li><li>Субтитри</li><li>З водяним знаком студії</li></ul></button>
-    <button type="button" class="plan" data-plan="СТАРТ $10/місяць — 10 відео"><span class="price">⭐ $10</span><span class="name">СТАРТ</span>
+    <button type="button" class="plan" data-stars="start" data-link="https://t.me/$nBrnmAPxAElOFQAA0liAn1JNbrM"><span class="price">⭐ $10 · 800 ⭐</span><span class="name">СТАРТ</span>
       <ul><li>10 відео на місяць</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри слово за словом</li><li>Озвучка Gemini TTS</li><li>Обкладинка</li></ul></button>
-    <button type="button" class="plan hot" data-plan="ПРО $25/місяць — 30 відео"><span class="badge">🔥 Популярний</span><span class="price">🚀 $25</span><span class="name">ПРО</span>
+    <button type="button" class="plan hot" data-stars="pro" data-link="https://t.me/$Nv1UMgPxAElPFQAAE_Y-jSoODbQ"><span class="badge">🔥 Популярний</span><span class="price">🚀 $25 · 2000 ⭐</span><span class="name">ПРО</span>
       <ul><li>30 відео на місяць</li><li>Усе зі СТАРТу</li><li>Пріоритетна черга</li><li>Сценарій-хук від Сценариста</li><li>Перевірка Контролера</li><li>2 правки на відео</li></ul></button>
-    <button type="button" class="plan premium" data-plan="СТУДІЯ $60/місяць — 100 відео"><span class="badge">👑 Максимум</span><span class="price">💎 $60</span><span class="name">СТУДІЯ</span>
+    <button type="button" class="plan premium" data-stars="studio" data-link="https://t.me/$2S4GFgPxAElQFQAAng1KHf5ENyw"><span class="badge">👑 Максимум</span><span class="price">💎 $60 · 4700 ⭐</span><span class="name">СТУДІЯ</span>
       <ul><li>100 відео на місяць</li><li>Усе з ПРО</li><li>Необмежені правки в межах ліміту</li><li>Особистий пріоритет</li><li>Щомісячний звіт</li></ul></button>
   </div>
 
-  <div class="inapp" id="plan-request">
-    <h3>💎 Обрати тариф — прямо в застосунку</h3>
-    <p>Натисни тариф вище або напиши тут. Заявка, реквізити оплати й статус — у застосунку; бот лише надішле сповіщення про результат.</p>
-    <form data-video-request data-kind="plan"><textarea name="text" rows="2" required placeholder="Який тариф і що треба: наприклад, ПРО $25, відео для Instagram"></textarea>
-    <button type="submit">💎 Надіслати заявку на тариф</button></form>
-    <p class="msg" data-msg="plan"></p>
-    <div class="stars-pay">
-      <p>⭐ Оплатити Stars прямо в застосунку (підписка на місяць):</p>
-      <button type="button" data-stars="start" data-link="https://t.me/$nBrnmAPxAElOFQAA0liAn1JNbrM">СТАРТ — $10 · 800 ⭐</button>
-      <button type="button" data-stars="pro" data-link="https://t.me/$Nv1UMgPxAElPFQAAE_Y-jSoODbQ">ПРО — $25 · 2000 ⭐</button>
-      <button type="button" data-stars="studio" data-link="https://t.me/$2S4GFgPxAElQFQAAng1KHf5ENyw">СТУДІЯ — $60 · 4700 ⭐</button>
-    </div>
-  </div>
-  <div class="note">Заявка на тариф — прямо в застосунку, без переходу в чат-бот. Оплата ⭐ Stars — прямо тут у застосунку кнопками нижче; інші способи (Revolut / PayPal / Monobank) — за заявкою, реквізити надішлемо у відповідь. Статус активації — у застосунку, бот лише надішле сповіщення ✅ Спочатку 3 відео безкоштовно, далі тарифи від $10/місяць.</div>
+  <p class="msg" data-msg="plan"></p>
+  <div class="note">Натисни тариф — оплата ⭐ Stars відкриється одразу тут, у застосунку. Revolut / PayPal / Monobank — напиши в підтримку нижче. Спочатку 3 відео безкоштовно ✅</div>
 
   <h2>🛠 Допомога</h2>
   <div class="info">
@@ -1475,18 +1463,17 @@ else tick();
       if(tg&&tg.openInvoice){tg.openInvoice(link,function(status){
         if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо тариф…");
           call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: тариф "+plan}).then(function(){refreshMy();}).catch(function(){});
-        }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або надішли заявку вище.");}
+        }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
         else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
       });}
       else{window.open(link,"_blank");}
     });
   });
-  document.querySelectorAll("[data-plan]").forEach(function(b){
+  document.querySelectorAll("[data-free-plan]").forEach(function(b){
     b.addEventListener("click",function(){
-      var f=document.querySelector('#plan-request textarea[name="text"]');
-      if(f){f.value="Хочу тариф: "+b.getAttribute("data-plan");f.focus();}
-      var box=document.getElementById("plan-request");
-      if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+      try{localStorage.setItem("odesit-free-plan",JSON.stringify({plan:"Безкоштовно",videos:3,activated_at:new Date().toISOString()}));}catch(e){}
+      msg("plan","🎁 Безкоштовний тариф активовано: 3 відео. Надішли відео на монтаж у розділі «Відео».");
+      call({action:"request",kind:"plan",text:"Активовано безкоштовний тариф: 3 відео"}).then(function(){refreshMy();}).catch(function(){});
     });
   });
  var ST={new:"🆕 Нова",accepted:"✅ Прийнята",declined:"❌ Відхилена",done:"🏁 Виконана",cancelled:"🚫 Скасована"};
