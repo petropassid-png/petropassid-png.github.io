@@ -363,7 +363,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=9"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=10"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1235,7 +1235,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=8";
+ sc.src="i18n.js?v=10";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1481,7 +1481,7 @@ else tick();
      var pr=Math.max(0,Math.min(100,r.pipeline.progress||0));
      pipe='<p><b>'+esc(PIPE[r.pipeline.stage]||r.pipeline.stage)+'</b>'+(r.pipeline.eta_minutes&&r.pipeline.stage!=="done"?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':"")+'</p>'
        +'<div style="height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a)"></div></div>';
-     if(r.result_available)pipe+='<button type="button" data-download="'+r.id+'" style="width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:800;font-size:16px">⬇️ Скачати відео</button>';
+     if(r.result_available)pipe+='<button type="button" data-download="'+r.id+'" style="width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:800;font-size:16px">▶️ Відкрити відео</button><div data-player="'+r.id+'"></div>';
      if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
    }
    return '<div class="prof"><b>'+esc(r.target_name||r.kind)+'</b> · '+(ST[r.status]||esc(r.status))+
@@ -1495,14 +1495,29 @@ else tick();
      html+="<h4>Заявки мені</h4>"+(j.inbox.length?j.inbox.map(function(r){return reqLine(r,true);}).join(""):'<p class="st">Ще немає.</p>');
      box.innerHTML=html;
      box.querySelectorAll("[data-download]").forEach(function(b){b.addEventListener("click",function(){
-       b.disabled=true;b.textContent="⏳ Готую посилання…";
        var dlId=b.getAttribute("data-download");
+       var holder=box.querySelector('[data-player="'+dlId+'"]');
+       var existing=holder?holder.querySelector("video"):null;
+       if(existing){existing.scrollIntoView({behavior:"smooth",block:"center"});existing.play().catch(function(){});return;}
+       b.disabled=true;b.textContent="⏳ Готую посилання…";
        call({action:"result_link",request_id:dlId}).catch(function(){return new Promise(function(r){setTimeout(r,1500);}).then(function(){return call({action:"result_link",request_id:dlId});});}).then(function(j){
-         b.disabled=false;b.textContent="⬇️ Скачати відео";
-         if(tg&&tg.downloadFile){tg.downloadFile({url:j.url,file_name:j.file_name||"odesit-video.mp4"},function(ok){if(!ok)window.open(j.url,"_blank");});}
-         else if(tg&&tg.openLink){tg.openLink(j.url);}
-         else{window.open(j.url,"_blank");}
-       }).catch(function(e){b.disabled=false;b.textContent="⬇️ Скачати відео";alert(e.message);});
+         b.disabled=false;b.textContent="▶️ Відкрити відео";
+         try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");}catch(e){}
+         if(holder){
+           if(!document.getElementById("odesit-player-css")){var st=document.createElement("style");st.id="odesit-player-css";st.textContent="@keyframes odesitPop{0%{opacity:0;transform:scale(.92) translateY(14px)}60%{opacity:1;transform:scale(1.02) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}@keyframes odesitGlow{0%,100%{box-shadow:0 0 0 2px rgba(212,175,55,.55),0 10px 34px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 4px rgba(212,175,55,.9),0 10px 42px rgba(212,175,55,.35)}}";document.head.appendChild(st);}
+           holder.innerHTML='<div style="margin-top:12px;animation:odesitPop .55s cubic-bezier(.2,1.4,.4,1) both"><p style="text-align:center;font-weight:800;margin:0 0 8px">🎬 Відео готове — дивись прямо тут</p><video controls autoplay playsinline preload="auto" style="width:100%;max-height:70vh;border-radius:16px;background:#000;animation:odesitGlow 2.2s ease-in-out 2" src="'+j.url+'"></video><button type="button" data-save-video style="width:100%;margin-top:10px;padding:14px;border:1px solid rgba(212,175,55,.7);border-radius:13px;background:rgba(212,175,55,.14);color:inherit;font-weight:800;font-size:15px">⬇️ Зберегти в галерею</button><p class="st" style="text-align:center">Після збереження відео буде в галереї телефона.</p></div>';
+           var v=holder.querySelector("video");
+           holder.scrollIntoView({behavior:"smooth",block:"center"});
+           if(v)v.play().catch(function(){});
+           var sb=holder.querySelector("[data-save-video]");
+           if(sb)sb.addEventListener("click",function(){
+             sb.disabled=true;sb.textContent="⏳ Зберігаю…";
+             if(tg&&tg.downloadFile){tg.downloadFile({url:j.url,file_name:j.file_name||"odesit-video.mp4"},function(ok){sb.disabled=false;sb.textContent=ok?"✅ Відео збережено":"⬇️ Зберегти в галерею";if(!ok)window.open(j.url,"_blank");});}
+             else if(tg&&tg.openLink){sb.disabled=false;sb.textContent="⬇️ Зберегти в галерею";tg.openLink(j.url);}
+             else{sb.disabled=false;sb.textContent="⬇️ Зберегти в галерею";window.open(j.url,"_blank");}
+           });
+         }else{window.open(j.url,"_blank");}
+       }).catch(function(e){b.disabled=false;b.textContent="▶️ Відкрити відео";alert(e.message);});
      });});
      box.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){
        call({action:"set_status",request_id:b.getAttribute("data-set"),status:b.getAttribute("data-st")})
@@ -1512,7 +1527,7 @@ else tick();
  }
  var rb=document.querySelector("[data-my-refresh]");
  if(rb)rb.addEventListener("click",refreshMy);
- setInterval(function(){var b=document.querySelector("[data-my-list]");if(!document.hidden&&b&&b.offsetParent!==null)refreshMy(true);},60000);
+ setInterval(function(){var b=document.querySelector("[data-my-list]");if(!document.hidden&&b&&b.offsetParent!==null&&!b.querySelector("[data-player] video"))refreshMy(true);},60000);
 
  // AI chat: question -> Worker queue -> local Claude handler -> poll status.
  var aiForm=document.querySelector("[data-ai-chat]");
