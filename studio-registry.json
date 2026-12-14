@@ -90,7 +90,7 @@
       "role_uk": "Відповіді клієнтам, підтримка, доставка результату",
       "role_en": "Client replies, support, result delivery",
       "action": "menu_support",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "security",
@@ -207,11 +207,11 @@
       "enabled": true
     },
     {
-      "id": "elevenlabs",
+      "id": "gemini-tts",
       "icon": "🎙",
-      "name": "ElevenLabs",
-      "desc_uk": "Красива озвучка без робота",
-      "desc_en": "Human-like voiceover",
+      "name": "Gemini TTS",
+      "desc_uk": "Жива озвучка студії, голос Kore",
+      "desc_en": "Studio voiceover, Kore voice",
       "enabled": true
     },
     {
@@ -247,7 +247,7 @@
       "enabled": false
     }
   ],
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "features": {
     "free_trial": "First 3 videos free; then Standard $10 / Pro $30 / Premium $100",
     "premium_instagram": "Story drafts 60/month, 9:16 brand images, NO/UA/EN, Telegram controls; publishing only after official Meta connection and owner confirmation",
