@@ -2782,11 +2782,17 @@ function endToHome(){
 
 function sendTranscript(){
  if(!sessionId||(!fullIn.trim()&&!fullOut.trim()))return;
- fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
-  body:JSON.stringify({action:"live_transcript",session_id:sessionId,lang:lang(),user_text:fullIn.slice(0,4000),ai_text:fullOut.slice(0,4000),initData:tg.initData})})
- .then(function(r){return r.json();}).then(function(j){
-  if(j&&j.request_created&&!taskNotified){taskNotified=true;status(TXT[lang()].task);}
- }).catch(function(){});
+ var payload=JSON.stringify({action:"live_transcript",session_id:sessionId,lang:lang(),user_text:fullIn.slice(0,4000),ai_text:fullOut.slice(0,4000),initData:tg.initData});
+ var attempt=function(left){
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:payload})
+  .then(function(r){return r.json();}).then(function(j){
+   if(j&&(j.request_created||j.request_id)&&!taskNotified){
+    taskNotified=true;status(TXT[lang()].task);
+    try{orbCaption(TXT[lang()].task,"ai");}catch(e){}
+   }
+  }).catch(function(){if(left>0)setTimeout(function(){attempt(left-1);},1200);});
+ };
+ attempt(1);
 }
 function b64encode(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
 /* voice-autostart v2: Claude Opus code, Muse reviewed (b64 buffer fix) */
@@ -2925,7 +2931,7 @@ function start(){
  try{ensurePlayCtx();}catch(e01){}
  btn.disabled=true;status(t.connect);
  warmPlayCtx();
- sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;fullIn="";fullOut="";taskNotified=false;
+ sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});fullIn="";fullOut="";taskNotified=false;
  var aborted=function(){return gen!==liveGen||!orb.el;};
  var gum=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
  .then(function(st){
