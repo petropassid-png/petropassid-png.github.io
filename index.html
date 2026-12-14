@@ -363,7 +363,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=8"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=9"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -526,7 +526,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
-<p class="note">Чесно про файл: заявка з описом одразу йде команді, а сам відеофайл поки що передається боту одним повідомленням — після натискання кнопки застосунок підкаже останній крок. Якщо вставив посилання на відео, файл надсилати не треба.</p>
+<p class="note">Автоматичний монтаж: відео завантажується прямо тут, Gemini аналізує кадри й мову, команда агентів монтує 9:16 із субтитрами Word Highlight V3 і озвучкою Aoede за вибором. Статус видно в «Мої заявки», готове відео скачуєш там же однією кнопкою. Бот тільки сповістить, що готово.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -1469,14 +1469,23 @@ else tick();
       call({action:"request",kind:"plan",text:"Активовано безкоштовний тариф: 3 відео"}).then(function(){refreshMy();}).catch(function(){});
     });
   });
- var ST={new:"🆕 Нова",accepted:"✅ Прийнята",declined:"❌ Відхилена",done:"🏁 Виконана",cancelled:"🚫 Скасована"};
+ var ST={new:"🆕 Нова",accepted:"🎬 У роботі",declined:"❌ Відхилена",done:"✅ Готово",cancelled:"🚫 Скасована"};
+ var PIPE={waiting_video:"⏳ Чекаємо відео — прикріпи файл вище",queued:"🕐 У черзі на монтаж",processing:"🤖 Gemini аналізує відео",voiceover:"🎙 Озвучка Aoede",subtitles:"💬 Субтитри Word Highlight V3",rendering:"🎬 Монтаж і рендер",done:"✅ Готове відео — скачуй нижче",failed:"⚠️ Автомонтаж не вдався, команда доробить вручну"};
  function reqLine(r,inbox){
    var btns="";
    if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+r.id+'" data-st="declined">Відхилити</button>';
    if(inbox&&r.status==="accepted")btns=' <button type="button" data-set="'+r.id+'" data-st="done">Виконано</button>';
    if(!inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="cancelled">Скасувати</button>';
+   var pipe="";
+   if(r.pipeline){
+     var pr=Math.max(0,Math.min(100,r.pipeline.progress||0));
+     pipe='<p><b>'+esc(PIPE[r.pipeline.stage]||r.pipeline.stage)+'</b>'+(r.pipeline.eta_minutes&&r.pipeline.stage!=="done"?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':"")+'</p>'
+       +'<div style="height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a)"></div></div>';
+     if(r.result_available)pipe+='<button type="button" data-download="'+r.id+'" style="width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:800;font-size:16px">⬇️ Скачати відео</button>';
+     if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
+   }
    return '<div class="prof"><b>'+esc(r.target_name||r.kind)+'</b> · '+(ST[r.status]||esc(r.status))+
-     (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p><div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
+     (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p>'+pipe+'<div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
  }
  function refreshMy(){
    var box=document.querySelector("[data-my-list]");if(!box)return;
@@ -1485,6 +1494,15 @@ else tick();
      var html="<h4>Мої заявки</h4>"+(j.mine.length?j.mine.map(function(r){return reqLine(r,false);}).join(""):'<p class="st">Ще немає.</p>');
      html+="<h4>Заявки мені</h4>"+(j.inbox.length?j.inbox.map(function(r){return reqLine(r,true);}).join(""):'<p class="st">Ще немає.</p>');
      box.innerHTML=html;
+     box.querySelectorAll("[data-download]").forEach(function(b){b.addEventListener("click",function(){
+       b.disabled=true;b.textContent="⏳ Готую посилання…";
+       call({action:"result_link",request_id:b.getAttribute("data-download")}).then(function(j){
+         b.disabled=false;b.textContent="⬇️ Скачати відео";
+         if(tg&&tg.downloadFile){tg.downloadFile({url:j.url,file_name:j.file_name||"odesit-video.mp4"},function(ok){if(!ok)window.open(j.url,"_blank");});}
+         else if(tg&&tg.openLink){tg.openLink(j.url);}
+         else{window.open(j.url,"_blank");}
+       }).catch(function(e){b.disabled=false;b.textContent="⬇️ Скачати відео";alert(e.message);});
+     });});
      box.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){
        call({action:"set_status",request_id:b.getAttribute("data-set"),status:b.getAttribute("data-st")})
          .then(refreshMy).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
@@ -1493,6 +1511,7 @@ else tick();
  }
  var rb=document.querySelector("[data-my-refresh]");
  if(rb)rb.addEventListener("click",refreshMy);
+ setInterval(function(){if(!document.hidden&&document.querySelector("[data-my-list]"))refreshMy();},30000);
 
  // AI chat: question -> Worker queue -> local Claude handler -> poll status.
  var aiForm=document.querySelector("[data-ai-chat]");
@@ -1888,12 +1907,17 @@ form.addEventListener("submit",function(ev){
     msgEl.textContent="Завантажую відео прямо в студію…";
     var up=new FormData();
     up.append("file",f);up.append("initData",tg.initData);up.append("text",text);
+    up.append("task",(d.get("text")||"").toString().trim());
+    up.append("subs",d.get("subs")?"1":"0");up.append("voice",d.get("voice")?"1":"0");
+    up.append("cover",d.get("cover")?"1":"0");up.append("style",d.get("style")||"");
+    up.append("lang",(typeof curLang!=="undefined"&&curLang)||"uk");
     fetch("https://odesit-stats.odesit-studio.workers.dev/api/upload",{method:"POST",body:up})
      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"upload");return j;});})
      .then(function(j){
-       msgEl.textContent="✅ Відео завантажено прямо в застосунку, заявка у команди. Статус — у «Мої заявки і статуси».";
+       msgEl.textContent="✅ Відео прийнято в автоматичний монтаж. Статус і готове відео для скачування — у «Мої заявки і статуси».";
        next.style.display="block";
-       next.innerHTML="<b>Готово 🎬</b><br>Файл уже в студії, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.";
+       next.innerHTML="<b>Монтаж уже йде 🎬</b><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+(j.eta_minutes||10)+" хв. Готове відео скачаєш тут, у застосунку, однією кнопкою. Бот тільки сповістить, що готово.";
+       var rb2=document.querySelector("[data-my-refresh]");if(rb2)rb2.click();
        next.scrollIntoView({behavior:"smooth",block:"center"});
      })
      .catch(function(){ sendRequest(); });
