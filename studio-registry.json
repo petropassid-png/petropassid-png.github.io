@@ -249,10 +249,10 @@
   ],
   "updated_at": "2026-12-14",
   "features": {
-    "free_trial": "First 3 videos free; then Standard $10 / Pro $30 / Premium $100",
+    "free_trial": "First 3 videos free; then START $10 / PRO $25 / STUDIO $60 per month",
     "premium_instagram": "Story drafts 60/month, 9:16 brand images, NO/UA/EN, Telegram controls; publishing only after official Meta connection and owner confirmation",
     "owner_user_stats": "Owner-only Telegram button: total/new/active users, free trials, paid plans",
-    "premium_shop_channel": "Premium channel/shop 150 posts/month, cart, delivery, price analyst, accountant PDF/CSV",
+    "premium_shop_channel": "Channel/shop management by separate agreement (not included in STUDIO $60); cart, delivery, price analyst, accountant PDF/CSV",
     "honest_limits": [
       "Mini App visits are not counted exactly without a server",
       "Client Instagram autoposting needs official Meta OAuth",
@@ -352,5 +352,59 @@
       "tella": "connected trial to 2026-12-20 credits 0",
       "chatcut": "pending Petro confirmation"
     }
-  ]
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name_uk": "Безкоштовно",
+      "name_en": "Free",
+      "price_usd": 0,
+      "videos_per_month": 3,
+      "quality": "720p",
+      "watermark": true
+    },
+    {
+      "id": "start",
+      "name_uk": "СТАРТ",
+      "name_en": "START",
+      "price_usd": 10,
+      "videos_per_month": 10,
+      "quality": "1080p",
+      "watermark": false,
+      "stars": 500,
+      "invoice_link": "https://t.me/$ofNaTwPxAElLFQAAGuUesQv_L8Q"
+    },
+    {
+      "id": "pro",
+      "name_uk": "ПРО",
+      "name_en": "PRO",
+      "price_usd": 25,
+      "videos_per_month": 30,
+      "quality": "1080p",
+      "watermark": false,
+      "stars": 1250,
+      "invoice_link": "https://t.me/$74WIwAPxAElMFQAA6tYg-pxSO5Y"
+    },
+    {
+      "id": "studio",
+      "name_uk": "СТУДІЯ",
+      "name_en": "STUDIO",
+      "price_usd": 60,
+      "videos_per_month": 100,
+      "quality": "1080p",
+      "watermark": false,
+      "stars": 3000,
+      "invoice_link": "https://t.me/$HAK40QPxAElNFQAAhpLI8GgRDew"
+    }
+  ],
+  "payment": {
+    "method": "Telegram Stars (XTR) subscription invoice in the mini app",
+    "subscription_period_seconds": 2592000,
+    "note": "Stars amounts set at retail equivalent of $10/$25/$60 (500/1250/3000 stars). Pre-checkout handler must run in the Cloudflare Worker backend; see payment-report.md.",
+    "old_deep_links_removed": [
+      "pay_standard",
+      "pay_pro",
+      "pay_premium"
+    ]
+  }
 }
