@@ -1487,16 +1487,17 @@ else tick();
    return '<div class="prof"><b>'+esc(r.target_name||r.kind)+'</b> · '+(ST[r.status]||esc(r.status))+
      (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p>'+pipe+'<div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
  }
- function refreshMy(){
+ function refreshMy(silent){
    var box=document.querySelector("[data-my-list]");if(!box)return;
-   box.innerHTML='<p class="st">Оновлюю…</p>';
+   if(!silent||!box.querySelector("[data-download]"))box.innerHTML='<p class="st">Оновлюю…</p>';
    call({action:"my"}).then(function(j){
      var html="<h4>Мої заявки</h4>"+(j.mine.length?j.mine.map(function(r){return reqLine(r,false);}).join(""):'<p class="st">Ще немає.</p>');
      html+="<h4>Заявки мені</h4>"+(j.inbox.length?j.inbox.map(function(r){return reqLine(r,true);}).join(""):'<p class="st">Ще немає.</p>');
      box.innerHTML=html;
      box.querySelectorAll("[data-download]").forEach(function(b){b.addEventListener("click",function(){
        b.disabled=true;b.textContent="⏳ Готую посилання…";
-       call({action:"result_link",request_id:b.getAttribute("data-download")}).then(function(j){
+       var dlId=b.getAttribute("data-download");
+       call({action:"result_link",request_id:dlId}).catch(function(){return new Promise(function(r){setTimeout(r,1500);}).then(function(){return call({action:"result_link",request_id:dlId});});}).then(function(j){
          b.disabled=false;b.textContent="⬇️ Скачати відео";
          if(tg&&tg.downloadFile){tg.downloadFile({url:j.url,file_name:j.file_name||"odesit-video.mp4"},function(ok){if(!ok)window.open(j.url,"_blank");});}
          else if(tg&&tg.openLink){tg.openLink(j.url);}
@@ -1507,11 +1508,11 @@ else tick();
        call({action:"set_status",request_id:b.getAttribute("data-set"),status:b.getAttribute("data-st")})
          .then(refreshMy).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
      });});
-   }).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
+   }).catch(function(e){if(!box.querySelector("[data-download]"))box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
  }
  var rb=document.querySelector("[data-my-refresh]");
  if(rb)rb.addEventListener("click",refreshMy);
- setInterval(function(){if(!document.hidden&&document.querySelector("[data-my-list]"))refreshMy();},30000);
+ setInterval(function(){var b=document.querySelector("[data-my-list]");if(!document.hidden&&b&&b.offsetParent!==null)refreshMy(true);},60000);
 
  // AI chat: question -> Worker queue -> local Claude handler -> poll status.
  var aiForm=document.querySelector("[data-ai-chat]");
