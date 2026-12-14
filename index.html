@@ -2155,6 +2155,36 @@ function showNext(html){
   try{next.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
 }
 
+/* go-to-my-requests by Claude Opus, verified by Muse: after a successful
+   transfer the app itself takes the user to "Мої заявки і статуси", where
+   the file waits in the queue and the finished video is watched/downloaded. */
+var _gtmrScrollTimer=null,_gtmrHighlightTimer=null,_gtmrHighlightEl=null,_gtmrRetryTimers=[];
+function _gtmrClearHighlight(){
+  if(_gtmrHighlightEl){_gtmrHighlightEl.style.outline="";_gtmrHighlightEl.style.boxShadow="";_gtmrHighlightEl=null;}
+}
+function goToMyRequests(html){
+  if(_gtmrScrollTimer){clearTimeout(_gtmrScrollTimer);_gtmrScrollTimer=null;}
+  if(_gtmrHighlightTimer){clearTimeout(_gtmrHighlightTimer);_gtmrHighlightTimer=null;}
+  _gtmrRetryTimers.forEach(function(t){clearTimeout(t);});_gtmrRetryTimers=[];
+  _gtmrClearHighlight();
+  if(html)showNext(html);
+  _gtmrScrollTimer=setTimeout(function(){
+    _gtmrScrollTimer=null;
+    refreshStatuses();
+    var el=document.getElementById("inapp-my");
+    if(!el)return;
+    try{el.scrollIntoView({behavior:"smooth",block:"start"});}
+    catch(e){try{el.scrollIntoView(true);}catch(e2){}}
+    el.style.outline="2px solid #d4af37";
+    el.style.boxShadow="0 0 18px rgba(212,175,55,0.65)";
+    _gtmrHighlightEl=el;
+    _gtmrHighlightTimer=setTimeout(function(){_gtmrHighlightTimer=null;_gtmrClearHighlight();},2500);
+    /* KV can lag a few seconds: refresh again so the waiting file appears */
+    _gtmrRetryTimers.push(setTimeout(refreshStatuses,3000));
+    _gtmrRetryTimers.push(setTimeout(refreshStatuses,8000));
+  },400);
+}
+
 if(fileInput){
   fileInput.addEventListener("click",function(){haptic("impact","light");});
   fileInput.addEventListener("change",function(){
@@ -2300,7 +2330,7 @@ function uploadFile(f,text,task,subs,voice,cover,style,lang){
         var q=parseInt(j.queue_position,10)||1,
             eta=parseInt(j.eta_minutes,10)||10;
         done(true);
-        showNext("<b>🎬 Відео оброблюється</b><br><span style=\"font-size:20px;font-weight:900;color:#f6d365\">Черга № "+esc(q)+"</span><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+esc(eta)+" хв. Статус оновлюється сам у «Мої заявки» нижче, готове відео скачаєш тут однією кнопкою. Бот тільки сповістить, що готово.");
+        goToMyRequests("<b>🎬 Відео оброблюється</b><br><span style=\"font-size:20px;font-weight:900;color:#f6d365\">Черга № "+esc(q)+"</span><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+esc(eta)+" хв. Зараз відкрию «Мої заявки»: там файл в очікуванні, статус оновлюється сам, готове відео дивишся і скачуєш там однією кнопкою. Бот тільки сповістить, що готово.");
         startPolling();
       }else if(xhr.status===401){
         fail("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Передати на монтаж» ще раз.");
@@ -2357,8 +2387,7 @@ function sendLinkRequest(text){
        haptic("notify","success");
        showMsg("✅ Заявку на монтаж прийнято. Статус — у «Мої заявки і статуси» нижче.");
        done(true);
-       showNext("<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.");
-       refreshStatuses();
+       goToMyRequests("<b>Готово 🎬</b><br>Посилання на відео вже в заявці, більше нічого надсилати не треба. Зараз відкрию «Мої заявки»: там файл в очікуванні, статус і готове відео для перегляду та скачування.");
      }catch(e){
        fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
      }
