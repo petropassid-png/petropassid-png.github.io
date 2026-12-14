@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео, веде твій Telegram-канал. Відео доступні за тарифами від $10.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#050505">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -412,14 +412,6 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
     </div>
   </div>
 
-  <h2>Дії власника</h2>
-  <div class="bizgrid">
-    <a class="bizcard" href="#channel-request"><span class="ic">⚙️</span><b>Налаштувати канал</b><span>Тип, тема, розклад, автопостинг</span></a>
-    <a class="bizcard" href="#channel-request"><span class="ic">✍️</span><b>Чернетки постів</b><span>Перевірити перед публікацією</span></a>
-    <a class="bizcard" href="#channel-request"><span class="ic">📒</span><b>Бухгалтер</b><span>Звіти й експорт журналу</span></a>
-    <a class="bizcard" href="#channel-request"><span class="ic">📸</span><b>Instagram бізнесу</b><span>Stories-чернетки із застосунку</span></a>
-    <a class="bizcard" href="#channel-request"><span class="ic">📱</span><b>SMS-бронювання</b><span>Статус провайдера чесно в застосунку</span></a>
-  </div>
 <div class="inapp" id="channel-request"><h3>📢 Заявка по каналу — прямо в застосунку</h3>
 <p>Налаштування каналу, чернетки, бухгалтер, Instagram або SMS — опиши тут, заявка і статус у застосунку, без управління в боті.</p>
 <form data-video-request data-kind="channel"><textarea name="text" rows="3" required placeholder="Що треба по каналу: режим, тема, розклад, чернетки…"></textarea>
@@ -447,14 +439,6 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 <div data-my-list><p class="st">Натисни «Оновити статуси».</p></div>
 </div>
 
-  <div class="grid">
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">🎬</div><b>Монтаж відео</b><span>Повний пакет 9:16; музика тільки якщо попросиш і назвеш яку</span></a>
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">▶️</div><b>Пробне відео</b><span>Нове при кожному натисканні, без повторів</span></a>
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">🖼</div><b>AI-картинка</b><span>FLUX і Krea за твоїм описом</span></a>
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">💬</div><b>Субтитри</b><span>Анімовані, слово за словом під голос</span></a>
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">🎙</div><b>Озвучка</b><span>ElevenLabs, живий голос без робота</span></a>
-    <a class="card" href="#inapp-video"><div class="ic" aria-hidden="true">🪝</div><b>Хук, кліпи, переклад і план</b><span>Сценарій, вірусні моменти 9:16, переклад і контент-план</span></a>
-  </div>
   </div>
   <div class="msec teachers-theme" id="sec-teachers">
 <div class="inapp" id="inapp-teacher">
@@ -530,7 +514,6 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 </div>
 <div class="panel"><h3>🌍 Урок мовою кожного учня</h3>
 <p>Репетитор пише завдання однією мовою, а кожен учень бачить його своєю мовою. Учень обирає мову сам: UA / EN / NO / RU. Відповіді й коментарі учня перекладаються репетитору його мовою. Автопереклад робить DeepL, повідомлення позначаються «🌍 Автопереклад DeepL».</p>
-<div class="langbar" role="group" aria-label="Мова учня"><span>Мова учня</span><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="ru">RU</button></div>
 </div>
 <div class="panel"><h3>💎 Хто платить? Тільки вчитель</h3>
 <p>Для учня в студії все безкоштовно: уроки, завдання й домашки, переклад і відеоурок — учень ніколи не платить студії.</p>
@@ -590,7 +573,6 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 <li>Відеоурок чесно: застосунок відеодзвінки не хостить — основний урок іде у Telegram-групі вчителя, а Zoom, Google Meet або Whereby можливі тільки як альтернатива за посиланням вчителя.</li>
 <li>AI-помічник для складання завдань і попередньої перевірки — через застосунок; остаточну оцінку ставить репетитор.</li>
 </ul></div>
-<a class="free" href="#inapp-teacher">🎓 Кабінет вчителя — у застосунку вище</a>
   </div>
   <div class="msec" id="sec-masters"><h2>🔧 Майстри</h2>
 <div class="inapp" id="inapp-master">
@@ -616,12 +598,10 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 
 <div class="panel"><h3>🔧 Майстри ремонту поруч</h3>
 <p>Крок 1 — обери своє місто, і побачиш тільки майстрів цього міста: ціна, рейтинг, фото. Крок 2 — категорія і заявка обраному майстру. Якщо у базі міста поки порожньо, пошук покаже зовнішніх майстрів і фірми в інтернеті картками з посиланнями. Для клієнта безкоштовно.</p>
-<div class="chips" data-master-chips><button type="button" class="chip" data-topic="">📍 Моє місто</button><button type="button" class="chip" data-topic="сантехнік">🚰 Сантехнік</button><button type="button" class="chip" data-topic="електрик">⚡ Електрик</button><button type="button" class="chip" data-topic="ремонт">🛠 Ремонт</button><button type="button" class="chip" data-topic="прибирання">🧹 Прибирання</button><button type="button" class="chip" data-topic="переїзд">🚚 Переїзд</button><button type="button" class="chip" data-topic="автомайстер">🚗 Автомайстер</button><button type="button" class="chip" data-topic="">✨ Інше</button></div>
-<div class="fn-actions"><a href="#inapp-my" data-goto="manage/video">📨 Мої заявки і статуси в застосунку</a></div>
+<div class="chips" data-master-chips><button type="button" class="chip" data-topic="сантехнік">🚰 Сантехнік</button><button type="button" class="chip" data-topic="електрик">⚡ Електрик</button><button type="button" class="chip" data-topic="ремонт">🛠 Ремонт</button><button type="button" class="chip" data-topic="прибирання">🧹 Прибирання</button><button type="button" class="chip" data-topic="переїзд">🚚 Переїзд</button><button type="button" class="chip" data-topic="автомайстер">🚗 Автомайстер</button></div>
 </div>
 <div class="panel"><h3>🧑‍🔧 Реєстрація майстра</h3>
 <p>Окрема реєстрація одним флоу: категорія, ім'я, місто і країна, ціна, опис, фото. Твій публічний профіль потрапить у базу твого міста, і люди звертатимуться до тебе заявками прямо в застосунку. Показ у базі й заявки — Premium, як у вчителів.</p>
-<div class="fn-actions"><a href="#inapp-my" data-goto="manage/video">📥 Заявки мені — у застосунку</a></div>
 </div>
 <div class="honest"><h3>Чесні межі</h3><ul>
 <li>У базі міста тільки реальні зареєстровані майстри, демо-профілі як реальні не показуються. Зовнішні майстри і фірми з інтернету показуються автоматично поряд із зареєстрованими і чесно позначені зовнішніми: ціна за годину тільки якщо є в джерелі, інакше ціну уточнюйте; оплата напряму майстру/фірмі за посиланням, студія оплату не приймає і не гарантує.</li>
@@ -1535,7 +1515,7 @@ else tick();
   if(active){active.stop();return;}
   if(!SR){toast("🎙 Розпізнавання мови недоступне у цьому вікні Telegram. Натисни мікрофон на клавіатурі телефона і диктуй у поле.");field.focus();return;}
   var rec=new SR();rec.lang=lang();rec.interimResults=false;rec.maxAlternatives=1;
-  active=rec;btn.classList.add("rec");btn.textContent=field.closest(".dcomposer")?"⏹":"⏹ Слухаю… натисни щоб зупинити";
+  active=rec;btn.classList.add("rec");btn.textContent="⏹";
   rec.onresult=function(ev){
    var txt="";for(var i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript;
    txt=txt.trim();if(!txt)return;
@@ -1543,25 +1523,119 @@ else tick();
    field.dispatchEvent(new Event("input",{bubbles:true}));toast("✅ Надиктовано. Перевір текст перед надсиланням.");
   };
   rec.onerror=function(ev){toast("🎙 Не вдалося розпізнати ("+(ev.error||"помилка")+"). Спробуй мікрофон на клавіатурі телефона.");};
-  rec.onend=function(){active=null;btn.classList.remove("rec");btn.textContent=field.closest(".dcomposer")?"🎙":"🎙 Диктувати";};
-  try{rec.start();}catch(e){active=null;btn.classList.remove("rec");btn.textContent="🎙 Диктувати";}
+  rec.onend=function(){active=null;btn.classList.remove("rec");btn.textContent="🎙";};
+  try{rec.start();}catch(e){active=null;btn.classList.remove("rec");btn.textContent="🎙";}
  }
  function addMic(field){
   if(field.dataset.mic)return;field.dataset.mic="1";
-  var btn=document.createElement("button");btn.type="button";btn.className="micbtn";btn.textContent=field.closest(".dcomposer")?"🎙":"🎙 Диктувати";
+  var btn=document.createElement("button");btn.type="button";btn.className="micbtn";btn.textContent="🎙";
   btn.setAttribute("aria-label","Диктувати голосом у це поле");
   btn.addEventListener("click",function(){dictate(field,btn);});
   field.insertAdjacentElement("afterend",btn);
  }
  function scan(root){
-  (root||document).querySelectorAll("textarea,input[type=text],input[type=search],input:not([type])").forEach(function(f){
-   var n=(f.name||f.id||"").toLowerCase();
-   if(/pay_link|lesson_link|price|engine|year|mileage/.test(n))return;
-   addMic(f);
-  });
+  // Petro 2026-12-14: no "Диктувати" buttons next to fields.
+  // Microphone stays only inside the Dictator chat composer.
+  (root||document).querySelectorAll(".dcomposer textarea,.dcomposer input").forEach(function(f){addMic(f);});
  }
  scan(document);
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n.parentNode||document);});});}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<script>
+// City auto-fill: saved city + live suggestions + geolocation (only with user permission).
+(function(){
+ var KEY="odesit-city", CKEY="odesit-country";
+ var COMMON=["Берген","Осло","Ставангер","Тронгейм","Тромсе","Київ","Одеса","Львів","Харків","Дніпро","Вінниця","Черкаси","Полтава","Краків","Варшава","Гданськ","Вроцлав","Берлін","Гамбург","Мюнхен","Стокгольм","Гетеборг","Копенгаген","Лондон","Bergen","Oslo","Stavanger","Trondheim","Kyiv","Odesa","Lviv","Krakow","Warsaw","Berlin","London"];
+ var dl=document.createElement("datalist");dl.id="city-suggestions";
+ document.body.appendChild(dl);
+ function fillList(items){
+   dl.innerHTML="";
+   var seen={};
+   items.forEach(function(c){c=String(c||"").trim();if(!c||seen[c.toLowerCase()])return;seen[c.toLowerCase()]=1;
+     var o=document.createElement("option");o.value=c;dl.appendChild(o);});
+ }
+ fillList(COMMON);
+ function savedCity(){try{return localStorage.getItem(KEY)||"";}catch(e){return "";}}
+ function saveCity(v,country){
+   try{
+     if(v)localStorage.setItem(KEY,v);
+     if(country)localStorage.setItem(CKEY,country);
+   }catch(e){}
+ }
+ function setAllCities(v,country){
+   document.querySelectorAll('input[name="city"]').forEach(function(f){if(!f.value||f.dataset.autocity==="1"){f.value=v;f.dataset.autocity="1";}});
+   if(country)document.querySelectorAll('input[name="country"]').forEach(function(f){if(!f.value)f.value=country;});
+ }
+ var timers={};
+ function suggest(q){
+   if(q.length<2){fillList(COMMON);return;}
+   var lang="uk";try{lang=localStorage.getItem("odesit-lang")||"uk";}catch(e){}
+   fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language="+encodeURIComponent(lang)+"&q="+encodeURIComponent(q))
+     .then(function(r){return r.ok?r.json():[];})
+     .then(function(rows){
+       var cities=(rows||[]).map(function(r){var a=r.address||{};return a.city||a.town||a.village||a.municipality||a.county||"";}).filter(Boolean);
+       fillList(cities.concat(COMMON.filter(function(c){return c.toLowerCase().indexOf(q.toLowerCase())===0;})));
+     }).catch(function(){});
+ }
+ function bindCity(f){
+   if(f.dataset.citybound)return;f.dataset.citybound="1";
+   f.setAttribute("list","city-suggestions");
+   f.setAttribute("autocomplete","address-level2");
+   var sv=savedCity();
+   if(sv&&!f.value){f.value=sv;f.dataset.autocity="1";}
+   f.addEventListener("input",function(){
+     f.dataset.autocity="";
+     var q=f.value.trim();
+     clearTimeout(timers[q]);timers[q]=setTimeout(function(){suggest(q);},350);
+   });
+   f.addEventListener("change",function(){if(f.value.trim())saveCity(f.value.trim());});
+ }
+ document.querySelectorAll('input[name="city"]').forEach(bindCity);
+
+ // "My city" button in catalog search forms (teachers/masters): one tap -> permission -> city filled.
+ document.querySelectorAll('form[data-catalog]').forEach(function(form){
+   var city=form.querySelector('input[name="city"]');if(!city)return;
+   var btn=document.createElement("button");
+   btn.type="button";btn.className="chip";btn.textContent="📍 Моє місто";
+   btn.style.cssText="margin-top:8px;width:100%";
+   var status=document.createElement("p");status.className="st";status.setAttribute("aria-live","polite");
+   var submit=form.querySelector('button[type="submit"]');
+   form.insertBefore(btn,submit);form.insertBefore(status,submit);
+   btn.addEventListener("click",function(){locate(city,status,true);});
+ });
+ function locate(city,status,ask){
+   if(!navigator.geolocation){if(status)status.textContent="📍 Геолокація недоступна у цьому вікні. Введи місто вручну — підказки допоможуть.";return;}
+   if(status)status.textContent="📍 Визначаю місто…";
+   navigator.geolocation.getCurrentPosition(function(pos){
+     var lat=pos.coords.latitude,lon=pos.coords.longitude;
+     var lang="uk";try{lang=localStorage.getItem("odesit-lang")||"uk";}catch(e){}
+     fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&addressdetails=1&accept-language="+encodeURIComponent(lang)+"&lat="+lat+"&lon="+lon)
+       .then(function(r){return r.ok?r.json():null;})
+       .then(function(j){
+         var a=(j&&j.address)||{};
+         var name=a.city||a.town||a.village||a.municipality||a.county||"";
+         if(!name)throw new Error("no city");
+         city.value=name;city.dataset.autocity="1";
+         saveCity(name,a.country||"");setAllCities(name,a.country||"");
+         if(status)status.textContent="📍 Твоє місто: "+name+(a.country?" · "+a.country:"");
+       }).catch(function(){if(status)status.textContent="📍 Не вдалося визначити місто. Введи вручну — підказки допоможуть.";});
+   },function(){
+     if(status)status.textContent=ask?"📍 Дозвіл на геолокацію не дано. Введи місто вручну — підказки допоможуть, далі воно збережеться.":"";
+   },{timeout:8000,maximumAge:600000});
+ }
+ // If permission was already granted earlier, fill silently without asking again.
+ try{
+   if(navigator.permissions&&navigator.permissions.query){
+     navigator.permissions.query({name:"geolocation"}).then(function(st){
+       if(st.state==="granted"&&!savedCity()){
+         var first=document.querySelector('form[data-catalog] input[name="city"]');
+         if(first)locate(first,null,false);
+       }
+     }).catch(function(){});
+   }
+ }catch(e){}
 })();
 </script>
 </body>
