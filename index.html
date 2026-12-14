@@ -584,7 +584,7 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 <input name="name" required placeholder="Ім'я">
 <input name="topic" required placeholder="Категорія (сантехнік, електрик…)">
 <div class="row"><input name="city" placeholder="Місто"><input name="country" placeholder="Країна"></div>
-<input name="price" placeholder="Ціна (урок / година)">
+<input name="price" placeholder="Ціна за годину">
 <textarea name="about" rows="2" placeholder="Про себе коротко"></textarea>
 <input name="pay_link" placeholder="Посилання оплати https:// (необов'язково)">
 
@@ -594,7 +594,7 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
 
 <div class="panel"><h3>🔧 Майстри ремонту поруч</h3>
 <p>Крок 1 — обери своє місто, і побачиш тільки майстрів цього міста: ціна, рейтинг, фото. Крок 2 — категорія і заявка обраному майстру. Якщо у базі міста поки порожньо, пошук покаже зовнішніх майстрів і фірми в інтернеті картками з посиланнями. Для клієнта безкоштовно.</p>
-<div class="chips"><span class="chip">📍 Моє місто</span><span class="chip">🚰 Сантехнік</span><span class="chip">⚡ Електрик</span><span class="chip">🛠 Ремонт</span><span class="chip">🧹 Прибирання</span><span class="chip">🚚 Переїзд</span><span class="chip">🚗 Автомайстер</span><span class="chip">✨ Інше</span></div>
+<div class="chips" data-master-chips><button type="button" class="chip" data-topic="">📍 Моє місто</button><button type="button" class="chip" data-topic="сантехнік">🚰 Сантехнік</button><button type="button" class="chip" data-topic="електрик">⚡ Електрик</button><button type="button" class="chip" data-topic="ремонт">🛠 Ремонт</button><button type="button" class="chip" data-topic="прибирання">🧹 Прибирання</button><button type="button" class="chip" data-topic="переїзд">🚚 Переїзд</button><button type="button" class="chip" data-topic="автомайстер">🚗 Автомайстер</button><button type="button" class="chip" data-topic="">✨ Інше</button></div>
 <div class="fn-actions"><a href="#inapp-my" data-goto="manage/video">📨 Мої заявки і статуси в застосунку</a></div>
 </div>
 <div class="panel"><h3>🧑‍🔧 Реєстрація майстра</h3>
@@ -799,7 +799,7 @@ body[data-folder] .foldergrid,body[data-folder] .foldertools{display:none}
     <a class="plan hot" href="https://t.me/OdesitStudioBot?start=pay_pro"><span class="badge">🔥 Популярний</span><span class="price">🚀 $30</span><span class="name">Про</span>
       <ul><li>30 повних відео-пакетів</li><li>Усе зі Стандарту</li><li>Нарізка кліпів, вірусний момент</li><li>Переклад відео й текстів</li><li>Stories і UGC-реклама</li><li>Аналітика конкурентів</li><li>120 AI-картинок</li><li>600 повідомлень чат-стратегу</li><li>120 хв озвучки</li></ul></a>
     <a class="plan premium" href="https://t.me/OdesitStudioBot?start=pay_premium"><span class="badge">👑 Максимум</span><span class="price">💎 $100</span><span class="name">Преміум</span>
-      <ul><li>100 повних відео-пакетів</li><li>Усе з Про</li><li>Claude Opus на повну</li><li>Стратегія ніші, тренди щотижня</li><li>400 AI-картинок</li><li>2000 повідомлень</li><li>400 хв озвучки</li><li>📢 Бот-адмін каналу: 150 постів/міс</li><li>🛍 Магазин: фото+ціна, аналітик цін, Google Drive товарів</li><li>🛒 Купити/Забронювати, бухгалтер</li><li>📣 Просування: реклама, промокоди, реферальне посилання, статистика</li><li>📸 Instagram для бізнесу: Stories-чернетки 60/міс, керування з Telegram</li></ul></a>
+      <ul><li>100 повних відео-пакетів</li><li>Усе з Про</li><li>Claude Opus на повну</li><li>Стратегія ніші, тренди щотижня</li><li>400 AI-картинок</li><li>2.000 повідомлень</li><li>400 хв озвучки</li><li>📢 Бот-адмін каналу: 150 постів/міс</li><li>🧾 Бухгалтер каналу</li><li>📣 Просування: реклама, промокоди, реферальне посилання, статистика</li><li>📸 Instagram для бізнесу: Stories-чернетки 60/міс, керування з Telegram</li></ul></a>
   </div>
   <div class="note">Перед оплатою бот показує опис функцій тарифу. Оплата Revolut / PayPal / Monobank / ⭐ Stars у боті, активація автоматично без кодів ✅ Відео доступні за тарифами від $10. Instagram-публікація тільки після офіційного підключення Meta.</div>
 
@@ -831,7 +831,7 @@ if (tg) {
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","ai","profile"];
-var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage/functions",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content"};
+var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/teachers",auto:"manage/auto",cars:"manage/auto",masters:"manage/masters",video:"manage/content",tools:"manage",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content"};
 var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
@@ -882,7 +882,7 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 
 // Folders: manage page grouped into category folders, search across functions.
 var FOLDER_SECTIONS={video:["content"],teachers:["teachers"],masters:["masters"],auto:["auto"],channel:["channel"]};
-var SECTION_FOLDER={video:"video",content:"video",teachers:"teachers",masters:"masters",auto:"auto",channel:"channel",functions:"tools"};
+var SECTION_FOLDER={video:"video",content:"video",teachers:"teachers",masters:"masters",auto:"auto",channel:"channel"};
 function openFolder(folder){
   var secs=FOLDER_SECTIONS[folder]||[];
   document.body.dataset.folder=folder;
@@ -904,12 +904,13 @@ if(fb) fb.addEventListener("click",closeFolder);
 // Start manage page on folders, not on all sections at once.
 closeFolder();
 window.__openFolderForSection=function(sec){ var f=SECTION_FOLDER[sec]; if(f) openFolder(f); };
+document.querySelectorAll("[data-master-chips] .chip").forEach(function(c){c.addEventListener("click",function(){var f=document.querySelector('[data-catalog="master"]');if(!f)return;f.querySelector('[name="topic"]').value=c.dataset.topic||"";f.scrollIntoView({behavior:"smooth",block:"center"});f.querySelector('[name="city"]').focus();});});
 var fs=document.getElementById("folder-search"), fr=document.getElementById("folder-search-results");
 if(fs&&fr){
   var items=[];
   document.querySelectorAll("#page-manage .msec a").forEach(function(a){
     var t=(a.textContent||"").replace(/\s+/g," ").trim();
-    if(t&&a.href) items.push({t:t,href:a.href});
+    var secEl=a.closest(".msec"); if(t&&a.href) items.push({t:t,href:a.href,sec:secEl?secEl.id.replace("sec-",""):""});
   });
   fs.addEventListener("input",function(){
     var q=fs.value.trim().toLowerCase();
@@ -918,7 +919,8 @@ if(fs&&fr){
     });
     if(q.length<2){ fr.style.display="none"; fr.innerHTML=""; return; }
     var hits=items.filter(function(i){return i.t.toLowerCase().indexOf(q)>-1;}).slice(0,8);
-    fr.innerHTML=hits.map(function(i){return '<a href="'+i.href+'">'+i.t.replace(/</g,"&lt;")+'<small>Відкрити</small></a>';}).join("");
+    fr.innerHTML=hits.map(function(i){return '<a href="'+i.href+'" data-sec="'+i.sec+'">'+i.t.replace(/</g,"&lt;")+'<small>Відкрити</small></a>';}).join("");
+    fr.querySelectorAll("a[data-sec]").forEach(function(a){a.addEventListener("click",function(){ if(window.__openFolderForSection) window.__openFolderForSection(a.dataset.sec); });});
     fr.style.display=hits.length?"block":"none";
   });
 }
@@ -1369,8 +1371,8 @@ else tick();
      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||("HTTP "+r.status));return j;});});
  }
  function profCard(kind,p){
-   var pay=p.pay_link?'<p><a href="'+esc(p.pay_link)+'" target="_blank" rel="noopener">💳 Оплатити напряму</a></p>':"";
-   var lesson="";
+   var pay=(p.pay_link&&/^https:\/\//i.test(p.pay_link))?'<p><a href="'+esc(p.pay_link)+'" target="_blank" rel="noopener">💳 Оплатити напряму</a></p>':"";
+   var lesson=(p.lesson_link&&/^https:\/\//i.test(p.lesson_link))?'<p><a href="'+esc(p.lesson_link)+'" target="_blank" rel="noopener">📹 Відеоурок у Telegram</a></p>':"";
    return '<div class="prof"><b>'+esc(p.name)+'</b> · '+esc(p.topic)+
      '<div class="st">'+esc([p.city,p.country,p.price].filter(Boolean).join(" · "))+'</div>'+
      (p.about?'<p>'+esc(p.about)+'</p>':"")+pay+lesson+
