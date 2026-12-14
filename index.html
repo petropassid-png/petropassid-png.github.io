@@ -1976,5 +1976,27 @@ form.addEventListener("submit",function(ev){
 });
 })();
 </script>
+<style>
+/* Keyboard open: hide floating support circle so it never covers send/mic buttons */
+.support-fab{transition:opacity .18s ease,transform .18s ease}
+body.kb-open .support-fab{opacity:0;pointer-events:none;transform:translateY(24px) scale(.85)}
+</style>
+<script>
+(function(){"use strict";
+ function isField(el){return el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT"||el.isContentEditable);}
+ function update(){document.body.classList.toggle("kb-open",isField(document.activeElement));}
+ document.addEventListener("focusin",update);
+ document.addEventListener("focusout",function(){setTimeout(update,60);});
+ if(window.visualViewport){
+   var base=window.visualViewport.height;
+   window.visualViewport.addEventListener("resize",function(){
+     var h=window.visualViewport.height;
+     if(h>base)base=h;
+     if(base-h>150)document.body.classList.add("kb-open");
+     else update();
+   });
+ }
+})();
+</script>
 </body>
 </html>
