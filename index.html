@@ -495,8 +495,14 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <h3>🎬 Замовити монтаж — прямо в застосунку</h3>
 <p><b>Крок 1.</b> Прикріпи відео з телефона або встав посилання. <b>Крок 2.</b> Опиши задачу. <b>Крок 3.</b> Натисни «Надіслати на монтаж» — заявка і статус будуть тут, у застосунку.</p>
 <style>
-#video-upload-form .attach-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;border:2px dashed rgba(242,201,76,.75);border-radius:16px;background:rgba(242,201,76,.10);color:#f6d365;font-size:18px;font-weight:800;cursor:pointer;text-align:center}
-#video-upload-form .attach-btn:active{transform:scale(.99)}
+#video-upload-form .attach-wrap{position:relative;display:block;width:100%;border-radius:16px;-webkit-tap-highlight-color:transparent}
+#video-upload-form .attach-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:18px;border:2px dashed rgba(242,201,76,.75);border-radius:16px;background:rgba(242,201,76,.10);color:#f6d365;font-size:18px;font-weight:800;text-align:center;pointer-events:none;transition:transform .12s ease,background .12s ease}
+#video-upload-form .attach-wrap:active .attach-btn{transform:scale(.99);background:rgba(242,201,76,.22)}
+#video-upload-form .attach-wrap:focus-within .attach-btn{outline:2px solid #f2c94c;outline-offset:2px}
+#video-upload-form #video-file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px;z-index:3;-webkit-tap-highlight-color:transparent}
+#video-upload-form .attach-wrap.pulse .attach-btn{animation:attachPulse .55s ease 3}
+@keyframes attachPulse{50%{background:rgba(242,201,76,.38);transform:scale(1.02)}}
+#video-upload-form button[type=submit]:disabled{opacity:.55}
 #video-upload-form video{width:100%;max-height:320px;border-radius:14px;margin-top:12px;background:#000;display:none}
 #video-upload-form .file-info{margin-top:8px;font-size:14px;opacity:.9;word-break:break-all}
 #video-upload-form .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -506,8 +512,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 #video-next a{display:block;text-align:center;padding:15px;border-radius:13px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:800;text-decoration:none;margin-top:10px}
 </style>
 <form id="video-upload-form">
-<label class="attach-btn" for="video-file">📎 Прикріпити відео</label>
-<input id="video-file" name="video_file" type="file" accept="video/*" hidden>
+<div class="attach-wrap" id="video-attach-wrap"><div class="attach-btn" aria-hidden="true">📎 Прикріпити відео</div><input id="video-file" name="video_file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" aria-label="📎 Прикріпити відео"></div>
 <video id="video-preview" controls playsinline></video>
 <div class="file-info" id="video-file-info"></div>
 <input type="url" name="video_link" placeholder="Або посилання на відео: YouTube / Google Drive / Instagram">
@@ -522,7 +527,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <label><input type="checkbox" name="voice"> Озвучка</label>
 <label><input type="checkbox" name="cover" checked> Обкладинка</label>
 </div>
-<button type="submit">🎬 Надіслати на монтаж</button>
+<button type="submit" id="video-submit-btn">🎬 Надіслати на монтаж</button>
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
@@ -1968,6 +1973,7 @@ fab.addEventListener("click",function(){toggle(!panel.classList.contains("open")
 close.addEventListener("click",function(){toggle(false);});
 form.addEventListener("submit",function(ev){
   ev.preventDefault();
+  if(busy)return;
   var tg=window.Telegram&&window.Telegram.WebApp;
   if(!tg||!tg.initData){msg.textContent="⚠️ Відкрий застосунок у Telegram, щоб повідомлення пішло від твого імені.";return;}
   msg.textContent="Надсилаю…";
@@ -1994,10 +2000,14 @@ var fileInput=document.getElementById("video-file"),
     info=document.getElementById("video-file-info"),
     msgEl=document.querySelector('[data-msg="video"]'),
     next=document.getElementById("video-next"),
+    attachWrap=document.getElementById("video-attach-wrap"),
+    submitBtn=document.getElementById("video-submit-btn"),
+    busy=false,
     tg=(window.Telegram&&window.Telegram.WebApp)||null,
     API="https://odesit-stats.odesit-studio.workers.dev/api/app",
     duration="";
 function fmtSize(b){var u=curLang==="uk"||curLang==="ru"?[" МБ"," КБ"]:curLang==="no"?[" MB"," kB"]:[" MB"," KB"];if(b>1048576)return (b/1048576).toFixed(1)+u[0];return Math.max(1,Math.round(b/1024))+u[1];}
+fileInput.addEventListener("click",function(){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("light");}catch(e){}});
 fileInput.addEventListener("change",function(){
   var f=fileInput.files&&fileInput.files[0];
   duration="";
@@ -2015,7 +2025,7 @@ form.addEventListener("submit",function(ev){
   ev.preventDefault();
   var d=new FormData(form), f=fileInput.files&&fileInput.files[0],
       link=(d.get("video_link")||"").toString().trim();
-  if(!f&&!link){msgEl.textContent="⚠️ Спочатку натисни «📎 Прикріпити відео» або встав посилання на відео.";return;}
+  if(!f&&!link){msgEl.textContent="⚠️ Спочатку натисни «📎 Прикріпити відео» або встав посилання на відео.";if(attachWrap){attachWrap.classList.remove("pulse");void attachWrap.offsetWidth;attachWrap.classList.add("pulse");attachWrap.scrollIntoView({behavior:"smooth",block:"center"});}return;}
   if(!tg||!tg.initData){msgEl.textContent="⚠️ Відкрий застосунок у Telegram, щоб заявка пішла від твого імені.";return;}
   var opts=[];
   if(d.get("subs"))opts.push("субтитри слово за словом");
@@ -2026,6 +2036,8 @@ form.addEventListener("submit",function(ev){
     +(link?("Посилання на відео: "+link+"\n"):"")
     +d.get("style")+"\nОпції: "+(opts.join(", ")||"без додаткових")+"\n"
     +"Задача: "+((d.get("text")||"").toString().trim()||"—");
+  busy=true;if(submitBtn)submitBtn.disabled=true;
+  function done(){busy=false;if(submitBtn)submitBtn.disabled=false;}
   if(f){
     msgEl.textContent="Завантажую відео прямо в студію…";
     var up=new FormData();
@@ -2041,6 +2053,7 @@ form.addEventListener("submit",function(ev){
        next.style.display="block";
        next.innerHTML="<b>Монтаж уже йде 🎬</b><br>Gemini аналізує відео, далі субтитри й рендер. Орієнтовно до "+(j.eta_minutes||10)+" хв. Готове відео скачаєш тут, у застосунку, однією кнопкою. Бот тільки сповістить, що готово.";
        var rb2=document.querySelector("[data-my-refresh]");if(rb2)rb2.click();
+       done();
        next.scrollIntoView({behavior:"smooth",block:"center"});
      })
      .catch(function(){ sendRequest(); });
@@ -2066,9 +2079,10 @@ form.addEventListener("submit",function(ev){
          if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink("https://t.me/OdesitStudioBot");}
        });
      }
+     done();
      next.scrollIntoView({behavior:"smooth",block:"center"});
    })
-   .catch(function(e){msgEl.textContent="⚠️ "+e.message;});
+   .catch(function(e){done();msgEl.textContent="⚠️ "+e.message;});
   }
 });
 })();
