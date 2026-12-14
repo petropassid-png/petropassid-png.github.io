@@ -220,8 +220,8 @@
       "id": "gemini-tts",
       "icon": "🎙",
       "name": "Gemini TTS",
-      "desc_uk": "Жива озвучка студії, голос Kore",
-      "desc_en": "Studio voiceover, Kore voice",
+      "desc_uk": "Жива озвучка студії, голос Aoede",
+      "desc_en": "Studio voiceover, Aoede voice",
       "enabled": true
     },
     {
