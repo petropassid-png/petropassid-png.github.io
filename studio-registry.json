@@ -1,250 +1,356 @@
 {
- "version": 1,
- "note": "Add a new agent/tool = one entry here. enabled=true only when it really works; client sees enabled only. Copy this file to mini-app and push both to GitHub.",
- "agents": [
-  {
-   "id": "muse",
-   "icon": "🧠",
-   "name_uk": "Muse",
-   "name_en": "Muse",
-   "role_uk": "Керує студією, приймає задачу і веде її до результату",
-   "role_en": "Runs the studio, takes your task and drives it to the result",
-   "action": "menu_video",
-   "enabled": true
+  "version": 2,
+  "note": "Enabled=true only when it really works. Credits/limits can pause generation; check before promising. Premium Instagram = Story drafts until official Meta OAuth. Barbershop booking is an idea, not a shipped feature.",
+  "agents": [
+    {
+      "id": "muse",
+      "icon": "🧠",
+      "name_uk": "Muse",
+      "name_en": "Muse",
+      "role_uk": "Керує студією, приймає задачу і веде її до результату",
+      "role_en": "Runs the studio, takes your task and drives it to the result",
+      "action": "menu_video",
+      "enabled": true
+    },
+    {
+      "id": "claude",
+      "icon": "🤖",
+      "name_uk": "Claude",
+      "name_en": "Claude",
+      "role_uk": "Стратегія, сценарії, перевірка ідей і сумнівних оплат",
+      "role_en": "Strategy, scripts, idea checks",
+      "action": "menu_chat",
+      "enabled": true
+    },
+    {
+      "id": "editor",
+      "icon": "🎬",
+      "name_uk": "Монтажер",
+      "name_en": "Editor",
+      "role_uk": "Ріже кадри, темп, формат 9:16, максимальна якість",
+      "role_en": "Cuts footage, pacing, 9:16, max quality",
+      "action": "menu_video",
+      "enabled": true
+    },
+    {
+      "id": "subtitles",
+      "icon": "💬",
+      "name_uk": "Субтитрувальник",
+      "name_en": "Subtitler",
+      "role_uk": "Модні анімовані субтитри різних стилів слово за словом під голос",
+      "role_en": "Fashionable animated subtitles in varied styles, word by word",
+      "action": "tool_subtitles",
+      "enabled": true
+    },
+    {
+      "id": "hook",
+      "icon": "🪝",
+      "name_uk": "Сценарист",
+      "name_en": "Scriptwriter",
+      "role_uk": "Хук перших секунд, сценарій, підпис",
+      "role_en": "First-seconds hook, script, caption",
+      "action": "tool_hook",
+      "enabled": true
+    },
+    {
+      "id": "creator",
+      "icon": "🎨",
+      "name_uk": "Креатор",
+      "name_en": "Creator",
+      "role_uk": "Ідеї, обкладинки, дизайн у Canva, картинки",
+      "role_en": "Ideas, covers, Canva design, images",
+      "action": "tool_image",
+      "enabled": true
+    },
+    {
+      "id": "music",
+      "icon": "🎵",
+      "name_uk": "Музикант",
+      "name_en": "Musician",
+      "role_uk": "Трендова музика під настрій і ритм",
+      "role_en": "Trending music matched to mood and rhythm",
+      "action": "menu_video",
+      "enabled": true
+    },
+    {
+      "id": "qa",
+      "icon": "🔍",
+      "name_uk": "Контролер",
+      "name_en": "QA Controller",
+      "role_uk": "Перевіряє якість, помилки і готовий результат",
+      "role_en": "Checks quality, errors and the final result",
+      "action": "menu_features",
+      "enabled": true
+    },
+    {
+      "id": "reply",
+      "icon": "✉️",
+      "name_uk": "Відповідач",
+      "name_en": "Responder",
+      "role_uk": "Відповіді клієнтам, підтримка, доставка результату",
+      "role_en": "Client replies, support, result delivery",
+      "action": "menu_support",
+      "enabled": true
+    },
+    {
+      "id": "security",
+      "icon": "🛡",
+      "name_uk": "Охоронець",
+      "name_en": "Guardian",
+      "role_uk": "Безпека оплат, антиспам, захист від фейків",
+      "role_en": "Payment safety, anti-spam, fake protection",
+      "action": "menu_support",
+      "enabled": true
+    },
+    {
+      "id": "accountant",
+      "icon": "🧾",
+      "name_uk": "Кваліфікований бухгалтер",
+      "name_en": "Qualified Accountant",
+      "role_uk": "Місячні звіти магазину PDF/CSV, дохід, продажі, знижки, загальні податкові рекомендації. Не замінює реального бухгалтера",
+      "role_en": "Monthly shop reports PDF/CSV, revenue, sales, discounts, general tax guidance. Does not replace a real accountant",
+      "action": "chan_accounting",
+      "enabled": true
+    },
+    {
+      "id": "advertiser",
+      "icon": "📣",
+      "name_uk": "Рекламник",
+      "name_en": "Advertiser",
+      "role_uk": "Реклама магазину і студії: пости, Premium Instagram Stories-чернетки, промокоди, A/B-варіанти",
+      "role_en": "Shop and studio advertising: posts, Premium Instagram Story drafts, promo codes, A/B variants",
+      "tasks_uk": "Задачі: рекламні пости у твій канал, тексти сторіз, промокоди, реферальне посилання, статистика переходів і замовлень. Чужим каналам не спамить.",
+      "tasks_en": "Tasks: ad posts for your channel, story copy, promo codes, referral link, click and order statistics. No spam to other channels.",
+      "action": "chan_promo",
+      "enabled": true
+    },
+    {
+      "id": "sales",
+      "icon": "🛍",
+      "name_uk": "Продавець",
+      "name_en": "Sales Agent",
+      "role_uk": "Продажі в магазині: товари, меню, кошик, броні, замовлення покупців",
+      "role_en": "Shop sales: products, menu, cart, reservations, buyer orders",
+      "tasks_uk": "Задачі: додавати товари фото+ціна, варіанти постів, чесні знижки за правилом власника, кнопки Купити/Забронювати, сповіщення про замовлення.",
+      "tasks_en": "Tasks: add products by photo+price, post variants, honest discounts by owner rules, Buy/Reserve buttons, order alerts.",
+      "action": "menu_channel",
+      "enabled": true
+    },
+    {
+      "id": "market_analyst",
+      "icon": "📊",
+      "name_uk": "Аналітик ринку",
+      "name_en": "Market Analyst",
+      "role_uk": "Ціни ринку, конкуренти, тренди і висновки тільки з джерелами",
+      "role_en": "Market prices, competitors, trends and source-backed conclusions",
+      "tasks_uk": "Задачі: медіана цін подібних товарів із джерелами, рекомендована ціна не нижче мінімуму власника, тренди ніші, аналіз конкурентів.",
+      "tasks_en": "Tasks: median prices of similar products with sources, recommended price never below the owner minimum, niche trends, competitor analysis.",
+      "action": "menu_channel",
+      "enabled": true
+    },
+    {
+      "id": "designer",
+      "icon": "🖌",
+      "name_uk": "Дизайнер",
+      "name_en": "Designer",
+      "role_uk": "Візуальний стиль, обкладинки, банери, картинки в Canva і FLUX",
+      "role_en": "Visual style, covers, banners, images in Canva and FLUX",
+      "tasks_uk": "Задачі: обкладинки відео, банери магазину, картинки товарів, єдиний стиль каналу і застосунку.",
+      "tasks_en": "Tasks: video covers, shop banners, product images, consistent channel and app style.",
+      "action": "tool_image",
+      "enabled": true
+    },
+    {
+      "id": "copywriter",
+      "icon": "✍️",
+      "name_uk": "Копірайтер",
+      "name_en": "Copywriter",
+      "role_uk": "Тексти, що продають: описи товарів, пости, заголовки, підписи",
+      "role_en": "Copy that sells: product descriptions, posts, headlines, captions",
+      "tasks_uk": "Задачі: описи товарів за фото, рекламні тексти, хуки і заголовки, підписи до відео, редактура без вигаданих фактів.",
+      "tasks_en": "Tasks: product descriptions from photos, ad copy, hooks and headlines, video captions, editing without invented facts.",
+      "action": "tool_hook",
+      "enabled": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "canva",
+      "icon": "🎨",
+      "name": "Canva",
+      "desc_uk": "Дизайн, обкладинки, шаблони",
+      "desc_en": "Design, covers, templates",
+      "enabled": true
+    },
+    {
+      "id": "runway",
+      "icon": "🎥",
+      "name": "Runway",
+      "desc_uk": "Генерація й редагування відео; кредити перевіряти перед генерацією",
+      "desc_en": "Video generation and editing; check credits before generating",
+      "enabled": true
+    },
+    {
+      "id": "flux",
+      "icon": "🖼",
+      "name": "FLUX",
+      "desc_uk": "AI-картинки за описом; кредити перевіряти перед генерацією",
+      "desc_en": "AI images from a description; check credits before generating",
+      "enabled": true
+    },
+    {
+      "id": "krea",
+      "icon": "✨",
+      "name": "Krea",
+      "desc_uk": "Генерація картинок і відео",
+      "desc_en": "Image and video generation",
+      "enabled": true
+    },
+    {
+      "id": "elevenlabs",
+      "icon": "🎙",
+      "name": "ElevenLabs",
+      "desc_uk": "Красива озвучка без робота",
+      "desc_en": "Human-like voiceover",
+      "enabled": true
+    },
+    {
+      "id": "deepl",
+      "icon": "🌍",
+      "name": "DeepL",
+      "desc_uk": "Переклад текстів і відео",
+      "desc_en": "Text and video translation",
+      "enabled": true
+    },
+    {
+      "id": "tella",
+      "icon": "🎞",
+      "name": "Tella",
+      "desc_uk": "Субтитри і монтаж розмовних відео; trial до 2026-12-20",
+      "desc_en": "Captions and talking-video editing; trial until 2026-12-20",
+      "enabled": true
+    },
+    {
+      "id": "anthropic",
+      "icon": "🤖",
+      "name": "Anthropic Claude",
+      "desc_uk": "Сценарії, стратегія, чат",
+      "desc_en": "Scripts, strategy, chat",
+      "enabled": true
+    },
+    {
+      "id": "giphy",
+      "icon": "😂",
+      "name": "GIPHY",
+      "desc_uk": "Меми і GIF-вставки; ключ треба перегенерувати власнику",
+      "desc_en": "Memes and GIF inserts; owner should regenerate the key",
+      "enabled": false
+    }
+  ],
+  "updated_at": "2026-12-13",
+  "features": {
+    "free_trial": "First 3 videos free; then Standard $10 / Pro $30 / Premium $100",
+    "premium_instagram": "Story drafts 60/month, 9:16 brand images, NO/UA/EN, Telegram controls; publishing only after official Meta connection and owner confirmation",
+    "owner_user_stats": "Owner-only Telegram button: total/new/active users, free trials, paid plans",
+    "premium_shop_channel": "Premium channel/shop 150 posts/month, cart, delivery, price analyst, accountant PDF/CSV",
+    "honest_limits": [
+      "Mini App visits are not counted exactly without a server",
+      "Client Instagram autoposting needs official Meta OAuth",
+      "Courier auto-dispatch needs partner API/contract",
+      "FLUX/Runway credits must be checked before heavy generation",
+      "Tella trial expires 2026-12-20; do not pay without Petro approval"
+    ],
+    "animated_subtitles": "Word-by-word big red bold pop/bounce subtitles (Oswald Bold, Cyrillic), speech rhythm, lower-center not on face; generator video-toolkit/animated_subtitles.py"
   },
-  {
-   "id": "claude",
-   "icon": "🤖",
-   "name_uk": "Claude",
-   "name_en": "Claude",
-   "role_uk": "Стратегія, сценарії, перевірка ідей і сумнівних оплат",
-   "role_en": "Strategy, scripts, idea checks",
-   "action": "menu_chat",
-   "enabled": true
+  "subtitles_library": "~/workspace/video-toolkit/subtitles-library/presets.json — 18 стилів, шрифти з кирилицею у ~/workspace/video-toolkit/fonts",
+  "subtitle_library": {
+    "styles": 30,
+    "catalog": "~/workspace/video-toolkit/subtitle_templates/styles.json",
+    "script": "apply_subtitles.py --list/--style/--random",
+    "fonts_ua": 24
   },
-  {
-   "id": "editor",
-   "icon": "🎬",
-   "name_uk": "Монтажер",
-   "name_en": "Editor",
-   "role_uk": "Ріже кадри, темп, формат 9:16, максимальна якість",
-   "role_en": "Cuts footage, pacing, 9:16, max quality",
-   "action": "menu_video",
-   "enabled": true
-  },
-  {
-   "id": "subtitles",
-   "icon": "💬",
-   "name_uk": "Субтитрувальник",
-   "name_en": "Subtitler",
-   "role_uk": "Субтитри слово за словом під голос",
-   "role_en": "Word-by-word subtitles synced to voice",
-   "action": "tool_subtitles",
-   "enabled": true
-  },
-  {
-   "id": "hook",
-   "icon": "🪝",
-   "name_uk": "Сценарист",
-   "name_en": "Scriptwriter",
-   "role_uk": "Хук перших секунд, сценарій, підпис",
-   "role_en": "First-seconds hook, script, caption",
-   "action": "tool_hook",
-   "enabled": true
-  },
-  {
-   "id": "creator",
-   "icon": "🎨",
-   "name_uk": "Креатор",
-   "name_en": "Creator",
-   "role_uk": "Ідеї, обкладинки, дизайн у Canva, картинки",
-   "role_en": "Ideas, covers, Canva design, images",
-   "action": "tool_image",
-   "enabled": true
-  },
-  {
-   "id": "music",
-   "icon": "🎵",
-   "name_uk": "Музикант",
-   "name_en": "Musician",
-   "role_uk": "Трендова музика під настрій і ритм",
-   "role_en": "Trending music matched to mood and rhythm",
-   "action": "menu_video",
-   "enabled": true
-  },
-  {
-   "id": "qa",
-   "icon": "🔍",
-   "name_uk": "Контролер",
-   "name_en": "QA Controller",
-   "role_uk": "Перевіряє якість, помилки і готовий результат",
-   "role_en": "Checks quality, errors and the final result",
-   "action": "menu_features",
-   "enabled": true
-  },
-  {
-   "id": "reply",
-   "icon": "✉️",
-   "name_uk": "Відповідач",
-   "name_en": "Responder",
-   "role_uk": "Відповіді клієнтам, підтримка, доставка результату",
-   "role_en": "Client replies, support, result delivery",
-   "action": "menu_support",
-   "enabled": true
-  },
-  {
-   "id": "security",
-   "icon": "🛡",
-   "name_uk": "Охоронець",
-   "name_en": "Guardian",
-   "role_uk": "Безпека оплат, антиспам, захист від фейків",
-   "role_en": "Payment safety, anti-spam, fake protection",
-   "action": "menu_support",
-   "enabled": true
-  },
-  {
-   "id": "accountant",
-   "icon": "🧾",
-   "name_uk": "Кваліфікований бухгалтер",
-   "name_en": "Qualified Accountant",
-   "role_uk": "Місячні звіти магазину PDF/CSV, дохід, продажі, знижки, загальні податкові рекомендації. Не замінює реального бухгалтера",
-   "role_en": "Monthly shop reports PDF/CSV, revenue, sales, discounts, general tax guidance. Does not replace a real accountant",
-   "action": "chan_accounting",
-   "enabled": true
-  },
-  {
-   "id": "advertiser",
-   "icon": "📣",
-   "name_uk": "Рекламник",
-   "name_en": "Advertiser",
-   "role_uk": "Реклама магазину і студії: пости, сторіз, промокоди, A/B-варіанти",
-   "role_en": "Shop and studio advertising: posts, stories, promo codes, A/B variants",
-   "tasks_uk": "Задачі: рекламні пости у твій канал, тексти сторіз, промокоди, реферальне посилання, статистика переходів і замовлень. Чужим каналам не спамить.",
-   "tasks_en": "Tasks: ad posts for your channel, story copy, promo codes, referral link, click and order statistics. No spam to other channels.",
-   "action": "chan_promo",
-   "enabled": true
-  },
-  {
-   "id": "sales",
-   "icon": "🛍",
-   "name_uk": "Продавець",
-   "name_en": "Sales Agent",
-   "role_uk": "Продажі в магазині: товари, меню, кошик, броні, замовлення покупців",
-   "role_en": "Shop sales: products, menu, cart, reservations, buyer orders",
-   "tasks_uk": "Задачі: додавати товари фото+ціна, варіанти постів, чесні знижки за правилом власника, кнопки Купити/Забронювати, сповіщення про замовлення.",
-   "tasks_en": "Tasks: add products by photo+price, post variants, honest discounts by owner rules, Buy/Reserve buttons, order alerts.",
-   "action": "menu_channel",
-   "enabled": true
-  },
-  {
-   "id": "market_analyst",
-   "icon": "📊",
-   "name_uk": "Аналітик ринку",
-   "name_en": "Market Analyst",
-   "role_uk": "Ціни ринку, конкуренти, тренди і висновки тільки з джерелами",
-   "role_en": "Market prices, competitors, trends and source-backed conclusions",
-   "tasks_uk": "Задачі: медіана цін подібних товарів із джерелами, рекомендована ціна не нижче мінімуму власника, тренди ніші, аналіз конкурентів.",
-   "tasks_en": "Tasks: median prices of similar products with sources, recommended price never below the owner minimum, niche trends, competitor analysis.",
-   "action": "menu_channel",
-   "enabled": true
-  },
-  {
-   "id": "designer",
-   "icon": "🖌",
-   "name_uk": "Дизайнер",
-   "name_en": "Designer",
-   "role_uk": "Візуальний стиль, обкладинки, банери, картинки в Canva і FLUX",
-   "role_en": "Visual style, covers, banners, images in Canva and FLUX",
-   "tasks_uk": "Задачі: обкладинки відео, банери магазину, картинки товарів, єдиний стиль каналу і застосунку.",
-   "tasks_en": "Tasks: video covers, shop banners, product images, consistent channel and app style.",
-   "action": "tool_image",
-   "enabled": true
-  },
-  {
-   "id": "copywriter",
-   "icon": "✍️",
-   "name_uk": "Копірайтер",
-   "name_en": "Copywriter",
-   "role_uk": "Тексти, що продають: описи товарів, пости, заголовки, підписи",
-   "role_en": "Copy that sells: product descriptions, posts, headlines, captions",
-   "tasks_uk": "Задачі: описи товарів за фото, рекламні тексти, хуки і заголовки, підписи до відео, редактура без вигаданих фактів.",
-   "tasks_en": "Tasks: product descriptions from photos, ad copy, hooks and headlines, video captions, editing without invented facts.",
-   "action": "tool_hook",
-   "enabled": true
-  }
- ],
- "tools": [
-  {
-   "id": "canva",
-   "icon": "🎨",
-   "name": "Canva",
-   "desc_uk": "Дизайн, обкладинки, шаблони",
-   "desc_en": "Design, covers, templates",
-   "enabled": true
-  },
-  {
-   "id": "runway",
-   "icon": "🎥",
-   "name": "Runway",
-   "desc_uk": "Генерація й редагування відео",
-   "desc_en": "Video generation and editing",
-   "enabled": true
-  },
-  {
-   "id": "flux",
-   "icon": "🖼",
-   "name": "FLUX",
-   "desc_uk": "AI-картинки за описом",
-   "desc_en": "AI images from a description",
-   "enabled": true
-  },
-  {
-   "id": "krea",
-   "icon": "✨",
-   "name": "Krea",
-   "desc_uk": "Генерація картинок і відео",
-   "desc_en": "Image and video generation",
-   "enabled": true
-  },
-  {
-   "id": "elevenlabs",
-   "icon": "🎙",
-   "name": "ElevenLabs",
-   "desc_uk": "Красива озвучка без робота",
-   "desc_en": "Human-like voiceover",
-   "enabled": true
-  },
-  {
-   "id": "deepl",
-   "icon": "🌍",
-   "name": "DeepL",
-   "desc_uk": "Переклад текстів і відео",
-   "desc_en": "Text and video translation",
-   "enabled": true
-  },
-  {
-   "id": "tella",
-   "icon": "🎞",
-   "name": "Tella",
-   "desc_uk": "Субтитри і монтаж розмовних відео",
-   "desc_en": "Captions and talking-video editing",
-   "enabled": true
-  },
-  {
-   "id": "anthropic",
-   "icon": "🤖",
-   "name": "Anthropic Claude",
-   "desc_uk": "Сценарії, стратегія, чат",
-   "desc_en": "Scripts, strategy, chat",
-   "enabled": true
-  },
-  {
-   "id": "giphy",
-   "icon": "😂",
-   "name": "GIPHY",
-   "desc_uk": "Меми і GIF-вставки",
-   "desc_en": "Memes and GIF inserts",
-   "enabled": false
-  }
- ]
+  "video_tools": [
+    {
+      "id": "canva",
+      "icon": "🎨",
+      "name": "Canva",
+      "desc_uk": "Дизайн, обкладинки, шаблони",
+      "desc_en": "Design, covers, templates",
+      "enabled": true
+    },
+    {
+      "id": "runway",
+      "icon": "🎥",
+      "name": "Runway",
+      "desc_uk": "Генерація й редагування відео; кредити перевіряти перед генерацією",
+      "desc_en": "Video generation and editing; check credits before generating",
+      "enabled": true
+    },
+    {
+      "id": "flux",
+      "icon": "🖼",
+      "name": "FLUX",
+      "desc_uk": "AI-картинки за описом; кредити перевіряти перед генерацією",
+      "desc_en": "AI images from a description; check credits before generating",
+      "enabled": true
+    },
+    {
+      "id": "krea",
+      "icon": "✨",
+      "name": "Krea",
+      "desc_uk": "Генерація картинок і відео",
+      "desc_en": "Image and video generation",
+      "enabled": true
+    },
+    {
+      "id": "elevenlabs",
+      "icon": "🎙",
+      "name": "ElevenLabs",
+      "desc_uk": "Красива озвучка без робота",
+      "desc_en": "Human-like voiceover",
+      "enabled": true
+    },
+    {
+      "id": "deepl",
+      "icon": "🌍",
+      "name": "DeepL",
+      "desc_uk": "Переклад текстів і відео",
+      "desc_en": "Text and video translation",
+      "enabled": true
+    },
+    {
+      "id": "tella",
+      "icon": "🎞",
+      "name": "Tella",
+      "desc_uk": "Субтитри і монтаж розмовних відео; trial до 2026-12-20",
+      "desc_en": "Captions and talking-video editing; trial until 2026-12-20",
+      "enabled": true
+    },
+    {
+      "id": "anthropic",
+      "icon": "🤖",
+      "name": "Anthropic Claude",
+      "desc_uk": "Сценарії, стратегія, чат",
+      "desc_en": "Scripts, strategy, chat",
+      "enabled": true
+    },
+    {
+      "id": "giphy",
+      "icon": "😂",
+      "name": "GIPHY",
+      "desc_uk": "Меми і GIF-вставки; ключ треба перегенерувати власнику",
+      "desc_en": "Memes and GIF inserts; owner should regenerate the key",
+      "enabled": false
+    },
+    {
+      "name": "professional-video-editing",
+      "ffmpeg": "8.1.2",
+      "auto_editor": "31.12.0",
+      "faster_whisper": "1.2.1",
+      "remotion": "4.0.549",
+      "gsap": "3.15.1",
+      "tella": "connected trial to 2026-12-20 credits 0",
+      "chatcut": "pending Petro confirmation"
+    }
+  ]
 }
