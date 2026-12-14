@@ -371,8 +371,8 @@
       "videos_per_month": 10,
       "quality": "1080p",
       "watermark": false,
-      "stars": 500,
-      "invoice_link": "https://t.me/$ofNaTwPxAElLFQAAGuUesQv_L8Q"
+      "stars": 800,
+      "invoice_link": "https://t.me/$nBrnmAPxAElOFQAA0liAn1JNbrM"
     },
     {
       "id": "pro",
@@ -382,8 +382,8 @@
       "videos_per_month": 30,
       "quality": "1080p",
       "watermark": false,
-      "stars": 1250,
-      "invoice_link": "https://t.me/$74WIwAPxAElMFQAA6tYg-pxSO5Y"
+      "stars": 2000,
+      "invoice_link": "https://t.me/$Nv1UMgPxAElPFQAAE_Y-jSoODbQ"
     },
     {
       "id": "studio",
@@ -393,14 +393,14 @@
       "videos_per_month": 100,
       "quality": "1080p",
       "watermark": false,
-      "stars": 3000,
-      "invoice_link": "https://t.me/$HAK40QPxAElNFQAAhpLI8GgRDew"
+      "stars": 4700,
+      "invoice_link": "https://t.me/$2S4GFgPxAElQFQAAng1KHf5ENyw"
     }
   ],
   "payment": {
     "method": "Telegram Stars (XTR) subscription invoice in the mini app",
     "subscription_period_seconds": 2592000,
-    "note": "Stars amounts set at retail equivalent of $10/$25/$60 (500/1250/3000 stars). Pre-checkout handler must run in the Cloudflare Worker backend; see payment-report.md.",
+    "note": "Stars amounts raised so net payout at $0.013/star (Bot Developer Terms 6.2.4) is >= $10/$25/$60: 800/2000/4700 stars = $10.40/$26.00/$61.10 net. Pre-checkout handler must run in the Cloudflare Worker backend; see payment-report.md.",
     "old_deep_links_removed": [
       "pay_standard",
       "pay_pro",
