@@ -1944,6 +1944,23 @@ form.addEventListener("submit",function(ev){
     +(link?("Посилання на відео: "+link+"\n"):"")
     +d.get("style")+"\nОпції: "+(opts.join(", ")||"без додаткових")+"\n"
     +"Задача: "+((d.get("text")||"").toString().trim()||"—");
+  if(f){
+    msgEl.textContent="Завантажую відео прямо в студію…";
+    var up=new FormData();
+    up.append("file",f);up.append("initData",tg.initData);up.append("text",text);
+    fetch("https://odesit-stats.odesit-studio.workers.dev/api/upload",{method:"POST",body:up})
+     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"upload");return j;});})
+     .then(function(j){
+       msgEl.textContent="✅ Відео завантажено прямо в застосунку, заявка у команди. Статус — у «Мої заявки і статуси».";
+       next.style.display="block";
+       next.innerHTML="<b>Готово 🎬</b><br>Файл уже в студії, більше нічого надсилати не треба. Команда візьме ролик у роботу, статус дивись тут, у застосунку.";
+       next.scrollIntoView({behavior:"smooth",block:"center"});
+     })
+     .catch(function(){ sendRequest(); });
+    return;
+  }
+  sendRequest();
+  function sendRequest(){
   msgEl.textContent="Надсилаю заявку…";
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action:"request",kind:"video",initData:tg.initData,text:text})})
@@ -1965,6 +1982,7 @@ form.addEventListener("submit",function(ev){
      next.scrollIntoView({behavior:"smooth",block:"center"});
    })
    .catch(function(e){msgEl.textContent="⚠️ "+e.message;});
+  }
 });
 })();
 </script>
