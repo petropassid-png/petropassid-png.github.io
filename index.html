@@ -369,7 +369,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=26"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=27"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -424,24 +424,24 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <section class="page active" id="page-home">
   <div class="home-top">
     <div class="home-logo" aria-hidden="true"><svg class="ny-hat" viewBox="0 0 32 26" aria-hidden="true"><path d="M5 20C7 10 14 4 24 3c3 0 5 2 4 5-1 4-6 6-10 8l-9 4z" fill="#d62828"/><rect x="3" y="18" width="20" height="6" rx="3" fill="#fff8ec"/><circle cx="27" cy="6" r="4" fill="#fff8ec"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#241a02" stroke-width="2"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg></div>
-    <div class="home-brand"><b>Odesit AI Studio</b><span>Відео й уроки — в одному місці</span></div>
+    <div class="home-brand"><b>Odesit AI Studio</b><span>Відео і контент-план для бізнесу</span></div>
     <div class="home-lang" role="group" aria-label="Мова застосунку"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="ru">RU</button></div>
   </div>
 
-  <a class="home-hero" href="#manage/video" data-goto="manage/video">
-    <span class="home-tag">Монтаж відео</span>
-    <h1>Надішли відео —<br>отримай готовий ролик</h1>
-    <p>Субтитри слово за словом, хук у перші секунди, обкладинка й підпис.</p>
-    <span class="home-cta"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5603" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg>Надіслати відео на монтаж</span>
-    <span class="home-price">3 відео безкоштовно · далі повний Преміум $60/місяць · статус заявки прямо тут</span>
+  <a class="home-hero" href="#manage/service" data-goto="manage/service">
+    <span class="home-tag">Для бізнесу</span>
+    <h1>Відео і контент-план<br>для твого бізнесу</h1>
+    <p>Вкажи акаунт — зберемо статистику, зробимо аналіз, план і відео під твій бізнес.</p>
+    <span class="home-cta"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5603" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg>🎁 Безкоштовний тест: аналіз + відео</span>
+    <span class="home-price">Тест $0 · СТАРТ $60/міс · БІЗНЕС $150/міс · статус заявки прямо тут</span>
   </a>
 
-  <h2 class="home-need">Що тобі треба?</h2>
+  <h2 class="home-need">Що потрібно зробити?</h2>
   <div class="home-grid">
-    <a class="home-card" href="#manage/video" data-goto="manage/video"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(242,201,76,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9"/></svg></span><b>Відео і монтаж</b><span class="desc">Reels, кліпи, субтитри, озвучка</span></a>
-    <a class="home-card" href="#manage/teachers" data-goto="manage/teachers"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(46,160,113,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 12v4.5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5V12M21 9.5V15"/></svg></span><b>Вчителі</b><span class="desc">Уроки всіх предметів, групи, оплата</span></a>
-    <a class="home-card wide" href="#manage/channel" data-goto="manage/channel"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(167,139,250,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" aria-hidden="true"><path d="M4 11v3l11 5V5L4 10zM15 8.5a4 4 0 0 1 0 7M7 14v5a1.5 1.5 0 0 0 3 0v-4"/></svg></span><span class="wide-copy"><b>Мій канал</b><span class="desc">Автопости, новини і контент для Telegram-каналу</span></span></a>
     <a class="home-card wide" href="#manage/service" data-goto="manage/service"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(56,189,248,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="wide-copy"><b>Що потрібно зробити?</b><span class="desc">Контент-план, статистика і реклама для твого акаунта</span></span></a>
+    <a class="home-card" href="#manage/video" data-goto="manage/video"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(242,201,76,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9"/></svg></span><b>Відео і монтаж</b><span class="desc">Reels, кліпи, субтитри, озвучка</span></a>
+    <a class="home-card" href="#manage/business" data-goto="manage/business"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(46,160,113,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><b>Мій бізнес</b><span class="desc">Профіль, аналітика і контент-план</span></a>
+    <a class="home-card wide" href="#manage/channel" data-goto="manage/channel"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(167,139,250,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" aria-hidden="true"><path d="M4 11v3l11 5V5L4 10zM15 8.5a4 4 0 0 1 0 7M7 14v5a1.5 1.5 0 0 0 3 0v-4"/></svg></span><span class="wide-copy"><b>Мій канал</b><span class="desc">Автопости, новини і контент для Telegram-каналу</span></span></a>
   </div>
 
 
@@ -493,17 +493,17 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 
 <section class="page" id="page-manage">
   <h1 class="pagetitle">🛠 Керування</h1>
-  <div class="sub">Відео, вчителі і канал — кожне у своїй папці</div>
+  <div class="sub">Бізнес, відео і канал — кожне у своїй папці</div>
   <div class="foldertools">
-    <input id="folder-search" type="search" placeholder="🔎 Пошук функції: монтаж, вчитель, канал…" aria-label="Пошук функції">
+    <input id="folder-search" type="search" placeholder="🔎 Пошук функції: монтаж, бізнес, канал…" aria-label="Пошук функції">
     <div id="folder-search-results" aria-live="polite"></div>
   </div>
   <button type="button" class="folderback" id="folder-back">← До папок</button>
   <div class="foldergrid" role="group" aria-label="Папки функцій">
-    <button type="button" class="foldercard" data-folder="video" data-keys="відео монтаж reels субтитри озвучка кліпи"><span class="ic">🎬</span><b>Відео і монтаж</b><span>Монтаж, субтитри, озвучка, кліпи</span></button>
-    <button type="button" class="foldercard" data-folder="teachers" data-keys="вчителі учні уроки репетитор група оплата"><span class="ic">🎓</span><b>Вчителі</b><span>Учні, групи, завдання, відеоуроки</span></button>
-    <button type="button" class="foldercard" data-folder="channel" data-keys="канал пости бізнес"><span class="ic">📢</span><b>Канал</b><span>Пости і бізнес-інструменти</span></button>
     <button type="button" class="foldercard" data-folder="service" data-keys="контент план статистика реклама клієнти акаунт просування заявка"><span class="ic">📈</span><b>Що потрібно зробити?</b><span>Контент-план, статистика, реклама акаунта</span></button>
+    <button type="button" class="foldercard" data-folder="video" data-keys="відео монтаж reels субтитри озвучка кліпи"><span class="ic">🎬</span><b>Відео і монтаж</b><span>Монтаж, субтитри, озвучка, кліпи</span></button>
+    <button type="button" class="foldercard" data-folder="business" data-keys="бізнес профіль аналітика контент план статистика акаунт ніша"><span class="ic">💼</span><b>Мій бізнес</b><span>Профіль, аналітика, контент-план</span></button>
+    <button type="button" class="foldercard" data-folder="channel" data-keys="канал пости бізнес"><span class="ic">📢</span><b>Канал</b><span>Пости і бізнес-інструменти</span></button>
   </div>
 
   <div class="msec" id="sec-service"><h2>📈 Що потрібно зробити?</h2>
@@ -654,7 +654,62 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 </div>
 
   </div>
-  <div class="msec teachers-theme" id="sec-teachers">
+  <div class="msec" id="sec-business"><h2>💼 Мій бізнес</h2>
+<div class="inapp" id="business-profile">
+<h3>🏢 Профіль бізнесу</h3>
+<p>Заповни один раз — далі всі заявки підставлятимуть твій акаунт і нішу автоматично.</p>
+<style>
+#biz-form label{display:block;font-size:13px;font-weight:800;opacity:.9;margin-top:6px}
+.biz-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.biz-card{padding:12px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.biz-card b{display:block;font-size:14px;color:#f6d365}
+.biz-card span{display:block;font-size:12px;line-height:1.4;opacity:.85;margin-top:3px}
+@media(max-width:330px){.biz-cards{grid-template-columns:1fr}}
+</style>
+<form id="biz-form" novalidate>
+<label>Назва бізнесу</label>
+<input name="biz_name" type="text" autocomplete="off" placeholder="Наприклад: барбершоп Vadym, Берген">
+<label>Ніша</label>
+<input name="biz_niche" type="text" autocomplete="off" placeholder="Барбершоп, манікюр, кафе, магазин…">
+<label>Місто</label>
+<input name="biz_city" type="text" autocomplete="off" placeholder="Берген">
+<label>Головний акаунт *</label>
+<input name="biz_account" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Посилання або @username: Instagram, TikTok, YouTube, Telegram">
+<label>Мова контенту</label>
+<select name="biz_lang" aria-label="Мова контенту">
+<option value="">Обери мову</option>
+<option>Українська</option>
+<option>Норвезька</option>
+<option>Англійська</option>
+<option>Російська</option>
+</select>
+<button type="submit" id="biz-save-btn">💾 Зберегти профіль бізнесу</button>
+</form>
+<p class="msg" data-msg="business"></p>
+</div>
+<div class="inapp" id="business-analytics">
+<h3>📊 Аналітика акаунта</h3>
+<p>Замов аналіз — команда збере публічну статистику акаунта і покаже результат картками у «Мої заявки».</p>
+<div class="biz-cards">
+<div class="biz-card"><b>👥 Підписники</b><span>Скільки людей і як росте акаунт</span></div>
+<div class="biz-card"><b>👀 Перегляди</b><span>Які відео заходять у рекомендації</span></div>
+<div class="biz-card"><b>🏆 Кращі відео</b><span>Що саме чіпляє твою аудиторію</span></div>
+<div class="biz-card"><b>⚠️ Слабкі місця</b><span>Що заважає росту і як виправити</span></div>
+</div>
+<button type="button" data-biz-order="stats">📊 Замовити аналіз статистики</button>
+</div>
+<div class="inapp" id="business-plan">
+<h3>📅 Контент-план</h3>
+<p>План на 7 або 30 днів під твій бізнес: теми, хуки і дати. Біля кожного пункту плану у «Мої заявки» — кнопка «Зробити відео».</p>
+<div class="biz-cards">
+<div class="biz-card"><b>📅 План на 7 днів</b><span>Безкоштовно у тесті разом з аналізом</span></div>
+<div class="biz-card"><b>🗓 План на 30 днів</b><span>У пакетах БІЗНЕС і ПРЕМІУМ, відео щодня</span></div>
+</div>
+<button type="button" data-biz-order="content_plan">📅 Замовити контент-план</button>
+<button type="button" data-goto="manage/video" style="margin-top:8px">🎬 Зробити відео</button>
+</div>
+  </div>
+  <div class="msec teachers-theme" id="sec-teachers" hidden aria-hidden="true" style="display:none!important">
 <div class="inapp" id="inapp-teacher">
 <h3>🎓 Вчителі — прямо в застосунку</h3>
 <p>Без переходу в бот: каталог, пошук, заявка і реєстрація тут. Статуси оновлюються в застосунку (можлива затримка до хвилини).</p>
@@ -862,23 +917,21 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     <p class="msg" id="bc-msg" aria-live="polite"></p>
   </div>
 
-  <h2 id="plans-anchor">💎 Тарифи <span class="hint">відео на місяць</span></h2>
-  <div class="panel" aria-hidden="true">
-    <div class="bars">
-      <div class="col"><b>3</b><i style="height:10%;background:linear-gradient(180deg,#6b5a8a,#3a2d52)"></i><span>🎁 $0</span></div>
-      <div class="col"><b>100</b><i style="height:100%;background:linear-gradient(180deg,#f4d77d,#c9972f)"></i><span>💎 $60</span></div>
-    </div>
-  </div>
+  <h2 id="plans-anchor">💎 Тарифи <span class="hint">пакети для бізнесу</span></h2>
   <div class="plans">
-    <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">Безкоштовно</span>
-      <ul><li>3 відео з лімітами</li><li>Базовий монтаж 720p</li><li>Субтитри</li><li>З водяним знаком студії</li></ul></button>
-    <button type="button" class="plan premium" data-stars="studio" data-link="https://t.me/$2S4GFgPxAElQFQAAng1KHf5ENyw"><span class="badge">👑 Повний преміум</span><span class="price">💎 $60 · 4700 ⭐</span><span class="name">ПРЕМІУМ</span>
-      <ul><li>100 відео на місяць</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри слово за словом</li><li>Озвучка Gemini TTS і обкладинка</li><li>Пріоритетна черга й особистий пріоритет</li><li>Сценарій-хук від Сценариста</li><li>Перевірка Контролера</li><li>Необмежені правки в межах ліміту</li><li>Щомісячний звіт</li></ul></button>
+    <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
+      <ul><li>Аналіз твого акаунта</li><li>1 тестове відео під бізнес</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li></ul></button>
+    <button type="button" class="plan" data-stars="start"><span class="price">🚀 $60 · 4700 ⭐</span><span class="name">СТАРТ / місяць</span>
+      <ul><li>12 відео на місяць під бізнес</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li></ul></button>
+    <button type="button" class="plan premium" data-stars="business"><span class="badge">🔥 Для росту</span><span class="price">💼 $150 · 11750 ⭐</span><span class="name">БІЗНЕС / місяць</span>
+      <ul><li>30 відео на місяць — щодня</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li></ul></button>
+    <button type="button" class="plan premium" data-stars="premium"><span class="badge">👑 Повний супровід</span><span class="price">💎 $300 · 23500 ⭐</span><span class="name">ПРЕМІУМ / місяць</span>
+      <ul><li>Усе з пакета БІЗНЕС</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li></ul></button>
   </div>
 
   <div class="note">🎧 Жива розмова з Dictator і 🎬 аналіз відео Gemini доступні в застосунку; аналіз автоматичний для відео до 15 МБ.</div>
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Тільки два варіанти: Безкоштовно з лімітами або повний Преміум. Натисни Преміум — оплата ⭐ Stars відкриється одразу тут, у застосунку. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Спочатку 3 відео безкоштовно ✅</div>
+  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅</div>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a><a class="channel-btn" href="https://t.me/ODESITVIBES">🎧 ODESIT VIBES</a><a class="channel-btn" href="https://www.instagram.com/odesit.ai.studio/">📸 Instagram</a></div>
 </section>
 
@@ -913,7 +966,7 @@ if (tg) {
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","ai","profile"];
-var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/teachers",masters:"manage/teachers",video:"manage/content",tools:"manage",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content"};
+var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/business",masters:"manage/business",business:"manage/business",video:"manage/content",tools:"manage",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content"};
 var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
@@ -971,8 +1024,8 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 });
 
 // Folders: manage page grouped into category folders, search across functions.
-var FOLDER_SECTIONS={video:["content"],teachers:["teachers"],channel:["channel"],service:["service"]};
-var SECTION_FOLDER={video:"video",content:"video",teachers:"teachers",channel:"channel",service:"service"};
+var FOLDER_SECTIONS={video:["content"],business:["business"],channel:["channel"],service:["service"]};
+var SECTION_FOLDER={video:"video",content:"video",business:"business",channel:"channel",service:"service"};
 function openFolder(folder){
   if (window.__odesitBgFolder) window.__odesitBgFolder(folder);
   var secs=FOLDER_SECTIONS[folder]||[];
@@ -1001,7 +1054,7 @@ if(fs&&fr){
   var items=[];
   document.querySelectorAll("#page-manage .msec a").forEach(function(a){
     var t=(a.textContent||"").replace(/\s+/g," ").trim();
-    var secEl=a.closest(".msec"); if(t&&a.href) items.push({t:t,href:a.href,sec:secEl?secEl.id.replace("sec-",""):""});
+    var secEl=a.closest(".msec"); if(t&&a.href&&(!secEl||secEl.id!=="sec-teachers")) items.push({t:t,href:a.href,sec:secEl?secEl.id.replace("sec-",""):""});
   });
   fs.addEventListener("input",function(){
     var q=fs.value.trim().toLowerCase();
@@ -1346,7 +1399,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=26";
+ sc.src="i18n.js?v=27";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1600,21 +1653,64 @@ else tick();
 
  document.querySelectorAll("[data-stars]").forEach(function(b){
     b.addEventListener("click",function(){
-      var link=b.getAttribute("data-link"), plan=b.getAttribute("data-stars");
-      if(tg&&tg.openInvoice){tg.openInvoice(link,function(status){
-        if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо тариф…");
-          call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: тариф "+plan}).then(function(){refreshMy();}).catch(function(){});
-        }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
-        else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
-      });}
-      else{window.open(link,"_blank");}
+      var plan=b.getAttribute("data-stars");
+      msg("plan","⭐ Відкриваю оплату Stars…");
+      call({action:"invoice",plan:plan}).then(function(j){
+        if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
+          if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
+            call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: пакет "+plan}).then(function(){refreshMy();}).catch(function(){});
+          }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
+          else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
+        });}
+        else{window.open(j.link,"_blank");}
+      }).catch(function(e){msg("plan","⚠️ "+e.message);});
     });
   });
-  document.querySelectorAll("[data-free-plan]").forEach(function(b){
+ 
+ // Business profile: saved on device, prefills the service form account/niche.
+ (function(){
+   var KEY="odesit-business-profile";
+   var form=document.getElementById("biz-form");
+   function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};}}
+   function fillService(p){
+     var acc=document.getElementById("service-account");
+     if(acc&&p.biz_account&&!acc.value)acc.value=p.biz_account;
+     var topic=document.querySelector('#service-form input[name="topic"]');
+     if(topic&&p.biz_niche&&!topic.value)topic.value=p.biz_niche;
+   }
+   var saved=load();
+   if(form){
+     ["biz_name","biz_niche","biz_city","biz_account","biz_lang"].forEach(function(n){
+       var el=form.elements[n]; if(el&&saved[n])el.value=saved[n];
+     });
+     form.addEventListener("submit",function(ev){
+       ev.preventDefault();
+       var p={};
+       ["biz_name","biz_niche","biz_city","biz_account","biz_lang"].forEach(function(n){
+         var el=form.elements[n]; p[n]=el?String(el.value||"").trim():"";
+       });
+       try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}
+       fillService(p);
+       msg("business","✅ Профіль бізнесу збережено. Акаунт і ніша підставлятимуться у заявки автоматично.");
+     });
+   }
+   fillService(saved);
+   document.querySelectorAll("[data-biz-order]").forEach(function(b){
+     b.addEventListener("click",function(){
+       var type=b.getAttribute("data-biz-order");
+       var tb=document.querySelector('[data-svc-type="'+type+'"]');
+       if(tb)tb.click();
+       fillService(load());
+       if(window.showPage)showPage("manage/service",true);
+       else document.querySelectorAll("[data-goto]").forEach(function(){});
+     });
+   });
+ })();
+ document.querySelectorAll("[data-free-plan]").forEach(function(b){
     b.addEventListener("click",function(){
       try{localStorage.setItem("odesit-free-plan",JSON.stringify({plan:"Безкоштовно",videos:3,activated_at:new Date().toISOString()}));}catch(e){}
-      msg("plan","🎁 Безкоштовний тариф активовано: 3 відео. Надішли відео на монтаж у розділі «Відео».");
-      call({action:"request",kind:"plan",text:"Активовано безкоштовний тариф: 3 відео"}).then(function(){refreshMy();}).catch(function(){});
+      msg("plan","🎁 Тест активовано: аналіз акаунта + 1 відео + план на 7 днів. Заповни «Що потрібно зробити?» — і команда почне.");
+      call({action:"request",kind:"plan",text:"Активовано безкоштовний ТЕСТ: аналіз акаунта + 1 відео + план на 7 днів"}).then(function(){refreshMy();}).catch(function(){});
     });
   });
  var ST={new:"🆕 Нова",accepted:"🎬 У роботі",declined:"❌ Відхилена",done:"✅ Готово",cancelled:"🚫 Скасована"};
