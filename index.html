@@ -369,7 +369,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=27"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=28"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -462,9 +462,9 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     <h2>🔌 Підключено</h2>
     <p class="cb-sub">Сила студії вже працює на тебе — без додаткових сервісів і налаштувань.</p>
     <div class="cb-grid">
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(56,189,248,.18)">🎙</span><div><b>Gemini Live</b><span class="cb-desc">Жива голосова розмова твоєю мовою</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(242,201,76,.16)">🧠</span><div><b>Claude Opus</b><span class="cb-desc">Сценарії преміум-рівня з хуком</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(167,139,250,.18)">🔊</span><div><b>Озвучка Aoede</b><span class="cb-desc">Реалістичний голос без роботів</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
+      <div class="cb-tile"><span class="cb-ic" style="background:rgba(56,189,248,.18)">🎙</span><div><b>Gemini Live</b><span class="cb-desc">Голосовий помічник твоєю мовою</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
+      <div class="cb-tile"><span class="cb-ic" style="background:rgba(242,201,76,.16)">🧠</span><div><b>Claude Opus</b><span class="cb-desc">Розумний копірайтер: сценарії з хуком</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
+      <div class="cb-tile"><span class="cb-ic" style="background:rgba(167,139,250,.18)">🔊</span><div><b>Озвучка Aoede</b><span class="cb-desc">Професійний диктор, реалістичний голос</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
       <div class="cb-tile"><span class="cb-ic" style="background:rgba(74,222,128,.16)">🎬</span><div><b>Автоматичний монтаж</b><span class="cb-desc">Заявка одразу йде в роботу</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
       <div class="cb-tile"><span class="cb-ic" style="background:rgba(244,114,182,.16)">💬</span><div><b>Субтитри</b><span class="cb-desc">Різні стилі, синхронно з голосом</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
       <div class="cb-tile"><span class="cb-ic" style="background:rgba(251,146,60,.16)">📊</span><div><b>Аналіз статистики</b><span class="cb-desc">Контент-план під цифри акаунта</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
@@ -484,6 +484,11 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
       <p style="margin:0">🎵 Трендова пісня — чесно: монтуємо в її ритм, а саму пісню додаємо з офіційної бібліотеки Instagram при публікації.</p>
     </div>
   </details>
+  <a class="sticky-cta" href="#manage/service" data-goto="manage/service">🎁 Безкоштовний тест: аналіз + відео</a>
+  <style>
+  .sticky-cta{display:none}
+  body[data-page="home"] .sticky-cta{display:block;position:fixed;left:14px;right:74px;bottom:88px;z-index:40;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:15.5px;text-align:center;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  </style>
   <div class="home-steps">
     <div class="home-step"><i>1</i><p>Обери папку і опиши задачу</p></div>
     <div class="home-step"><i>2</i><p>Команда робить, статус тут</p></div>
@@ -516,6 +521,9 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 #service-form .svc-type.on{border-color:#f2c94c;background:rgba(242,201,76,.16);color:#f6d365}
 #service-form label.svc-lab{display:block;font-size:13px;font-weight:800;opacity:.9;margin-top:4px}
 #service-form .svc-plats{display:flex;flex-wrap:wrap;gap:8px}
+#service-form .svc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#service-form .svc-chips button{padding:10px 13px;border-radius:999px;border:1px solid rgba(242,201,76,.55);background:rgba(242,201,76,.10);color:#f6d365;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+#service-form .svc-chips button.on{background:rgba(242,201,76,.28)}
 #service-form .svc-plats label{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;cursor:pointer}
 #service-form input[name=account]{font-size:16px;padding:14px;border-color:rgba(242,201,76,.65)}
 #service-submit-btn{padding:16px;font-size:16.5px}
@@ -529,6 +537,12 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <button type="button" class="svc-type" data-svc-type="stats">📊 Аналіз статистики</button>
 <button type="button" class="svc-type" data-svc-type="ads">📣 Реклама і залучення клієнтів</button>
 <button type="button" class="svc-type" data-svc-type="other">✍️ Інше</button>
+</div>
+<div class="svc-chips" role="group" aria-label="Швидкі задачі">
+<button type="button" data-svc-chip="Відео для продажів товару або послуги">🛒 Відео для продажів</button>
+<button type="button" data-svc-chip="Огляд товару або послуги">🔎 Огляд товару</button>
+<button type="button" data-svc-chip="Експертний Reels для довіри клієнтів">🎓 Експертний Reels</button>
+<button type="button" data-svc-chip="Акція або знижка для клієнтів">🏷 Акція / знижка</button>
 </div>
 <input name="topic" type="text" placeholder="Тема / ніша: барбершоп, манікюр, авто… (необов'язково)">
 <label class="svc-lab">Платформи</label>
@@ -696,6 +710,11 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <div class="biz-card"><b>🏆 Кращі відео</b><span>Що саме чіпляє твою аудиторію</span></div>
 <div class="biz-card"><b>⚠️ Слабкі місця</b><span>Що заважає росту і як виправити</span></div>
 </div>
+<div class="biz-cards" aria-hidden="true">
+<div class="biz-card" style="filter:blur(1.2px);opacity:.75"><b>+45%</b><span>охоплень за місяць</span></div>
+<div class="biz-card" style="filter:blur(1.2px);opacity:.75"><b>12 400</b><span>переглядів кращого відео</span></div>
+</div>
+<p class="note">Цифри вище — приклад вигляду звіту. Твої реальні цифри з'являться після аналізу акаунта.</p>
 <button type="button" data-biz-order="stats">📊 Замовити аналіз статистики</button>
 </div>
 <div class="inapp" id="business-plan">
@@ -931,7 +950,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 
   <div class="note">🎧 Жива розмова з Dictator і 🎬 аналіз відео Gemini доступні в застосунку; аналіз автоматичний для відео до 15 МБ.</div>
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅</div>
+  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a><a class="channel-btn" href="https://t.me/ODESITVIBES">🎧 ODESIT VIBES</a><a class="channel-btn" href="https://www.instagram.com/odesit.ai.studio/">📸 Instagram</a></div>
 </section>
 
@@ -1399,7 +1418,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=27";
+ sc.src="i18n.js?v=28";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1695,6 +1714,13 @@ else tick();
      });
    }
    fillService(saved);
+   document.querySelectorAll("[data-svc-chip]").forEach(function(b){
+     b.addEventListener("click",function(){
+       document.querySelectorAll("[data-svc-chip]").forEach(function(x){x.classList.toggle("on",x===b);});
+       var d=document.querySelector('#service-form textarea[name="description"]');
+       if(d)d.value=b.getAttribute("data-svc-chip");
+     });
+   });
    document.querySelectorAll("[data-biz-order]").forEach(function(b){
      b.addEventListener("click",function(){
        var type=b.getAttribute("data-biz-order");
