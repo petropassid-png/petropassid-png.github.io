@@ -11,12 +11,12 @@
 <title>Odesit AI Studio — монтаж відео командою AI-агентів</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
-body{margin:0;font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-weight:500;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#050505;color:#fff;min-height:100vh;
+body{margin:0;font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-weight:500;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#050505;color:#fff;min-height:100vh;
 background-image:radial-gradient(620px 330px at 88% -70px,rgba(212,175,55,.36),transparent 65%),radial-gradient(520px 300px at -12% 260px,rgba(201,151,47,.20),transparent 65%),radial-gradient(520px 360px at 112% 82%,rgba(232,199,102,.15),transparent 65%),radial-gradient(420px 260px at 50% 115%,rgba(212,175,55,.10),transparent 65%);
 background-attachment:fixed}
 .wrap{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 112px}
@@ -34,20 +34,20 @@ background-attachment:fixed}
 .topbar{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
 .avatar{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:23px;
 background:linear-gradient(135deg,#8a5a12,#e3b94f);box-shadow:0 8px 24px rgba(201,151,47,.42)}
-.logo{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:20px;font-weight:700;letter-spacing:.5px;line-height:1.15;
+.logo{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:20px;font-weight:700;letter-spacing:.5px;line-height:1.15;
 background:linear-gradient(90deg,#fff,#f4d77d 55%,#c9972f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
-.logo small{display:block;font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:12px;font-weight:600;color:#b8ad96;-webkit-text-fill-color:#b8ad96;letter-spacing:0;margin-top:2px}
+.logo small{display:block;font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:12px;font-weight:600;color:#b8ad96;-webkit-text-fill-color:#b8ad96;letter-spacing:0;margin-top:2px}
 .freepill{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:12px;font-weight:800;color:#2a1c05;
 background:linear-gradient(90deg,#d4af37,#f4d77d);border-radius:99px;padding:8px 13px;box-shadow:0 6px 20px rgba(212,175,55,.4)}
-h1.pagetitle{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:26px;font-weight:700;line-height:1.23;letter-spacing:0;margin:8px 0 8px}
+h1.pagetitle{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:26px;font-weight:700;line-height:1.23;letter-spacing:0;margin:8px 0 8px}
 .sub{color:#b8ad96;font-size:14px;line-height:1.5;margin:0 2px 18px}
-h2{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:20px;font-weight:600;line-height:1.3;margin:24px 0 12px;letter-spacing:0}
+h2{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:20px;font-weight:600;line-height:1.3;margin:24px 0 12px;letter-spacing:0}
 h2 .hint{font-size:12px;color:#968b73;font-weight:600}
 .hero{position:relative;display:block;text-decoration:none;color:#fff;border-radius:26px;padding:22px 20px;margin-bottom:14px;overflow:hidden;
 background:linear-gradient(135deg,#7c4f0e,#c9972f 52%,#e3b94f);animation:glowPulse 3.2s ease-in-out infinite;transition:transform .15s}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:200% 100%;animation:shine 3.6s linear infinite;pointer-events:none}
 .hero .big{font-size:30px;display:block;animation:floaty 3s ease-in-out infinite}
-.hero b{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:24px;font-weight:700;line-height:1.25;letter-spacing:0;display:block;margin-top:6px}
+.hero b{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:24px;font-weight:700;line-height:1.25;letter-spacing:0;display:block;margin-top:6px}
 .hero span{display:block;font-size:13.5px;line-height:1.5;opacity:.94;margin-top:6px}
 .hero .go{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;background:rgba(255,255,255,.96);color:#6b4508;font-weight:800;font-size:15px;border-radius:14px;padding:12px 20px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
@@ -125,7 +125,7 @@ border:1px solid rgba(212,175,55,.20);border-radius:15px;padding:12px 4px}
 .plan.hot{background:linear-gradient(160deg,rgba(212,175,55,.38),rgba(146,104,20,.30));border-color:rgba(232,199,102,.65);box-shadow:0 12px 36px rgba(212,175,55,.38)}
 .plan.premium{background:linear-gradient(160deg,rgba(212,175,55,.26),rgba(146,104,20,.26));border-color:rgba(212,175,55,.55)}
 .badge{position:absolute;top:-11px;right:16px;white-space:nowrap;background:linear-gradient(90deg,#f4d77d,#c9972f);color:#2a1c05;font-size:10.5px;font-weight:800;border-radius:99px;padding:4px 11px;box-shadow:0 6px 18px rgba(201,151,47,.45)}
-.plan .price{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:30px;font-weight:700;letter-spacing:0}
+.plan .price{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:30px;font-weight:700;letter-spacing:0}
 .plan .name{font-size:13px;color:#b8ad96;font-weight:700;margin-left:8px}
 .plan.hot .name,.plan.premium .name{color:#fff3d6}
 .plan ul{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(212,175,55,.18);font-size:12.5px;color:#e8dfca;line-height:1.9;
@@ -186,9 +186,9 @@ details.more{margin:12px 0}details.more summary{cursor:pointer;padding:14px;bord
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f4d77d;outline-offset:2px}
 @media(max-width:360px){.bizgrid,.typegrid{grid-template-columns:1fr}.typegrid a:last-child{grid-column:auto}}
 .langbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.langbar span{font-size:13px;color:#cbbd8f}.langbar button{font-family:inherit;min-width:52px;min-height:44px;padding:10px 12px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:#111;color:#f5ecd2;font-weight:800;cursor:pointer}.langbar button.on{background:linear-gradient(160deg,#f4d77d,#c9972f);color:#171106}
-.stats-period{display:flex;gap:8px;margin:14px 0}.stats-period a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#f5ecd2;background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;font-weight:800}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.statcard{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px;min-height:92px}.statcard b{display:block;font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:24px;color:#f4d77d}.statcard span{display:block;margin-top:5px;color:#e8dcb8;font-size:13px;line-height:1.4}.funnel{display:grid;gap:8px;margin:12px 0}.funnel div{min-height:44px;display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:12px;padding:10px 13px}.chart-empty{height:118px;display:flex;align-items:flex-end;gap:10px;padding:14px;border:1px dashed rgba(212,175,55,.4);border-radius:16px}.chart-empty i{flex:1;height:8px;background:rgba(212,175,55,.25);border-radius:8px}.stats-actions{display:grid;gap:10px;margin:14px 0}.stats-actions a{min-height:48px}
+.stats-period{display:flex;gap:8px;margin:14px 0}.stats-period a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#f5ecd2;background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;font-weight:800}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.statcard{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px;min-height:92px}.statcard b{display:block;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:24px;color:#f4d77d}.statcard span{display:block;margin-top:5px;color:#e8dcb8;font-size:13px;line-height:1.4}.funnel{display:grid;gap:8px;margin:12px 0}.funnel div{min-height:44px;display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:12px;padding:10px 13px}.chart-empty{height:118px;display:flex;align-items:flex-end;gap:10px;padding:14px;border:1px dashed rgba(212,175,55,.4);border-radius:16px}.chart-empty i{flex:1;height:8px;background:rgba(212,175,55,.25);border-radius:8px}.stats-actions{display:grid;gap:10px;margin:14px 0}.stats-actions a{min-height:48px}
 @media(max-width:360px){.stats-grid{grid-template-columns:1fr}.stats-period{flex-direction:column}}
-.fn-grid{display:grid;gap:10px;margin:12px 0}.fn-card{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px}.fn-card.sel{border-color:#f4d77d;box-shadow:0 0 0 1px #f4d77d inset}.fn-card b{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:16px}.fn-card p{margin:6px 0;color:#e8dcb8;font-size:13px;line-height:1.45}.fn-status{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(212,175,55,.14);color:#f4d77d;font-size:12px;font-weight:800}.fn-actions{display:flex;gap:8px;margin-top:10px}.fn-actions a,.fn-actions button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;text-decoration:none}.fn-actions a{background:linear-gradient(180deg,#f4d77d,#c9972f);color:#171106}.fn-actions button{background:#1d1d1d;color:#f5ecd2;border:1px solid rgba(212,175,55,.4);cursor:pointer;font-family:inherit}
+.fn-grid{display:grid;gap:10px;margin:12px 0}.fn-card{background:#141414;border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:14px}.fn-card.sel{border-color:#f4d77d;box-shadow:0 0 0 1px #f4d77d inset}.fn-card b{font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:16px}.fn-card p{margin:6px 0;color:#e8dcb8;font-size:13px;line-height:1.45}.fn-status{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(212,175,55,.14);color:#f4d77d;font-size:12px;font-weight:800}.fn-actions{display:flex;gap:8px;margin-top:10px}.fn-actions a,.fn-actions button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;text-decoration:none}.fn-actions a{background:linear-gradient(180deg,#f4d77d,#c9972f);color:#171106}.fn-actions button{background:#1d1d1d;color:#f5ecd2;border:1px solid rgba(212,175,55,.4);cursor:pointer;font-family:inherit}
 
 /* Teachers theme: chalkboard + paper, scoped to this tab only */
 
@@ -198,7 +198,7 @@ body[data-page="manage"][data-section="teachers"] nav button.on{background:linea
 .teachers-theme .pagetitle{color:#ecfdf5}
 .teachers-theme .sub{color:#c7e8dd}
 .teachers-theme .panel,.teachers-theme .fn-card,.teachers-theme .info,.teachers-theme .honest{background:linear-gradient(180deg,#fffaf0,#f4eedc);border:1px solid #d9cfb0;color:#1b1a17;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.teachers-theme .panel h3,.teachers-theme .honest h3{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";color:#0f766e;font-size:19px}
+.teachers-theme .panel h3,.teachers-theme .honest h3{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";color:#0f766e;font-size:19px}
 .teachers-theme .panel p,.teachers-theme .fn-card p,.teachers-theme .info,.teachers-theme .honest li{color:#3f3a2d}
 .teachers-theme .fn-card b{color:#134e4a}
 .teachers-theme .fn-status{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
@@ -335,7 +335,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 #page-home .home-logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#f2c94c,#b97f10);box-shadow:0 6px 18px rgba(212,160,32,.35)}
 #page-home .home-logo svg{width:24px;height:24px}
 #page-home .home-brand{flex:1;min-width:0}
-#page-home .home-brand b{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:19px;letter-spacing:.2px;display:block;line-height:1.1;color:#f5efe2}
+#page-home .home-brand b{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:19px;letter-spacing:.2px;display:block;line-height:1.1;color:#f5efe2}
 #page-home .home-brand span{font-size:12px;color:#b9ad93;display:block;line-height:1.35;margin-top:2px}
 #page-home .home-lang{display:flex;flex:none;background:rgba(255,255,255,.06);border:1px solid rgba(242,201,76,.25);border-radius:999px;padding:3px;gap:2px}
 #page-home .home-lang button{font-family:inherit;font-style:normal;font-size:11.5px;font-weight:700;color:#cfc4a8;padding:5px 8px;border:0;border-radius:999px;background:transparent;cursor:pointer;min-height:30px}
@@ -344,12 +344,12 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 #page-home .home-hero:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.22);pointer-events:none}
 #page-home .home-hero:active,#page-home .home-card:active{transform:scale(.985)}
 #page-home .home-tag{display:inline-block;background:rgba(42,30,3,.85);color:#f6d365;font-size:11.5px;font-weight:800;letter-spacing:.6px;padding:5px 10px;border-radius:999px;text-transform:uppercase;position:relative;z-index:1}
-#page-home .home-hero h1{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:31px;line-height:1.14;margin:12px 0 8px;position:relative;z-index:1}
+#page-home .home-hero h1{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:31px;line-height:1.14;margin:12px 0 8px;position:relative;z-index:1}
 #page-home .home-hero p{font-size:14.5px;line-height:1.45;color:#4a3808;position:relative;z-index:1;max-width:300px;margin:0}
 #page-home .home-cta{margin-top:16px;width:100%;border-radius:16px;background:#fffaf0;color:#7a5603;font-size:16.5px;font-weight:800;padding:15px;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:1;box-shadow:0 8px 20px rgba(90,60,0,.25);text-align:center}
 #page-home .home-cta svg{width:21px;height:21px;flex:none}
 #page-home .home-price{margin-top:10px;font-size:12.5px;font-weight:700;color:#5c450a;text-align:center;position:relative;z-index:1}
-#page-home .home-need{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:17px;font-weight:800;margin:22px 2px 12px;color:#f5efe2}
+#page-home .home-need{font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";font-size:17px;font-weight:800;margin:22px 2px 12px;color:#f5efe2}
 #page-home .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 #page-home .home-card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(242,201,76,.16);border-radius:20px;padding:15px 14px 13px;position:relative;display:block;color:#f5efe2;text-decoration:none;transition:transform .15s,border-color .15s}
 #page-home .home-card:hover{border-color:rgba(242,201,76,.38)}
@@ -369,7 +369,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=23"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["en","no","ru"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=24"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -400,9 +400,25 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 @media(max-width:380px){.ny-tree{width:34px;height:48px;bottom:calc(80px + env(safe-area-inset-bottom))}.ny-hat{width:26px;top:-13px;right:-9px}}
 @media(prefers-reduced-motion:reduce){.ny-tree,.ny-hat{animation:none}}
 </style>
+<style>
+/* Page backgrounds: different photo per page, user can pin one. Snow/garland stay above. */
+#bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050505}
+#bg-photo .bg-layer{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity .65s ease;will-change:opacity}
+#bg-photo .bg-layer.on{opacity:1}
+#bg-photo .bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.58),rgba(5,5,5,.42) 34%,rgba(5,5,5,.66) 78%,rgba(5,5,5,.88))}
+#ny-bg{z-index:1}.wrap{z-index:2}
+@media(prefers-reduced-motion:reduce){#bg-photo .bg-layer{transition:none}}
+.bg-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.bg-opt{font-family:inherit;border:1px solid rgba(212,175,55,.35);background:rgba(10,10,12,.72);color:#f5ecd2;border-radius:14px;padding:6px 4px 8px;cursor:pointer;min-height:86px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:700;line-height:1.2}
+.bg-opt .thumb{width:100%;height:52px;border-radius:9px;background-size:cover;background-position:center;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.bg-opt .thumb i{display:block;background-size:cover;background-position:center}
+.bg-opt.on{border-color:#f4d77d;box-shadow:0 0 0 1px #f4d77d inset,0 6px 18px rgba(0,0,0,.4)}
+.bg-opt:active{transform:scale(.97)}
+</style>
+<script src="backgrounds.js?v=1" defer></script>
 </head>
 <body>
-<div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div><svg class="ny-tree left" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg><svg class="ny-tree right" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg>
+<div id="bg-photo" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div><div class="bg-shade"></div></div><div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div><svg class="ny-tree left" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg><svg class="ny-tree right" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg>
 <div class="wrap">
 
 <section class="page active" id="page-home">
@@ -727,6 +743,18 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 
 
 
+  <div class="panel" id="bg-panel">
+    <h3>🖼 Фон застосунку</h3>
+    <p>За замовчуванням на кожній сторінці свій фон. Обери один фон на всі сторінки або поверни різні.</p>
+    <div class="bg-picker" role="group" aria-label="Фон застосунку">
+      <button type="button" class="bg-opt" data-bg-mode="pages"><span class="thumb"><i data-bg-thumb="gold"></i><i data-bg-thumb="fjord"></i><i data-bg-thumb="orb"></i><i data-bg-thumb="emerald"></i></span>Різний на кожній</button>
+      <button type="button" class="bg-opt" data-bg-mode="gold"><span class="thumb" data-bg-thumb="gold"></span>Чорно-золотий</button>
+      <button type="button" class="bg-opt" data-bg-mode="fjord"><span class="thumb" data-bg-thumb="fjord"></span>Фіорд</button>
+      <button type="button" class="bg-opt" data-bg-mode="orb"><span class="thumb" data-bg-thumb="orb"></span>Фіолетова куля</button>
+      <button type="button" class="bg-opt" data-bg-mode="emerald"><span class="thumb" data-bg-thumb="emerald"></span>Смарагд</button>
+    </div>
+  </div>
+
   <div class="panel" id="byok-panel">
     <h3>🔑 Мій ключ Anthropic</h3>
     <p>Підключи власний ключ Anthropic — і Dictator працюватиме за твій баланс, а не за баланс студії. Ключ зберігається тільки зашифрованим на сервері студії, у застосунку не показується і нікому не передається. Видалити можна будь-коли.</p>
@@ -811,6 +839,7 @@ var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
   if (name === "ai") {
+    if (window.__odesitBgPage) window.__odesitBgPage("ai");
     if (!document.querySelector(".page.active")) showPage("home", false);
     if (window.__odesitDictatorStart) window.__odesitDictatorStart();
     else window.__odesitDictatorPending = true;
@@ -821,6 +850,7 @@ function showPage(name, push){
   if (PAGES.indexOf(name) === -1) name = "home";
   current = name;
   document.body.dataset.page = name;
+  if (window.__odesitBgPage) window.__odesitBgPage(name, sec);
   if (name === "manage" && sec) document.body.dataset.section = sec; else delete document.body.dataset.section;
   safe(function(){ if(tg){ var c = (name==="manage" && sec==="teachers") ? "#0e2a23" : "#0A0A0C"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
   document.querySelectorAll(".secchips button").forEach(function(b){ b.classList.toggle("on", b.dataset.sec === sec); });
@@ -865,6 +895,7 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 var FOLDER_SECTIONS={video:["content"],teachers:["teachers"],channel:["channel"]};
 var SECTION_FOLDER={video:"video",content:"video",teachers:"teachers",channel:"channel"};
 function openFolder(folder){
+  if (window.__odesitBgFolder) window.__odesitBgFolder(folder);
   var secs=FOLDER_SECTIONS[folder]||[];
   document.body.dataset.folder=folder;
   document.querySelectorAll("#page-manage .msec").forEach(function(el){
@@ -873,6 +904,7 @@ function openFolder(folder){
   window.scrollTo(0,0);
 }
 function closeFolder(){
+  if (window.__odesitBgFolder) window.__odesitBgFolder("");
   delete document.body.dataset.folder;
   document.querySelectorAll("#page-manage .msec").forEach(function(el){ el.style.display="none"; });
   window.scrollTo(0,0);
@@ -1235,7 +1267,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=23";
+ sc.src="i18n.js?v=24";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1877,7 +1909,7 @@ else tick();
    if(document.getElementById("gift-badge"))return;
    var d=document.createElement("div");d.id="gift-badge";
    d.textContent="💎 Преміум активний — подарунок від Петра";
-   d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9998;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap";
+   d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9998;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap";
    document.body.appendChild(d);
  }
  function overlay(already,kind,tok){
@@ -1891,24 +1923,24 @@ else tick();
      +'#gift-overlay .gift-garland{position:absolute;top:0;left:0;right:0;height:54px;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 6px rgba(244,215,125,.6));animation:giftTwinkle 2.6s ease-in-out infinite alternate;background:radial-gradient(circle 3px at 6% 16px,rgba(244,215,125,.95) 98%,transparent),radial-gradient(circle 2.5px at 15% 29px,rgba(255,120,120,.9) 98%,transparent),radial-gradient(circle 3px at 24% 18px,rgba(140,230,180,.9) 98%,transparent),radial-gradient(circle 2.5px at 33% 31px,rgba(244,215,125,.95) 98%,transparent),radial-gradient(circle 3px at 42% 19px,rgba(150,190,255,.9) 98%,transparent),radial-gradient(circle 2.5px at 51% 32px,rgba(255,170,220,.9) 98%,transparent),radial-gradient(circle 3px at 60% 18px,rgba(244,215,125,.95) 98%,transparent),radial-gradient(circle 2.5px at 69% 30px,rgba(140,230,180,.9) 98%,transparent),radial-gradient(circle 3px at 78% 17px,rgba(255,120,120,.9) 98%,transparent),radial-gradient(circle 2.5px at 87% 29px,rgba(244,215,125,.95) 98%,transparent),radial-gradient(circle 3px at 95% 16px,rgba(150,190,255,.9) 98%,transparent)}'
      +'#gift-overlay .gift-snow{position:absolute;inset:0;pointer-events:none;opacity:.75;background-image:radial-gradient(circle 1.8px,rgba(255,255,255,.95) 98%,transparent),radial-gradient(circle 1.2px,rgba(244,215,125,.85) 98%,transparent);background-size:120px 150px,90px 120px;animation:giftSnowfall 14s linear infinite}'
      +'@media (prefers-reduced-motion:reduce){#gift-overlay .gift-anim,#gift-overlay .gift-word{animation:none;opacity:1;transform:none;filter:none}#gift-overlay .gift-garland,#gift-overlay .gift-snow{animation:none}}</style>'
-     +'<div style="max-width:420px;width:100%;text-align:center;background:linear-gradient(160deg,#2a1650,#17102e);border:1px solid rgba(255,255,255,.16);border-radius:24px;overflow:hidden;color:#fff;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;box-shadow:0 20px 60px rgba(0,0,0,.5)">'
+     +'<div style="max-width:420px;width:100%;text-align:center;background:linear-gradient(160deg,#2a1650,#17102e);border:1px solid rgba(255,255,255,.16);border-radius:24px;overflow:hidden;color:#fff;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;box-shadow:0 20px 60px rgba(0,0,0,.5)">'
      +'<div id="gift-photo" style="aspect-ratio:3/2;min-height:220px;background:linear-gradient(180deg,#f6c453,#2a1650) center top/cover no-repeat;position:relative">'
      +'<div style="position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(23,16,46,0),rgba(23,16,46,.92))"></div>'
      +'<div class="gift-snow" aria-hidden="true"></div><div class="gift-garland" aria-hidden="true"></div>'
      +'<div class="gift-anim" style="animation-delay:.15s;position:absolute;left:0;right:0;bottom:10px;font-size:40px;line-height:1;font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;text-shadow:0 2px 12px rgba(0,0,0,.6)">🎁</div></div>'
      +'<div style="padding:6px 24px 28px">'
      +(kind==="test"
-       ? '<h2 style="margin:12px 0 6px;font-family:Playfair Display,Cormorant Garamond,Georgia,Times New Roman,serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:31px;font-weight:700;font-style:italic;line-height:1.32;letter-spacing:.2px">💎 Тестовий premium для тебе</h2><div style="font-family:Caveat,Marck Script,cursive,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:26px;font-weight:700;line-height:1.2;color:#f4d77d;margin:0 0 14px;animation-delay:1.60s" class="gift-anim">— від Петра ☀️</div>'
-       : '<h2 style="margin:12px 0 6px;font-family:Playfair Display,Cormorant Garamond,Georgia,Times New Roman,serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:29px;font-weight:700;font-style:italic;line-height:1.32;letter-spacing:.2px"><span class="gift-word" style="animation-delay:0.30s">Привіт,</span> <span class="gift-word" style="animation-delay:0.43s">Ольга,</span> <span class="gift-word" style="animation-delay:0.56s">ти</span> <span class="gift-word" style="animation-delay:0.69s">нагадуєш</span> <span class="gift-word" style="animation-delay:0.82s">мені</span> <span class="gift-word" style="animation-delay:0.95s">промінчик</span> <span class="gift-word" style="animation-delay:1.08s">сонця</span> <span class="gift-word" style="animation-delay:1.21s">на</span> <span class="gift-word" style="animation-delay:1.34s">ранковій</span> <span class="gift-word" style="animation-delay:1.47s">росі.</span></h2><div style="font-family:Caveat,Marck Script,cursive,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:26px;font-weight:700;line-height:1.2;color:#f4d77d;margin:0 0 14px;animation-delay:1.60s" class="gift-anim">— від Петра ☀️</div>')
+       ? '<h2 style="margin:12px 0 6px;font-family:Cormorant Garamond,Playfair Display,Georgia,Times New Roman,serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:31px;font-weight:700;font-style:italic;line-height:1.32;letter-spacing:.2px">💎 Тестовий premium для тебе</h2><div style="font-family:Caveat,Marck Script,cursive,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:26px;font-weight:700;line-height:1.2;color:#f4d77d;margin:0 0 14px;animation-delay:1.60s" class="gift-anim">— від Петра ☀️</div>'
+       : '<h2 style="margin:12px 0 6px;font-family:Cormorant Garamond,Playfair Display,Georgia,Times New Roman,serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:29px;font-weight:700;font-style:italic;line-height:1.32;letter-spacing:.2px"><span class="gift-word" style="animation-delay:0.30s">Привіт,</span> <span class="gift-word" style="animation-delay:0.43s">Ольга,</span> <span class="gift-word" style="animation-delay:0.56s">ти</span> <span class="gift-word" style="animation-delay:0.69s">нагадуєш</span> <span class="gift-word" style="animation-delay:0.82s">мені</span> <span class="gift-word" style="animation-delay:0.95s">промінчик</span> <span class="gift-word" style="animation-delay:1.08s">сонця</span> <span class="gift-word" style="animation-delay:1.21s">на</span> <span class="gift-word" style="animation-delay:1.34s">ранковій</span> <span class="gift-word" style="animation-delay:1.47s">росі.</span></h2><div style="font-family:Caveat,Marck Script,cursive,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:26px;font-weight:700;line-height:1.2;color:#f4d77d;margin:0 0 14px;animation-delay:1.60s" class="gift-anim">— від Петра ☀️</div>')
      +(kind==="test"
-       ? '<p style="margin:0 0 12px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:16px;line-height:1.55;opacity:.94;animation-delay:1.85s" class="gift-anim">Петро дає тобі протестувати <b>premium Odesit AI Studio</b> на повну 💎</p>'
-       : '<p style="margin:0 0 12px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:16px;line-height:1.55;opacity:.94;animation-delay:1.85s" class="gift-anim">Петро дарує тобі <b>преміум Odesit AI Studio</b> — безкоштовно 💎</p>')
+       ? '<p style="margin:0 0 12px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:16px;line-height:1.55;opacity:.94;animation-delay:1.85s" class="gift-anim">Петро дає тобі протестувати <b>premium Odesit AI Studio</b> на повну 💎</p>'
+       : '<p style="margin:0 0 12px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:16px;line-height:1.55;opacity:.94;animation-delay:1.85s" class="gift-anim">Петро дарує тобі <b>преміум Odesit AI Studio</b> — безкоштовно 💎</p>')
      +(kind==="test"
-       ? '<p style="margin:0 0 22px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:14px;line-height:1.55;opacity:.78;animation-delay:2.10s" class="gift-anim">Тариф ПРЕМІУМ на 30 днів: 100 відео на місяць, монтаж командою AI-агентів, субтитри, озвучка, обкладинки й без водяного знака. Це одноразове посилання: premium активується тільки для першого Telegram-акаунта.</p>'
-       : '<p style="margin:0 0 22px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:14px;line-height:1.55;opacity:.78;animation-delay:2.10s" class="gift-anim">Тариф ПРЕМІУМ: 100 відео на місяць, монтаж командою AI-агентів, субтитри, озвучка й обкладинки. Без оплати — просто користуйся.</p>')
-     +'<button id="gift-activate" type="button" style="width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:800;font-size:17px;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;letter-spacing:.2px;cursor:pointer;animation-delay:2.40s" class="gift-anim">'
+       ? '<p style="margin:0 0 22px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:14px;line-height:1.55;opacity:.78;animation-delay:2.10s" class="gift-anim">Тариф ПРЕМІУМ на 30 днів: 100 відео на місяць, монтаж командою AI-агентів, субтитри, озвучка, обкладинки й без водяного знака. Це одноразове посилання: premium активується тільки для першого Telegram-акаунта.</p>'
+       : '<p style="margin:0 0 22px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:14px;line-height:1.55;opacity:.78;animation-delay:2.10s" class="gift-anim">Тариф ПРЕМІУМ: 100 відео на місяць, монтаж командою AI-агентів, субтитри, озвучка й обкладинки. Без оплати — просто користуйся.</p>')
+     +'<button id="gift-activate" type="button" style="width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:800;font-size:17px;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;letter-spacing:.2px;cursor:pointer;animation-delay:2.40s" class="gift-anim">'
      +(kind==="test"?"💎 Активувати повний Преміум":already?"💎 Преміум уже активний — до застосунку":"Активувати преміум 🎁")+'</button>'
-     +'<p id="gift-note" style="margin:14px 0 0;font-family:Manrope,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:13px;line-height:1.5;opacity:.7"></p></div></div>';
+     +'<p id="gift-note" style="margin:14px 0 0;font-family:Onest,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,Twemoji Mozilla;font-size:13px;line-height:1.5;opacity:.7"></p></div></div>';
    document.body.appendChild(w);
    if(kind!=="test")(function(){var sc=document.createElement("script");sc.src="olga-gift-img.js?v=2";
      sc.onload=function(){var ph=document.getElementById("gift-photo");
@@ -3075,7 +3107,7 @@ if(window.__odesitDictatorPending){window.__odesitDictatorPending=false;window._
 :root{--vip-bg:#0A0A0C;--vip-card:#141418;--vip-gold:#D4AF37;--vip-gold2:#F4D77D;--vip-neon:#8B00FF;--vip-text:#E5E5EA;--vip-muted:#A79E8C}
 body{background-color:var(--vip-bg);color:var(--vip-text);
 background-image:radial-gradient(560px 300px at 88% -70px,rgba(212,175,55,.30),transparent 65%),radial-gradient(520px 320px at -14% 300px,rgba(139,0,255,.16),transparent 65%),radial-gradient(520px 360px at 112% 84%,rgba(212,175,55,.13),transparent 65%),radial-gradient(420px 260px at 50% 115%,rgba(139,0,255,.10),transparent 65%)}
-h1.pagetitle,h2,.logo,.plan .price,.statcard b{font-family:"Syne","Playfair Display",Georgia,serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
+h1.pagetitle,h2,.logo,.plan .price,.statcard b{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
 h2{position:relative;padding-bottom:8px}
 h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:2px;border-radius:2px;
 background:linear-gradient(90deg,var(--vip-gold),rgba(212,175,55,0))}
@@ -3153,6 +3185,49 @@ nav button.on{color:var(--vip-gold2);background:rgba(212,175,55,.13);box-shadow:
  mark();
  var box=document.querySelector("[data-my-list]");
  if(box&&window.MutationObserver){new MutationObserver(mark).observe(box,{childList:true,subtree:true});}
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var PAGE_BG={home:"gold",manage:"fjord",ai:"orb",profile:"emerald"};
+var mode="pages"; try{mode=localStorage.getItem("odesit-bg-mode")||"pages";}catch(e){}
+if(["pages","gold","fjord","orb","emerald"].indexOf(mode)<0)mode="pages";
+var page="home", folder="", cur="", flip=0;
+function target(){
+  if(mode!=="pages")return mode;
+  if(page==="manage"&&folder==="video")return "orb";
+  return PAGE_BG[page]||"gold";
+}
+function apply(){
+  var imgs=window.__ODESIT_BG__||{}, t=target();
+  document.querySelectorAll("[data-bg-thumb]").forEach(function(el){
+    if(imgs[el.dataset.bgThumb])el.style.backgroundImage="url("+imgs[el.dataset.bgThumb]+")";
+  });
+  document.querySelectorAll(".bg-opt").forEach(function(b){
+    var on=b.dataset.bgMode===mode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  if(!imgs[t]||t===cur)return;
+  var layers=document.querySelectorAll("#bg-photo .bg-layer"); if(layers.length<2)return;
+  flip=1-flip; var next=layers[flip], prev=layers[1-flip];
+  next.style.backgroundImage="url("+imgs[t]+")";
+  requestAnimationFrame(function(){next.classList.add("on");prev.classList.remove("on");});
+  cur=t;
+}
+window.__odesitBgPage=function(name,sec){page=name;if(name!=="manage")folder="";else if(sec==="content"||sec==="video")folder="video";apply();};
+window.__odesitBgFolder=function(f){folder=f||"";if(page==="manage")apply();};
+document.querySelectorAll(".bg-opt").forEach(function(b){
+  b.addEventListener("click",function(){
+    mode=b.dataset.bgMode;
+    try{localStorage.setItem("odesit-bg-mode",mode);}catch(e){}
+    cur=""; apply();
+    var tg=window.Telegram&&window.Telegram.WebApp;
+    if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred("light");}catch(e){}}
+  });
+});
+if(window.__ODESIT_BG__)apply();
+else window.addEventListener("load",apply);
+var tries=0,timer=setInterval(function(){tries++;if(window.__ODESIT_BG__||tries>40){clearInterval(timer);apply();}},150);
 })();
 </script>
 </body>
