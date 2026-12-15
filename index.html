@@ -1742,6 +1742,42 @@ else tick();
   });
  var ST={new:"🆕 Нова",accepted:"🎬 У роботі",declined:"❌ Відхилена",done:"✅ Готово",cancelled:"🚫 Скасована"};
  var PIPE={queued_topic:"🎬 Тематична заявка у черзі — студія створює нові кадри за описом",waiting_video:"⏳ Чекаємо відео — прикріпи файл вище",queued:"🕐 У черзі на монтаж",processing:"🤖 Gemini аналізує відео",voiceover:"🎙 Озвучка Aoede",subtitles:"💬 Субтитри Word Highlight V3",rendering:"🎬 Монтаж і рендер",done:"✅ Відео готове — натисни велику кнопку нижче",failed:"⚠️ Автомонтаж не вдався, команда доробить вручну"};
+
+ var RES_TXT={"uk": {"title": "Аналітика і план", "ready": "✓ Готово", "works": "Що працює", "plan": "Контент-план", "order": "Замовити відео", "pack": "Замовити пакет відео", "ordered": "✅ Заявку на відео прийнято. Статус — у «Мої заявки».", "followers": "Підписники", "avg_views": "Середні перегляди", "best_reel": "Найкращий Reel", "comments": "Коментарі", "posts": "Пости", "reach": "Охоплення", "likes": "Вподобайки", "shares": "Поширення", "saves": "Збереження", "profile_visits": "Візити в профіль"}, "en": {"title": "Analytics and plan", "ready": "✓ Ready", "works": "What works", "plan": "Content plan", "order": "Order video", "pack": "Order a video pack", "ordered": "✅ Video request accepted. Status in “My requests”.", "followers": "Followers", "avg_views": "Average views", "best_reel": "Best Reel", "comments": "Comments", "posts": "Posts", "reach": "Reach", "likes": "Likes", "shares": "Shares", "saves": "Saves", "profile_visits": "Profile visits"}, "no": {"title": "Analyse og plan", "ready": "✓ Klar", "works": "Hva som fungerer", "plan": "Innholdsplan", "order": "Bestill video", "pack": "Bestill videopakke", "ordered": "✅ Videoforespørselen er mottatt. Status under «Mine forespørsler».", "followers": "Følgere", "avg_views": "Gjennomsnittlige visninger", "best_reel": "Beste Reel", "comments": "Kommentarer", "posts": "Innlegg", "reach": "Rekkevidde", "likes": "Likerklikk", "shares": "Delinger", "saves": "Lagrede", "profile_visits": "Profilbesøk"}, "ru": {"title": "Аналитика и план", "ready": "✓ Готово", "works": "Что работает", "plan": "Контент-план", "order": "Заказать видео", "pack": "Заказать пакет видео", "ordered": "✅ Заявка на видео принята. Статус — в «Мои заявки».", "followers": "Подписчики", "avg_views": "Средние просмотры", "best_reel": "Лучший Reel", "comments": "Комментарии", "posts": "Посты", "reach": "Охват", "likes": "Лайки", "shares": "Репосты", "saves": "Сохранения", "profile_visits": "Визиты в профиль"}, "de": {"title": "Analyse und Plan", "ready": "✓ Fertig", "works": "Was funktioniert", "plan": "Content-Plan", "order": "Video bestellen", "pack": "Videopaket bestellen", "ordered": "✅ Videoanfrage erhalten. Status unter „Meine Anfragen“.", "followers": "Follower", "avg_views": "Durchschnittliche Aufrufe", "best_reel": "Bestes Reel", "comments": "Kommentare", "posts": "Beiträge", "reach": "Reichweite", "likes": "Likes", "shares": "Geteilt", "saves": "Gespeichert", "profile_visits": "Profilbesuche"}, "pl": {"title": "Analityka i plan", "ready": "✓ Gotowe", "works": "Co działa", "plan": "Plan treści", "order": "Zamów wideo", "pack": "Zamów pakiet wideo", "ordered": "✅ Zgłoszenie wideo przyjęte. Status w „Moje zgłoszenia”.", "followers": "Obserwujący", "avg_views": "Średnie wyświetlenia", "best_reel": "Najlepszy Reel", "comments": "Komentarze", "posts": "Posty", "reach": "Zasięg", "likes": "Polubienia", "shares": "Udostępnienia", "saves": "Zapisane", "profile_visits": "Wizyty w profilu"}, "es": {"title": "Analítica y plan", "ready": "✓ Listo", "works": "Qué funciona", "plan": "Plan de contenido", "order": "Pedir vídeo", "pack": "Pedir paquete de vídeos", "ordered": "✅ Solicitud de vídeo aceptada. Estado en «Mis solicitudes».", "followers": "Seguidores", "avg_views": "Vistas medias", "best_reel": "Mejor Reel", "comments": "Comentarios", "posts": "Publicaciones", "reach": "Alcance", "likes": "Me gusta", "shares": "Compartidos", "saves": "Guardados", "profile_visits": "Visitas al perfil"}, "it": {"title": "Analisi e piano", "ready": "✓ Pronto", "works": "Cosa funziona", "plan": "Piano contenuti", "order": "Ordina video", "pack": "Ordina pacchetto video", "ordered": "✅ Richiesta video accettata. Stato in «Le mie richieste».", "followers": "Follower", "avg_views": "Visualizzazioni medie", "best_reel": "Reel migliore", "comments": "Commenti", "posts": "Post", "reach": "Copertura", "likes": "Mi piace", "shares": "Condivisioni", "saves": "Salvataggi", "profile_visits": "Visite al profilo"}, "fr": {"title": "Analyse et plan", "ready": "✓ Prêt", "works": "Ce qui marche", "plan": "Plan de contenu", "order": "Commander une vidéo", "pack": "Commander un pack vidéo", "ordered": "✅ Demande vidéo acceptée. Statut dans « Mes demandes ».", "followers": "Abonnés", "avg_views": "Vues moyennes", "best_reel": "Meilleur Reel", "comments": "Commentaires", "posts": "Publications", "reach": "Portée", "likes": "J’aime", "shares": "Partages", "saves": "Enregistrements", "profile_visits": "Visites du profil"}, "nl": {"title": "Analyse en plan", "ready": "✓ Klaar", "works": "Wat werkt", "plan": "Contentplan", "order": "Video bestellen", "pack": "Videopakket bestellen", "ordered": "✅ Videoaanvraag ontvangen. Status bij “Mijn aanvragen”.", "followers": "Volgers", "avg_views": "Gemiddelde weergaven", "best_reel": "Beste Reel", "comments": "Reacties", "posts": "Berichten", "reach": "Bereik", "likes": "Likes", "shares": "Gedeeld", "saves": "Opgeslagen", "profile_visits": "Profielbezoeken"}, "sv": {"title": "Analys och plan", "ready": "✓ Klart", "works": "Vad som fungerar", "plan": "Innehållsplan", "order": "Beställ video", "pack": "Beställ videopaket", "ordered": "✅ Videoförfrågan mottagen. Status under ”Mina förfrågningar”.", "followers": "Följare", "avg_views": "Genomsnittliga visningar", "best_reel": "Bästa Reel", "comments": "Kommentarer", "posts": "Inlägg", "reach": "Räckvidd", "likes": "Gilla", "shares": "Delningar", "saves": "Sparade", "profile_visits": "Profilbesök"}, "da": {"title": "Analyse og plan", "ready": "✓ Klar", "works": "Hvad der virker", "plan": "Indholdsplan", "order": "Bestil video", "pack": "Bestil videopakke", "ordered": "✅ Videoforespørgsel modtaget. Status under »Mine forespørgsler«.", "followers": "Følgere", "avg_views": "Gennemsnitlige visninger", "best_reel": "Bedste Reel", "comments": "Kommentarer", "posts": "Opslag", "reach": "Rækkevidde", "likes": "Synes godt om", "shares": "Delinger", "saves": "Gemte", "profile_visits": "Profilbesøg"}, "fi": {"title": "Analytiikka ja suunnitelma", "ready": "✓ Valmis", "works": "Mikä toimii", "plan": "Sisältösuunnitelma", "order": "Tilaa video", "pack": "Tilaa videopaketti", "ordered": "✅ Videopyyntö vastaanotettu. Tila kohdassa ”Omat pyynnöt”.", "followers": "Seuraajat", "avg_views": "Keskimääräiset katselut", "best_reel": "Paras Reel", "comments": "Kommentit", "posts": "Julkaisut", "reach": "Kattavuus", "likes": "Tykkäykset", "shares": "Jaot", "saves": "Tallennukset", "profile_visits": "Profiilivierailut"}, "cs": {"title": "Analytika a plán", "ready": "✓ Hotovo", "works": "Co funguje", "plan": "Plán obsahu", "order": "Objednat video", "pack": "Objednat balíček videí", "ordered": "✅ Žádost o video přijata. Stav v „Moje žádosti“.", "followers": "Sledující", "avg_views": "Průměrná zhlédnutí", "best_reel": "Nejlepší Reel", "comments": "Komentáře", "posts": "Příspěvky", "reach": "Dosah", "likes": "To se mi líbí", "shares": "Sdílení", "saves": "Uložení", "profile_visits": "Návštěvy profilu"}, "pt": {"title": "Análise e plano", "ready": "✓ Pronto", "works": "O que funciona", "plan": "Plano de conteúdo", "order": "Pedir vídeo", "pack": "Pedir pacote de vídeos", "ordered": "✅ Pedido de vídeo aceite. Estado em «Os meus pedidos».", "followers": "Seguidores", "avg_views": "Visualizações médias", "best_reel": "Melhor Reel", "comments": "Comentários", "posts": "Publicações", "reach": "Alcance", "likes": "Gostos", "shares": "Partilhas", "saves": "Guardados", "profile_visits": "Visitas ao perfil"}};
+ function resTxt(){var l="uk";try{l=localStorage.getItem("odesit-lang")||"uk";}catch(e){}return RES_TXT[l]||RES_TXT.en;}
+ function resultHtml(r){
+   var res=r.result; if(!res)return "";
+   var t=resTxt(),h='<div style="margin-top:12px">';
+   h+='<div style="font-family:Cormorant Garamond,serif;font-size:26px;line-height:1.15">'+esc(t.title)+'</div>';
+   if(res.account||res.subtitle)h+='<div style="color:#f6d365;font-weight:800;margin:2px 0 8px">'+esc([res.account,res.subtitle].filter(Boolean).join(" · "))+'</div>';
+   h+='<div style="background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;text-align:center;border-radius:99px;padding:9px;margin:8px 0">'+esc(t.ready)+'</div>';
+   if(res.cards&&res.cards.length){
+     h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">';
+     res.cards.forEach(function(c){
+       h+='<div style="padding:12px 10px;border-radius:14px;border:1px solid rgba(246,211,101,.45);background:rgba(255,255,255,.05)"><span style="display:block;font-size:12px;opacity:.85">'+esc(c.label||t[c.key]||c.key||"")+'</span><b style="display:block;font-family:Cormorant Garamond,serif;font-size:28px;color:#f6d365;line-height:1.15">'+esc(c.value)+'</b>'+(c.note?'<span style="display:block;font-size:12px;opacity:.85">'+esc(c.note)+'</span>':"")+'</div>';
+     });
+     h+='</div>';
+   }
+   if((res.works&&res.works.length)||(res.warnings&&res.warnings.length)){
+     h+='<div style="padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);margin:10px 0"><b>'+esc(t.works)+'</b>';
+     (res.works||[]).forEach(function(w){h+='<p style="margin:6px 0">✓ '+esc(w)+'</p>';});
+     (res.warnings||[]).forEach(function(w){h+='<p style="margin:6px 0;color:#f6a93b">! '+esc(w)+'</p>';});
+     h+='</div>';
+   }
+   if(res.plan&&res.plan.length){
+     h+='<div style="font-family:Cormorant Garamond,serif;font-size:24px;margin:12px 0 6px">'+esc(t.plan)+'</div>';
+     res.plan.forEach(function(p,i){
+       h+='<div style="display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);margin:8px 0">'
+         +(p.day?'<span style="flex:0 0 auto;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;border-radius:12px;padding:10px 12px">'+esc(p.day)+'</span>':"")
+         +'<span style="flex:1"><b style="display:block">'+esc(p.title)+'</b>'+(p.hook?'<span class="st">'+esc(p.hook)+'</span>':"")
+         +'<button type="button" data-order-video="'+esc(r.id)+'" data-plan-idx="'+i+'" style="display:block;margin-top:6px;padding:0;border:0;background:none;color:#f6d365;font-weight:900;font-size:15px">'+esc(t.order)+'</button></span></div>';
+     });
+     h+='<button type="button" data-order-pack="'+esc(r.id)+'" style="width:100%;padding:16px;border:0;border-radius:99px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;margin-top:8px">'+esc(t.pack)+'</button>';
+   }
+   if(res.note)h+='<p class="st">'+esc(res.note)+'</p>';
+   h+='<p class="st" data-order-status="'+esc(r.id)+'" style="text-align:center;font-weight:800"></p></div>';
+   return h;
+ }
  function reqLine(r,inbox){
    var btns="";
    if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+r.id+'" data-st="declined">Відхилити</button>';
@@ -1759,7 +1795,7 @@ else tick();
      if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
    }
    return '<div class="prof"><b>'+esc(r.target_name||r.kind)+'</b> · '+(ST[r.status]||esc(r.status))+
-     (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p>'+pipe+'<div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
+     (r.claim?' · 💳 «Я оплатив»':"")+'<p>'+esc(r.text)+'</p>'+pipe+resultHtml(r)+'<div class="st">'+esc((r.created_at||"").slice(0,16).replace("T"," "))+'</div>'+btns+'</div>';
  }
  function refreshMy(silent){
    var box=document.querySelector("[data-my-list]");if(!box)return;
@@ -1873,6 +1909,26 @@ else tick();
        call({action:"set_status",request_id:b.getAttribute("data-set"),status:b.getAttribute("data-st")})
          .then(refreshMy).catch(function(e){box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
      });});
+     function orderFromPlan(btn,pack){
+       var id=btn.getAttribute(pack?"data-order-pack":"data-order-video");
+       var st=box.querySelector('[data-order-status="'+id+'"]');
+       btn.disabled=true;
+       call({action:"my"}).then(function(j){
+         var r=(j.mine||[]).filter(function(x){return x.id===id;})[0];
+         var plan=r&&r.result?r.result.plan||[]:[];
+         var items=pack?plan:[plan[Number(btn.getAttribute("data-plan-idx")||0)]].filter(Boolean);
+         if(!items.length)throw new Error("plan empty");
+         var text=(pack?"🎬 Пакет відео за контент-планом":"🎬 Відео за контент-планом")
+           +(r.result.account?" для "+r.result.account:"")+":\n"
+           +items.map(function(p){return (p.day?p.day+": ":"")+p.title+(p.hook?" — "+p.hook:"");}).join("\n");
+         return call({action:"request",kind:"video",text:text});
+       }).then(function(){
+         if(st)st.textContent=resTxt().ordered;
+         setTimeout(function(){refreshMy(true);},800);
+       }).catch(function(e){btn.disabled=false;if(st)st.textContent="⚠️ "+e.message;});
+     }
+     box.querySelectorAll("[data-order-video]").forEach(function(b){b.addEventListener("click",function(){orderFromPlan(b,false);});});
+     box.querySelectorAll("[data-order-pack]").forEach(function(b){b.addEventListener("click",function(){orderFromPlan(b,true);});});
    }).catch(function(e){if(!box.querySelector("[data-watch]"))box.innerHTML='<p class="st">'+esc(e.message)+'</p>';});
  }
  var rb=document.querySelector("[data-my-refresh]");
