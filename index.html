@@ -3439,6 +3439,10 @@ background:repeating-linear-gradient(180deg,var(--vip-gold) 0 7px,transparent 7p
 .plan .price{color:var(--vip-gold2)}
 .plan ul{border-top:1px dashed rgba(212,175,55,.35)}
 .badge{border-radius:7px;letter-spacing:.05em;text-transform:uppercase}
+/* Tariff badge/name fix 2026-12-15: badge inside card (was clipped by overflow:hidden), plan name never wraps */
+.plan .badge{top:10px;right:14px;z-index:2}
+.plan.premium{padding-top:42px}
+.plan .name{display:block;margin:3px 0 0;white-space:nowrap}
 /* Big gold download button inside the app */
 .vip-download,a[download].vip-download{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
 min-height:56px;margin-top:12px;padding:15px 17px;border-radius:10px;text-decoration:none;text-align:center;
