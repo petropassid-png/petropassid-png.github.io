@@ -369,7 +369,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=29"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=30"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -509,6 +509,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     <button type="button" class="foldercard" data-folder="video" data-keys="відео монтаж reels субтитри озвучка кліпи"><span class="ic">🎬</span><b>Відео і монтаж</b><span>Монтаж, субтитри, озвучка, кліпи</span></button>
     <button type="button" class="foldercard" data-folder="business" data-keys="бізнес профіль аналітика контент план статистика акаунт ніша"><span class="ic">💼</span><b>Мій бізнес</b><span>Профіль, аналітика, контент-план</span></button>
     <button type="button" class="foldercard" data-folder="channel" data-keys="канал пости бізнес"><span class="ic">📢</span><b>Канал</b><span>Пости і бізнес-інструменти</span></button>
+    <button type="button" class="foldercard" data-folder="settings" data-keys="налаштування фон ключ anthropic розсилка"><span class="ic">⚙️</span><b>Налаштування</b><span>Фон застосунку, ключ Anthropic</span></button>
   </div>
 
   <div class="msec" id="sec-service"><h2>📈 Що потрібно зробити?</h2>
@@ -859,6 +860,47 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 <li>AI-помічник для складання завдань і попередньої перевірки — через застосунок; остаточну оцінку ставить репетитор.</li>
 </ul></div>
   </div>
+  <div class="msec" id="sec-settings"><h2>⚙️ Налаштування</h2>
+<div class="panel" id="bg-panel">
+    <h3>🖼 Фон застосунку</h3>
+    <p>За замовчуванням на кожній сторінці свій фон. Обери один фон на всі сторінки або поверни різні.</p>
+    <div class="bg-picker" role="group" aria-label="Фон застосунку">
+      <button type="button" class="bg-opt" data-bg-mode="pages"><span class="thumb"><i data-bg-thumb="gold"></i><i data-bg-thumb="fjord"></i><i data-bg-thumb="orb"></i><i data-bg-thumb="emerald"></i></span>Різний на кожній</button>
+      <button type="button" class="bg-opt" data-bg-mode="gold"><span class="thumb" data-bg-thumb="gold"></span>Чорно-золотий</button>
+      <button type="button" class="bg-opt" data-bg-mode="fjord"><span class="thumb" data-bg-thumb="fjord"></span>Фіорд</button>
+      <button type="button" class="bg-opt" data-bg-mode="orb"><span class="thumb" data-bg-thumb="orb"></span>Фіолетова куля</button>
+      <button type="button" class="bg-opt" data-bg-mode="emerald"><span class="thumb" data-bg-thumb="emerald"></span>Смарагд</button>
+    </div>
+  </div>
+
+<div class="panel" id="byok-panel">
+    <h3>🔑 Мій ключ Anthropic</h3>
+    <p>Підключи власний ключ Anthropic — і Dictator працюватиме за твій баланс, а не за баланс студії. Ключ зберігається тільки зашифрованим на сервері студії, у застосунку не показується і нікому не передається. Видалити можна будь-коли.</p>
+    <p class="msg" id="byok-status" aria-live="polite"></p>
+    <label>Ключ Anthropic<input type="password" id="byok-key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="sk-ant-…"></label>
+    <div class="row">
+      <button type="button" id="byok-save">🔑 Підключити ключ</button>
+      <button type="button" id="byok-delete" hidden>🗑 Видалити ключ</button>
+    </div>
+    <p class="msg" id="byok-msg" aria-live="polite"></p>
+  </div>
+
+<div class="panel" id="owner-broadcast" hidden>
+    <h3>📣 Розсилка власника</h3>
+    <p>Тільки для власника студії. Кожен користувач отримає текст своєю мовою. Хто написав /stop, розсилку не отримає.</p>
+    <p class="msg" id="bc-stats"></p>
+    <label>Українська<textarea id="bc-uk" rows="3" placeholder="Текст акції українською"></textarea></label>
+    <label>English<textarea id="bc-en" rows="3" placeholder="Offer text in English"></textarea></label>
+    <label>Norsk<textarea id="bc-no" rows="3" placeholder="Tilbudstekst på norsk"></textarea></label>
+    <label>Русский<textarea id="bc-ru" rows="3" placeholder="Текст акции по-русски"></textarea></label>
+    <div class="row">
+      <button type="button" id="bc-refresh">👥 Користувачі</button>
+      <button type="button" id="bc-test">🧪 Тест тільки мені</button>
+      <button type="button" id="bc-send">📣 Надіслати всім</button>
+    </div>
+    <p class="msg" id="bc-msg" aria-live="polite"></p>
+  </div>
+  </div>
 </section>
 
 
@@ -882,56 +924,11 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 </section>
 
 <section class="page" id="page-profile">
-  <h1 class="pagetitle">💎 Тарифи й профіль</h1>
-  <div class="sub">Баланс, тарифи й допомога — все в одному місці</div>
-
-  <div class="panel">
-    <h3>📊 Мій баланс</h3>
-    <p>Твій тариф, заявки і статуси — прямо тут, у застосунку («Мої заявки і статуси» у Керуванні), без вигаданих цифр. Бот лише надсилає сповіщення про результат.</p>
-    
-  </div>
+  <h1 class="pagetitle">💎 Тарифи</h1>
 
 
 
-  <div class="panel" id="bg-panel">
-    <h3>🖼 Фон застосунку</h3>
-    <p>За замовчуванням на кожній сторінці свій фон. Обери один фон на всі сторінки або поверни різні.</p>
-    <div class="bg-picker" role="group" aria-label="Фон застосунку">
-      <button type="button" class="bg-opt" data-bg-mode="pages"><span class="thumb"><i data-bg-thumb="gold"></i><i data-bg-thumb="fjord"></i><i data-bg-thumb="orb"></i><i data-bg-thumb="emerald"></i></span>Різний на кожній</button>
-      <button type="button" class="bg-opt" data-bg-mode="gold"><span class="thumb" data-bg-thumb="gold"></span>Чорно-золотий</button>
-      <button type="button" class="bg-opt" data-bg-mode="fjord"><span class="thumb" data-bg-thumb="fjord"></span>Фіорд</button>
-      <button type="button" class="bg-opt" data-bg-mode="orb"><span class="thumb" data-bg-thumb="orb"></span>Фіолетова куля</button>
-      <button type="button" class="bg-opt" data-bg-mode="emerald"><span class="thumb" data-bg-thumb="emerald"></span>Смарагд</button>
-    </div>
-  </div>
 
-  <div class="panel" id="byok-panel">
-    <h3>🔑 Мій ключ Anthropic</h3>
-    <p>Підключи власний ключ Anthropic — і Dictator працюватиме за твій баланс, а не за баланс студії. Ключ зберігається тільки зашифрованим на сервері студії, у застосунку не показується і нікому не передається. Видалити можна будь-коли.</p>
-    <p class="msg" id="byok-status" aria-live="polite"></p>
-    <label>Ключ Anthropic<input type="password" id="byok-key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="sk-ant-…"></label>
-    <div class="row">
-      <button type="button" id="byok-save">🔑 Підключити ключ</button>
-      <button type="button" id="byok-delete" hidden>🗑 Видалити ключ</button>
-    </div>
-    <p class="msg" id="byok-msg" aria-live="polite"></p>
-  </div>
-
-  <div class="panel" id="owner-broadcast" hidden>
-    <h3>📣 Розсилка власника</h3>
-    <p>Тільки для власника студії. Кожен користувач отримає текст своєю мовою. Хто написав /stop, розсилку не отримає.</p>
-    <p class="msg" id="bc-stats"></p>
-    <label>Українська<textarea id="bc-uk" rows="3" placeholder="Текст акції українською"></textarea></label>
-    <label>English<textarea id="bc-en" rows="3" placeholder="Offer text in English"></textarea></label>
-    <label>Norsk<textarea id="bc-no" rows="3" placeholder="Tilbudstekst på norsk"></textarea></label>
-    <label>Русский<textarea id="bc-ru" rows="3" placeholder="Текст акции по-русски"></textarea></label>
-    <div class="row">
-      <button type="button" id="bc-refresh">👥 Користувачі</button>
-      <button type="button" id="bc-test">🧪 Тест тільки мені</button>
-      <button type="button" id="bc-send">📣 Надіслати всім</button>
-    </div>
-    <p class="msg" id="bc-msg" aria-live="polite"></p>
-  </div>
 
   <h2 id="plans-anchor">💎 Тарифи <span class="hint">пакети для бізнесу</span></h2>
   <div class="plans">
@@ -945,10 +942,10 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
       <ul><li>Усе з пакета БІЗНЕС</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li></ul></button>
   </div>
 
-  <div class="note">🎧 Жива розмова з Dictator і 🎬 аналіз відео Gemini доступні в застосунку; аналіз автоматичний для відео до 15 МБ.</div>
   <p class="msg" data-msg="plan"></p>
   <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
-  <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a><a class="channel-btn" href="https://t.me/ODESITVIBES">🎧 ODESIT VIBES</a><a class="channel-btn" href="https://www.instagram.com/odesit.ai.studio/">📸 Instagram</a></div>
+  <h2>📰 Канал з новинами</h2>
+  <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
 
 </div>
@@ -1040,8 +1037,8 @@ document.querySelectorAll("[data-goto]").forEach(function(a){
 });
 
 // Folders: manage page grouped into category folders, search across functions.
-var FOLDER_SECTIONS={video:["content"],business:["business"],channel:["channel"],service:["service"]};
-var SECTION_FOLDER={video:"video",content:"video",business:"business",channel:"channel",service:"service"};
+var FOLDER_SECTIONS={video:["content"],business:["business"],channel:["channel"],service:["service"],settings:["settings"]};
+var SECTION_FOLDER={video:"video",content:"video",business:"business",channel:"channel",service:"service",settings:"settings"};
 function openFolder(folder){
   if (window.__odesitBgFolder) window.__odesitBgFolder(folder);
   var secs=FOLDER_SECTIONS[folder]||[];
@@ -1420,7 +1417,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=29";
+ sc.src="i18n.js?v=30";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
