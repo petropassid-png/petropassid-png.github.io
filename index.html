@@ -1015,6 +1015,9 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
       <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li><li>Монтаж 120 FPS + 4K</li></ul></button>
     <button type="button" class="plan premium" data-stars="premium"><span class="badge">👑 Повний супровід</span><span class="price">💎 $300 · 23500 ⭐</span><span class="name">ПРЕМІУМ / місяць</span>
       <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li><li>Монтаж у 4K</li></ul></button>
+    <!-- TEMPORARY owner-only live Stars test 2026-12-17; server also rejects non-owner. Remove after test. -->
+    <button type="button" class="plan" id="test-1-star" data-stars="test_1_star" hidden><span class="price">🧪 1 ⭐</span><span class="name">ТЕСТ ОПЛАТИ · тільки власник</span>
+      <ul><li>Статус СТАРТ на 1 день</li><li>Перевірка оплати Telegram Stars</li></ul></button>
   </div>
 
 
@@ -3782,6 +3785,12 @@ if(sel)sel.addEventListener("change",function(){setTimeout(load,60);});
 load();
 setInterval(function(){if(!document.hidden)load();},10*60*1000);
 })();
+</script>
+<script>
+/* TEMPORARY owner-only 1-Star test button visibility; server enforces owner too. */
+(function(){try{var tg=window.Telegram&&window.Telegram.WebApp;
+var uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+if(uid===7789590836){var b=document.getElementById("test-1-star");if(b)b.hidden=false;}}catch(e){}})();
 </script>
 </body>
 </html>
