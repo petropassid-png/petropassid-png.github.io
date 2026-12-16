@@ -289,6 +289,41 @@ button.plan{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .support-panel .send{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:13px;background:linear-gradient(160deg,#f4d77d,#c9972f);color:#241806;font:800 15px inherit;cursor:pointer}
 .support-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:transparent;color:#f4d77d;font-size:17px;cursor:pointer}
 .support-msg{margin:10px 0 0;font-size:13px;color:#f4d77d;min-height:16px}
+
+/* VPN bonus screen in tariffs, 1-to-1 with Petro mockup 2026-12-16.
+   Honest text: Telegram cannot switch phone VPN on; button opens partner. */
+.vpn-lux{position:relative;margin:18px 0 6px;padding:26px 18px 18px;border-radius:22px;overflow:hidden;text-align:center;
+background:radial-gradient(420px 220px at 50% 0%,rgba(212,175,55,.22),transparent 65%),linear-gradient(170deg,#171410,#0a0a0c 55%);
+border:1.5px solid rgba(212,175,55,.55);box-shadow:0 18px 48px rgba(0,0,0,.6),0 0 34px rgba(212,175,55,.18)}
+.vpn-lux::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+background-image:radial-gradient(rgba(244,215,125,.55) 1px,transparent 1.4px);background-size:14px 14px;
+-webkit-mask-image:radial-gradient(ellipse 90% 42% at 50% 18%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 42% at 50% 18%,#000 30%,transparent 75%)}
+.vpn-lux>*{position:relative}
+.vpn-shield{width:104px;height:104px;margin:2px auto 4px;display:grid;place-items:center;border-radius:50%;
+border:1px solid rgba(244,215,125,.5);box-shadow:0 0 0 10px rgba(212,175,55,.06),0 0 44px rgba(212,175,55,.45),inset 0 0 30px rgba(212,175,55,.25)}
+.vpn-shield svg{width:62px;height:62px;filter:drop-shadow(0 0 10px rgba(244,215,125,.8))}
+.vpn-title{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:54px;font-weight:700;letter-spacing:.14em;line-height:1.05;margin:6px 0 10px;
+background:linear-gradient(180deg,#fff3d6,#f4d77d 45%,#c9972f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vpn-status{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;color:#eaffea;
+border:1px solid rgba(74,222,128,.55);background:rgba(20,60,35,.45);box-shadow:0 0 18px rgba(74,222,128,.25)}
+.vpn-status i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.vpn-status b{color:#4ade80}
+.vpn-loc{display:flex;align-items:center;gap:12px;margin:16px 0 12px;padding:14px 16px;border-radius:14px;text-align:left;font-size:15px;
+border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.03)}
+.vpn-flag{flex:none;width:34px;height:24px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.vpn-flag span{flex:1}.vpn-flag span:nth-child(1){background:#111}.vpn-flag span:nth-child(2){background:#dd0000}.vpn-flag span:nth-child(3){background:#ffcc00}
+.vpn-loc .arr{margin-left:auto;color:#f4d77d;font-size:20px}
+.vpn-open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:15px;border-radius:14px;text-decoration:none;
+font-size:18px;font-weight:900;color:#241803;background:linear-gradient(90deg,#c9972f,#f4d77d 55%,#c9972f);box-shadow:0 14px 36px rgba(212,175,55,.45)}
+.vpn-open:active{transform:scale(.98)}
+.vpn-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.vpn-card{padding:14px 6px 12px;border-radius:14px;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.025)}
+.vpn-card.hot{border:1.5px solid #f4d77d;box-shadow:0 0 24px rgba(212,175,55,.4)}
+.vpn-card .ic{font-size:26px;line-height:1}
+.vpn-card b{display:block;margin:8px 0 7px;font-size:13px;letter-spacing:.06em;color:#fff}
+.vpn-card span{display:block;padding-top:7px;border-top:1px solid rgba(212,175,55,.35);font-size:12px;line-height:1.45;color:#f4d77d}
+.vpn-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.25);font-size:13px;color:#cfc4a8}
+.vpn-fine{margin-top:8px;font-size:11.5px;line-height:1.55;color:#9d937c}
 </style>
 <style>
 /* Dictator chat (icon: TelegramMessenger/Dictator, MIT, Copyright (c) 2026 Telegram Messenger LLP) */
@@ -934,15 +969,30 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   <h2 id="plans-anchor">💎 Тарифи <span class="hint">пакети для бізнесу</span></h2>
   <div class="plans">
     <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
-      <ul><li>Аналіз твого акаунта</li><li>1 тестовий рілс + 3 сторіз</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li></ul></button>
+      <ul><li>Аналіз твого акаунта</li><li>1 тестовий рілс + 3 сторіз</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li><li>Пробний пакет — без VPN</li></ul></button>
     <button type="button" class="plan" data-stars="start"><span class="price">🚀 $60 · 4700 ⭐</span><span class="name">СТАРТ / місяць</span>
-      <ul><li>60 відео/рілс на місяць — 2 щодня</li><li>Генерація 60 сторіз на місяць</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li></ul></button>
+      <ul><li>60 відео/рілс на місяць — 2 щодня</li><li>Генерація 60 сторіз на місяць</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li><li>Монтаж 30 FPS</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
     <button type="button" class="plan premium" data-stars="business"><span class="badge">🔥 Для росту</span><span class="price">💼 $150 · 11750 ⭐</span><span class="name">БІЗНЕС / місяць</span>
-      <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li></ul></button>
+      <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li><li>Монтаж 120 FPS + 4K</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
     <button type="button" class="plan premium" data-stars="premium"><span class="badge">👑 Повний супровід</span><span class="price">💎 $300 · 23500 ⭐</span><span class="name">ПРЕМІУМ / місяць</span>
-      <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li></ul></button>
+      <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li><li>Монтаж у 4K</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
   </div>
 
+
+  <div class="vpn-lux" id="vpn-bonus">
+    <div class="vpn-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f4d77d" stroke-width="1.4"><path d="M12 2.5 20 5v6c0 5-3.4 8.7-8 10.5C7.4 19.7 4 16 4 11V5l8-2.5Z"/><rect x="8.6" y="10.6" width="6.8" height="5.4" rx="1.2"/><path d="M9.8 10.6V8.8a2.2 2.2 0 0 1 4.4 0v1.8"/><circle cx="12" cy="13.3" r="1" fill="#f4d77d"/></svg></div>
+    <div class="vpn-title">VPN</div>
+    <div class="vpn-status"><i></i>VPN-бонус для платних пакетів <b>✓</b></div>
+    <div class="vpn-loc"><span class="vpn-flag" aria-hidden="true"><span></span><span></span><span></span></span><span>Локація: автоматично, партнер Proton</span><span class="arr">›</span></div>
+    <a class="vpn-open" href="https://protonvpn.com/free-vpn/download" target="_blank" rel="noopener">⏻ Відкрити VPN</a>
+    <div class="vpn-cards">
+      <div class="vpn-card"><div class="ic">🚀</div><b>СТАРТ</b><span>VPN<br>безкоштовно</span></div>
+      <div class="vpn-card"><div class="ic">💼</div><b>БІЗНЕС</b><span>VPN<br>безкоштовно</span></div>
+      <div class="vpn-card hot"><div class="ic">👑</div><b>ПРЕМІУМ</b><span>VPN<br>безкоштовно</span></div>
+    </div>
+    <div class="vpn-note">ⓘ Пробний пакет — без VPN</div>
+    <div class="vpn-fine">Безкоштовний VPN партнера Proton: без ліміту трафіку, 1 пристрій, країна вибирається автоматично. Кнопка відкриває застосунок партнера — там натисни «Підключити». Платна версія VPN — за бажанням, окремо в партнера. Якщо купиш платну версію за нашим партнерським посиланням, студія може отримати комісію, для тебе ціна не змінюється. Доступність залежить від країни й мережі.</div>
+  </div>
   <p class="msg" data-msg="plan"></p>
   <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
   <h2>📰 Канал з новинами</h2>
