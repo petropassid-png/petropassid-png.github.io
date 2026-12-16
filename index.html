@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 3 відео безкоштовно з лімітами, далі повний Преміум $60/місяць.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0A0A0C">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -324,6 +324,38 @@ font-size:18px;font-weight:900;color:#241803;background:linear-gradient(90deg,#c
 .vpn-card span{display:block;padding-top:7px;border-top:1px solid rgba(212,175,55,.35);font-size:12px;line-height:1.45;color:#f4d77d}
 .vpn-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.25);font-size:13px;color:#cfc4a8}
 .vpn-fine{margin-top:8px;font-size:11.5px;line-height:1.55;color:#9d937c}
+
+/* AI news strip, Petro 2026-12-16. Free source: HN Algolia API, no key. */
+.ai-news{position:relative;margin:16px 0 6px;padding:16px 0 14px;border-radius:22px;overflow:hidden;
+background:radial-gradient(420px 200px at 50% 0%,rgba(212,175,55,.20),transparent 65%),linear-gradient(170deg,#171410,#0a0a0c 60%);
+border:1.5px solid rgba(212,175,55,.5);box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 30px rgba(212,175,55,.14)}
+.ai-news-head{display:flex;align-items:center;gap:10px;padding:0 16px}
+.ai-news-head .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:aiPulse 1.6s infinite}
+@keyframes aiPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.ai-news-head b{font-size:19px;letter-spacing:.02em;color:#fff}
+.ai-news-head span{display:block;font-size:12px;color:#cfc4a8;font-weight:600}
+.ai-news-refresh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,.55);
+background:rgba(212,175,55,.12);color:#f4d77d;font-size:20px;cursor:pointer}
+.ai-news-refresh.spin{animation:aiSpin .8s linear infinite}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+.ai-ticker{margin:12px 0 4px;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);
+padding:7px 0;font-size:12.5px;font-weight:700;color:#f4d77d;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ai-ticker-in{display:inline-block;padding-left:100%;animation:aiTick 55s linear infinite}
+.ai-ticker:active .ai-ticker-in{animation-play-state:paused}
+@keyframes aiTick{to{transform:translateX(-100%)}}
+.ai-news-row{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ai-news-row::-webkit-scrollbar{display:none}
+.ai-card{flex:0 0 238px;scroll-snap-align:start;text-align:left;border-radius:16px;padding:14px;cursor:pointer;color:#fff;
+border:1px solid rgba(212,175,55,.38);background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));font-family:inherit}
+.ai-card:active{transform:scale(.98)}
+.ai-card .ic{font-size:24px;line-height:1}
+.ai-card .t{display:block;margin:9px 0 8px;font-size:15px;font-weight:800;line-height:1.35;min-height:61px;
+display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ai-card .m{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#cfc4a8}
+.ai-card .m b{color:#f4d77d}
+.ai-news-note{padding:8px 16px 0;font-size:11.5px;color:#9d937c}
+.ai-news-skel{flex:0 0 238px;height:158px;border-radius:16px;border:1px solid rgba(212,175,55,.25);
+background:linear-gradient(100deg,rgba(255,255,255,.03) 40%,rgba(212,175,55,.12) 50%,rgba(255,255,255,.03) 60%);background-size:200% 100%;animation:shine 1.4s linear infinite}
 </style>
 <style>
 /* Dictator chat (icon: TelegramMessenger/Dictator, MIT, Copyright (c) 2026 Telegram Messenger LLP) */
@@ -463,20 +495,20 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
     <div class="home-lang" role="group" aria-label="Мова застосунку"><select id="lang-select" aria-label="Мова застосунку" style="font-family:inherit;font-size:12px;font-weight:700;color:#f4d77d;background:transparent;border:0;outline:0;padding:5px 4px;max-width:118px"><option value="uk">🇺🇦 Українська</option><option value="en">🇬🇧 English</option><option value="no">🇳🇴 Norsk</option><option value="de">🇩🇪 Deutsch</option><option value="pl">🇵🇱 Polski</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="fr">🇫🇷 Français</option><option value="nl">🇳🇱 Nederlands</option><option value="sv">🇸🇪 Svenska</option><option value="da">🇩🇰 Dansk</option><option value="fi">🇫🇮 Suomi</option><option value="cs">🇨🇿 Čeština</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option></select></div>
   </div>
 
-  <div class="vpn-lux" id="vpn-bonus">
-    <div class="vpn-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f4d77d" stroke-width="1.4"><path d="M12 2.5 20 5v6c0 5-3.4 8.7-8 10.5C7.4 19.7 4 16 4 11V5l8-2.5Z"/><rect x="8.6" y="10.6" width="6.8" height="5.4" rx="1.2"/><path d="M9.8 10.6V8.8a2.2 2.2 0 0 1 4.4 0v1.8"/><circle cx="12" cy="13.3" r="1" fill="#f4d77d"/></svg></div>
-    <div class="vpn-title">VPN</div>
-    <div class="vpn-status"><i></i>VPN-бонус для платних пакетів <b>✓</b></div>
-    <div class="vpn-loc"><span class="vpn-flag" aria-hidden="true"><span></span><span></span><span></span></span><span>Локація: автоматично, партнер Proton</span><span class="arr">›</span></div>
-    <a class="vpn-open" href="https://protonvpn.com/free-vpn/download" target="_blank" rel="noopener">⏻ Відкрити VPN</a>
-    <div class="vpn-cards">
-      <div class="vpn-card"><div class="ic">🚀</div><b>СТАРТ</b><span>VPN<br>безкоштовно</span></div>
-      <div class="vpn-card"><div class="ic">💼</div><b>БІЗНЕС</b><span>VPN<br>безкоштовно</span></div>
-      <div class="vpn-card hot"><div class="ic">👑</div><b>ПРЕМІУМ</b><span>VPN<br>безкоштовно</span></div>
+
+  <div class="ai-news" id="ai-news" data-no-i18n>
+    <div class="ai-news-head">
+      <i class="dot" aria-hidden="true"></i>
+      <div><b id="ai-news-title">Новини ШІ</b><span id="ai-news-sub">Свіже при кожному відкритті</span></div>
+      <button type="button" class="ai-news-refresh" id="ai-news-refresh" aria-label="Оновити новини">↻</button>
     </div>
-    <div class="vpn-note">ⓘ Пробний пакет — без VPN</div>
-    <div class="vpn-fine">Безкоштовний VPN партнера Proton: без ліміту трафіку, 1 пристрій, країна вибирається автоматично. Кнопка відкриває застосунок партнера — там натисни «Підключити». Платна версія VPN — за бажанням, окремо в партнера. Якщо купиш платну версію за нашим партнерським посиланням, студія може отримати комісію, для тебе ціна не змінюється. Доступність залежить від країни й мережі.</div>
+    <div class="ai-ticker" aria-hidden="true"><span class="ai-ticker-in" id="ai-ticker">Штучний інтелект • OpenAI • Claude • Gemini • AI-відео • AI-агенти •</span></div>
+    <div class="ai-news-row" id="ai-news-row">
+      <div class="ai-news-skel"></div><div class="ai-news-skel"></div><div class="ai-news-skel"></div>
+    </div>
+    <div class="ai-news-note" id="ai-news-note">Джерело: Hacker News • заголовки мовою оригіналу • натисни картку, щоб відкрити</div>
   </div>
+
 
   <h2 class="home-need">Що потрібно зробити?</h2>
   <div class="home-grid">
@@ -976,13 +1008,13 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   <h2 id="plans-anchor">💎 Тарифи <span class="hint">пакети для бізнесу</span></h2>
   <div class="plans">
     <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
-      <ul><li>Аналіз твого акаунта</li><li>1 тестовий рілс + 3 сторіз</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li><li>Пробний пакет — без VPN</li></ul></button>
+      <ul><li>Аналіз твого акаунта</li><li>1 тестовий рілс + 3 сторіз</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li></ul></button>
     <button type="button" class="plan" data-stars="start"><span class="price">🚀 $60 · 4700 ⭐</span><span class="name">СТАРТ / місяць</span>
-      <ul><li>60 відео/рілс на місяць — 2 щодня</li><li>Генерація 60 сторіз на місяць</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li><li>Монтаж 30 FPS</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
+      <ul><li>60 відео/рілс на місяць — 2 щодня</li><li>Генерація 60 сторіз на місяць</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li><li>Монтаж 30 FPS</li></ul></button>
     <button type="button" class="plan premium" data-stars="business"><span class="badge">🔥 Для росту</span><span class="price">💼 $150 · 11750 ⭐</span><span class="name">БІЗНЕС / місяць</span>
-      <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li><li>Монтаж 120 FPS + 4K</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
+      <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li><li>Монтаж 120 FPS + 4K</li></ul></button>
     <button type="button" class="plan premium" data-stars="premium"><span class="badge">👑 Повний супровід</span><span class="price">💎 $300 · 23500 ⭐</span><span class="name">ПРЕМІУМ / місяць</span>
-      <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li><li>Монтаж у 4K</li><li>VPN-бонус безкоштовно 🆓</li></ul></button>
+      <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li><li>Монтаж у 4K</li></ul></button>
   </div>
 
 
@@ -3634,6 +3666,121 @@ document.querySelectorAll(".bg-opt").forEach(function(b){
 if(window.__ODESIT_BG__)apply();
 else window.addEventListener("load",apply);
 var tries=0,timer=setInterval(function(){tries++;if(window.__ODESIT_BG__||tries>40){clearInterval(timer);apply();}},150);
+})();
+</script>
+
+<script>
+/* AI news strip: free HN Algolia API (no key, no AI-model spend).
+   Fresh fetch on every opening; query set rotates so headlines differ. */
+(function(){
+"use strict";
+var row=document.getElementById("ai-news-row"); if(!row)return;
+var titleEl=document.getElementById("ai-news-title"),subEl=document.getElementById("ai-news-sub"),
+    noteEl=document.getElementById("ai-news-note"),tickEl=document.getElementById("ai-ticker"),
+    btn=document.getElementById("ai-news-refresh");
+var L={
+ uk:["Новини ШІ","Свіже при кожному відкритті","Джерело: Hacker News • заголовки мовою оригіналу • натисни картку, щоб відкрити","Оновити новини","год тому","хв тому","дн тому","Свіжі новини ШІ в нашому каналі"],
+ en:["AI News","Fresh on every opening","Source: Hacker News • headlines in the original language • tap a card to open","Refresh news","h ago","min ago","d ago","Fresh AI news in our channel"],
+ ru:["Новости ИИ","Свежее при каждом открытии","Источник: Hacker News • заголовки на языке оригинала • нажми карточку, чтобы открыть","Обновить новости","ч назад","мин назад","дн назад","Свежие новости ИИ в нашем канале"],
+ no:["AI-nyheter","Ferskt ved hver åpning","Kilde: Hacker News • overskrifter på originalspråket • trykk på et kort for å åpne","Oppdater nyheter","t siden","min siden","d siden","Ferske AI-nyheter i kanalen vår"],
+ de:["KI-Nachrichten","Frisch bei jedem Öffnen","Quelle: Hacker News • Schlagzeilen in Originalsprache • Karte antippen zum Öffnen","Nachrichten aktualisieren","Std. her","Min. her","T. her","Frische KI-Nachrichten in unserem Kanal"],
+ pl:["Wiadomości AI","Świeże przy każdym otwarciu","Źródło: Hacker News • nagłówki w oryginale • dotknij karty, aby otworzyć","Odśwież wiadomości","godz. temu","min temu","dni temu","Świeże wiadomości AI na naszym kanale"],
+ es:["Noticias de IA","Fresco en cada apertura","Fuente: Hacker News • titulares en idioma original • toca una tarjeta para abrir","Actualizar noticias","h atrás","min atrás","d atrás","Noticias frescas de IA en nuestro canal"],
+ it:["Notizie IA","Fresco a ogni apertura","Fonte: Hacker News • titoli in lingua originale • tocca una scheda per aprire","Aggiorna notizie","h fa","min fa","g fa","Notizie IA fresche nel nostro canale"],
+ fr:["Actualités IA","Frais à chaque ouverture","Source : Hacker News • titres en langue originale • touchez une carte pour ouvrir","Actualiser","h","min","j","Actualités IA fraîches sur notre chaîne"],
+ nl:["AI-nieuws","Vers bij elke opening","Bron: Hacker News • koppen in originele taal • tik op een kaart om te openen","Nieuws verversen","u geleden","min geleden","d geleden","Vers AI-nieuws op ons kanaal"],
+ sv:["AI-nyheter","Färskt vid varje öppning","Källa: Hacker News • rubriker på originalspråk • tryck på ett kort för att öppna","Uppdatera nyheter","tim sedan","min sedan","d sedan","Färska AI-nyheter i vår kanal"],
+ da:["AI-nyheder","Friskt ved hver åbning","Kilde: Hacker News • overskrifter på originalsprog • tryk på et kort for at åbne","Opdater nyheder","t siden","min siden","d siden","Friske AI-nyheder på vores kanal"],
+ fi:["AI-uutiset","Tuoretta joka avauksella","Lähde: Hacker News • otsikot alkukielellä • napauta korttia avataksesi","Päivitä uutiset","t sitten","min sitten","pv sitten","Tuoreet AI-uutiset kanavallamme"],
+ cs:["Novinky AI","Čerstvé při každém otevření","Zdroj: Hacker News • titulky v originále • klepni na kartu pro otevření","Obnovit novinky","h zpět","min zpět","d zpět","Čerstvé novinky AI na našem kanálu"],
+ pt:["Notícias de IA","Fresco a cada abertura","Fonte: Hacker News • títulos no idioma original • toque num cartão para abrir","Atualizar notícias","h atrás","min atrás","d atrás","Notícias frescas de IA no nosso canal"]};
+function lang(){var l="uk";try{l=localStorage.getItem("odesit-lang")||document.documentElement.lang||"uk";}catch(e){}
+  l=String(l).slice(0,2); if(l==="nb")l="no"; return L[l]?l:"en";}
+function words(){return L[lang()];}
+function applyWords(){var w=words();titleEl.textContent=w[0];subEl.textContent=w[1];noteEl.textContent=w[2];btn.setAttribute("aria-label",w[3]);}
+var QUERIES=["artificial intelligence","OpenAI","Anthropic Claude","Google Gemini AI",
+             "ChatGPT","AI video generation","AI agents","Nvidia AI",
+             "AI model release","machine learning"];
+var batch=0; try{batch=(parseInt(localStorage.getItem("odesit-ai-news-batch")||"0",10)||0)+1;
+  localStorage.setItem("odesit-ai-news-batch",String(batch));}catch(e){}
+function icon(t){t=t.toLowerCase();
+  if(/video|image|photo|film|music|voice|audio/.test(t))return "🎬";
+  if(/agent|robot|autonom/.test(t))return "🤖";
+  if(/chip|gpu|nvidia|hardware|data ?center/.test(t))return "💾";
+  if(/money|billion|funding|market|stock|revenue|startup/.test(t))return "💰";
+  if(/law|court|regulat|ban|privacy|security|safety/.test(t))return "⚖️";
+  if(/code|coding|developer|programming|open.?source/.test(t))return "💻";
+  return "✨";}
+function ago(ts){var w=words(),d=Math.max(0,Math.floor(Date.now()/1000)-ts);
+  if(d<3600)return Math.max(1,Math.floor(d/60))+" "+w[5];
+  if(d<86400)return Math.floor(d/3600)+" "+w[4];
+  return Math.floor(d/86400)+" "+w[6];}
+function safeUrl(u){try{var x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x:null;}catch(e){return null;}}
+function openUrl(u){var tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.openLink){try{tg.openLink(u);return;}catch(e){}}
+  window.open(u,"_blank","noopener");}
+function render(items){
+  row.textContent="";
+  items.forEach(function(it){
+    var card=document.createElement("button");card.type="button";card.className="ai-card";
+    var ic=document.createElement("span");ic.className="ic";ic.textContent=icon(it.title);
+    var t=document.createElement("span");t.className="t";t.textContent=it.title;
+    var m=document.createElement("span");m.className="m";
+    var src=document.createElement("b");src.textContent=it.host;
+    var when=document.createElement("span");when.textContent=ago(it.ts);
+    var pts=document.createElement("span");pts.textContent="▲ "+it.points+"  💬 "+it.comments;
+    m.appendChild(src);m.appendChild(when);m.appendChild(pts);
+    card.appendChild(ic);card.appendChild(t);card.appendChild(m);
+    card.addEventListener("click",function(){openUrl(it.url);});
+    row.appendChild(card);
+  });
+  tickEl.textContent=items.map(function(i){return i.title;}).join("  •  ")+"  •  ";
+  row.scrollLeft=0;
+}
+function fallback(){
+  render([{title:words()[7]+" — ODESIT NEWS",url:"https://t.me/ODESITNEWS",host:"t.me",
+           ts:Math.floor(Date.now()/1000),points:0,comments:0}]);
+}
+function load(){
+  applyWords(); btn.classList.add("spin");
+  var since=Math.floor(Date.now()/1000)-7*86400, jobs=[];
+  for(var k=0;k<4;k++){
+    var q=QUERIES[(batch*2+k)%QUERIES.length];
+    var byDate=(k%2===1);
+    var url="https://hn.algolia.com/api/v1/"+(byDate?"search_by_date":"search")+
+      "?query="+encodeURIComponent(q)+"&tags=story&hitsPerPage=15"+
+      "&numericFilters="+encodeURIComponent("created_at_i>"+since+",points>2");
+    jobs.push(fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .catch(function(){return {hits:[]};}));
+  }
+  Promise.all(jobs).then(function(pages){
+    var seen={},items=[];
+    pages.forEach(function(pg){(pg.hits||[]).forEach(function(h){
+      if(!h||!h.title)return;
+      var u=safeUrl(h.url||("https://news.ycombinator.com/item?id="+h.objectID)); if(!u)return;
+      var key=h.title.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+      if(seen[key])return; seen[key]=1;
+      items.push({title:h.title,url:u.href,host:u.hostname.replace(/^www\./,""),
+        ts:h.created_at_i||0,points:h.points||0,comments:h.num_comments||0});
+    });});
+    items.sort(function(a,b){
+      var sa=a.points+Math.max(0,72-(Date.now()/1000-a.ts)/3600);
+      var sb=b.points+Math.max(0,72-(Date.now()/1000-b.ts)/3600);
+      return sb-sa;});
+    items=items.slice(0,15);
+    if(items.length){render(items);
+      try{localStorage.setItem("odesit-ai-news-cache",JSON.stringify(items));}catch(e){}
+    }else{
+      try{var c=JSON.parse(localStorage.getItem("odesit-ai-news-cache")||"[]");
+        if(c.length)render(c);else fallback();}catch(e){fallback();}
+    }
+  }).catch(function(){fallback();}).then(function(){btn.classList.remove("spin");});
+}
+btn.addEventListener("click",function(){batch++;load();});
+var sel=document.getElementById("lang-select");
+if(sel)sel.addEventListener("change",function(){setTimeout(load,60);});
+load();
+setInterval(function(){if(!document.hidden)load();},10*60*1000);
 })();
 </script>
 </body>
