@@ -502,6 +502,49 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 .bg-opt:active{transform:scale(.97)}
 </style>
 <script src="backgrounds.js?v=1" defer></script>
+
+
+<style id="desktop-telegram">
+/* ===== Desktop Telegram / wide screens (2026-12-17) =====
+   Mobile layout below 640px is untouched. */
+@media (min-width:640px){
+  .wrap{max-width:620px;padding-left:24px;padding-right:24px}
+  .plans{grid-template-columns:1fr 1fr}
+  .biz-cards{grid-template-columns:repeat(4,1fr)}
+  .owner-grid{grid-template-columns:repeat(4,1fr)}
+  .support-fab{right:max(16px,calc(50% - 294px))}
+  .support-panel{right:max(16px,calc(50% - 294px))}
+  .ny-tree.left{left:max(3px,calc(50% - 307px))}
+  .ny-tree.right{right:max(3px,calc(50% - 307px))}
+  nav{max-width:520px}
+  .pay-choice-back{align-items:center;padding:24px}
+  .pay-choice{max-width:520px;border-radius:24px}
+}
+@media (min-width:1024px){
+  .wrap{max-width:1060px;padding:32px 36px 128px}
+  .pagetitle{font-size:34px}
+  .plans{grid-template-columns:repeat(4,1fr);gap:18px}
+  .plan{padding:22px}
+  .home-grid{grid-template-columns:repeat(4,1fr)!important}
+  .fn-grid{grid-template-columns:1fr 1fr}
+  .support-fab{right:max(16px,calc(50% - 514px))}
+  .support-panel{right:max(16px,calc(50% - 514px))}
+  .ny-tree.left{left:max(3px,calc(50% - 527px))}
+  .ny-tree.right{right:max(3px,calc(50% - 527px))}
+  nav{max-width:600px}
+  nav button{font-size:12px;min-height:56px}
+}
+/* Mouse + keyboard comfort */
+@media (hover:hover){
+  .plan:hover,.home-card:hover,.biz-card:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.55)}
+  button:hover{filter:brightness(1.08)}
+  nav button:hover{color:#e8d9ae}
+  .support-fab:hover{transform:scale(1.06)}
+}
+.plan,.home-card,.biz-card{transition:transform .15s,border-color .15s}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #d4af37;outline-offset:2px}
+</style>
 </head>
 <body>
 <div id="bg-photo" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div><div class="bg-shade"></div></div><div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div><svg class="ny-tree left" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg><svg class="ny-tree right" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg>
