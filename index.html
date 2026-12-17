@@ -121,12 +121,23 @@ border:1px solid rgba(212,175,55,.20);border-radius:15px;padding:12px 4px}
 .bars .col i{display:block;width:100%;max-width:64px;border-radius:11px 11px 5px 5px}
 .bars .col b{font-size:13px}.bars .col span{font-size:11px;color:#b8ad96;font-weight:700}
 .plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px}
-.paypal-box{margin-top:16px;border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:16px;background:rgba(212,175,55,.05)}
-.paypal-title{font-weight:800;font-size:16px;color:#fff;margin-bottom:12px}
-.paypal-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.paypal-btn{font:inherit;cursor:pointer;border-radius:14px;padding:13px 6px;border:1px solid rgba(212,175,55,.55);background:linear-gradient(180deg,#1c1a14,#141418);color:#f4d77d;font-weight:800;font-size:13px}
-.paypal-btn:active{transform:scale(.97)}
-.paypal-btn:disabled{opacity:.55}
+.owner-box{margin-top:16px;border:1px solid rgba(212,175,55,.55);border-radius:22px;padding:16px;background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(212,175,55,.04))}
+.owner-title{font-weight:800;font-size:16px;color:#f4d77d;margin-bottom:12px}
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.owner-card{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:12px;background:rgba(10,10,12,.55)}
+.owner-card b{display:block;font-size:20px;color:#fff}
+.owner-card span{font-size:12px;color:#cbbd93}
+.owner-recent{margin-top:12px;font-size:13px;color:#e8dfc8;line-height:1.7}
+.owner-recent b{color:#f4d77d}
+.pay-choice-back{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.pay-choice-back[hidden]{display:none}
+.pay-choice{width:100%;max-width:480px;background:linear-gradient(180deg,#1c1a14,#121216);border:1px solid rgba(212,175,55,.45);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.pay-choice-title{font-weight:800;font-size:17px;color:#fff;margin-bottom:4px}
+.pay-choice-sub{font-size:13px;color:#cbbd93;margin-bottom:14px}
+.pay-choice-btn{font:inherit;cursor:pointer;width:100%;border-radius:16px;padding:16px;margin-top:10px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08);color:#f4d77d;font-weight:800;font-size:15px;text-align:left}
+.pay-choice-btn:active{transform:scale(.98)}
+.pay-choice-btn:disabled{opacity:.55}
+.pay-choice-cancel{font:inherit;cursor:pointer;width:100%;border-radius:16px;padding:13px;margin-top:10px;border:0;background:none;color:#b8ad96;font-weight:700;font-size:14px}
 #paypal-check{font:inherit;cursor:pointer;width:100%;margin-top:12px;border-radius:14px;padding:13px;border:0;background:linear-gradient(90deg,#c9972f,#f4d77d);color:#2a1c05;font-weight:800;font-size:14px}
 .plan{position:relative;display:block;text-decoration:none;color:#fff;background:rgba(255,215,130,.045);border:1px solid rgba(212,175,55,.20);border-radius:22px;padding:19px;text-align:left;transition:transform .15s,border-color .15s}
 .plan.hot{background:linear-gradient(160deg,rgba(212,175,55,.38),rgba(146,104,20,.30));border-color:rgba(232,199,102,.65);box-shadow:0 12px 36px rgba(212,175,55,.38)}
@@ -1025,20 +1036,35 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   </div>
 
 
-  <!-- PayPal (2026-12-17): hidden until Worker reports paypal_enabled. -->
-  <div class="paypal-box" id="paypal-box" hidden>
-    <div class="paypal-title">💳 PayPal / картка</div>
-    <div class="paypal-row">
-      <button type="button" class="paypal-btn" data-paypal="start">СТАРТ · $60</button>
-      <button type="button" class="paypal-btn" data-paypal="business">БІЗНЕС · $150</button>
-      <button type="button" class="paypal-btn" data-paypal="premium">ПРЕМІУМ · $300</button>
+  <button type="button" id="paypal-check" hidden>✅ Я оплатив PayPal — перевірити</button>
+
+  <!-- Pay choice (2026-12-17): plan click -> PayPal or Stars. -->
+  <div class="pay-choice-back" id="pay-choice-back" hidden>
+    <div class="pay-choice" role="dialog" aria-label="Вибір оплати">
+      <div class="pay-choice-title" id="pay-choice-title">Оплата тарифу</div>
+      <div class="pay-choice-sub">Обери спосіб оплати, 30 днів. Тариф активується тільки після підтвердження оплати.</div>
+      <button type="button" class="pay-choice-btn" id="pay-choice-paypal">💳 PayPal / картка</button>
+      <button type="button" class="pay-choice-btn" id="pay-choice-stars">⭐ Telegram Stars</button>
+      <button type="button" class="pay-choice-cancel" id="pay-choice-cancel">Скасувати</button>
     </div>
-    <button type="button" id="paypal-check" hidden>✅ Я оплатив PayPal — перевірити</button>
-    <div class="note">Оплата на сторінці PayPal, 30 днів. Тариф активується тільки після підтвердження оплати.</div>
+  </div>
+
+  <!-- Owner balance panel (2026-12-17): hidden for everyone; shown only
+       when the Worker confirms the owner uid server-side. -->
+  <div class="owner-box" id="owner-panel" hidden>
+    <div class="owner-title">👑 Панель власника · баланс студії</div>
+    <div class="owner-grid">
+      <div class="owner-card"><b id="owner-stars">—</b><span id="owner-stars-note">Stars зароблено</span></div>
+      <div class="owner-card"><b id="owner-paypal">—</b><span id="owner-paypal-note">PayPal зароблено</span></div>
+      <div class="owner-card"><b id="owner-subs">—</b><span>активних підписок</span></div>
+      <div class="owner-card"><b id="owner-users">—</b><span>користувачів у застосунку</span></div>
+    </div>
+    <div class="owner-recent" id="owner-recent"></div>
+    <div class="note">Цифри тільки з реальних оплат у журналі сервера. Stars виводяться через Fragment від 1000 ⭐.</div>
   </div>
 
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
+  <div class="note">Натисни пакет — обери оплату: 💳 PayPal / картка або ⭐ Stars. Revolut / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
   <h2>📰 Канал з новинами</h2>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
@@ -1781,50 +1807,75 @@ else tick();
   });
  }
 
- document.querySelectorAll("[data-stars]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var plan=b.getAttribute("data-stars");
-      msg("plan","⭐ Відкриваю оплату Stars…");
-      call({action:"invoice",plan:plan}).then(function(j){
-        if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
-          if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
-            call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: пакет "+plan}).then(function(){refreshMy();}).catch(function(){});
-          }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
-          else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
-        });}
-        else{window.open(j.link,"_blank");}
-      }).catch(function(e){msg("plan","⚠️ "+e.message);});
-    });
-  });
- 
- // PayPal buttons (2026-12-17): shown only when the Worker says enabled.
+ // Pay choice (2026-12-17): plan click -> PayPal or Stars for that plan.
+ // Amounts are server-side fixed (Stars invoice / PayPal checkout).
  (function(){
-   var box=document.getElementById("paypal-box");
+   var PLANS={
+     start:{name:"СТАРТ",usd:60,stars:4700},
+     business:{name:"БІЗНЕС",usd:150,stars:11750},
+     premium:{name:"ПРЕМІУМ",usd:300,stars:23500}
+   };
+   var paypalEnabled=false, current=null;
+   var back=document.getElementById("pay-choice-back");
    var check=document.getElementById("paypal-check");
-   if(!box)return;
    function pendingOrder(){try{return localStorage.getItem("odesit-paypal-order")||"";}catch(e){return "";}}
    function showCheck(){if(check&&pendingOrder())check.hidden=false;}
    call({action:"paypal_config"}).then(function(j){
-     if(j&&j.paypal_enabled){box.hidden=false;showCheck();}
+     paypalEnabled=!!(j&&j.paypal_enabled); showCheck();
    }).catch(function(){});
-   document.querySelectorAll("[data-paypal]").forEach(function(b){
+   function payStars(plan){
+     msg("plan","⭐ Відкриваю оплату Stars…");
+     call({action:"invoice",plan:plan}).then(function(j){
+       if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
+         if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
+           call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: пакет "+plan}).then(function(){refreshMy();}).catch(function(){});
+         }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
+         else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
+       });}
+       else{window.open(j.link,"_blank");}
+     }).catch(function(e){msg("plan","⚠️ "+e.message);});
+   }
+   function payPaypal(plan,btn){
+     if(btn)btn.disabled=true;
+     msg("plan","💳 Відкриваю оплату PayPal…");
+     call({action:"paypal_checkout",plan:plan}).then(function(j){
+       if(j.mode==="api"&&j.order_id){
+         try{localStorage.setItem("odesit-paypal-order",j.order_id);}catch(e){}
+         showCheck();
+         msg("plan","💳 Оплати на сторінці PayPal, потім повернися сюди і натисни «Я оплатив PayPal — перевірити».");
+       }else{
+         msg("plan","💳 Оплати на сторінці PayPal. Після оплати напиши в підтримку свій Telegram — активуємо тариф після перевірки платежу.");
+       }
+       if(tg&&tg.openLink)tg.openLink(j.link);else window.open(j.link,"_blank");
+     }).catch(function(e){msg("plan","⚠️ "+e.message);})
+     .then(function(){if(btn)btn.disabled=false;});
+   }
+   function closeChoice(){if(back)back.hidden=true;current=null;}
+   document.querySelectorAll("[data-stars]").forEach(function(b){
      b.addEventListener("click",function(){
-       var plan=b.getAttribute("data-paypal");
-       b.disabled=true;
-       msg("plan","💳 Відкриваю оплату PayPal…");
-       call({action:"paypal_checkout",plan:plan}).then(function(j){
-         if(j.mode==="api"&&j.order_id){
-           try{localStorage.setItem("odesit-paypal-order",j.order_id);}catch(e){}
-           showCheck();
-           msg("plan","💳 Оплати на сторінці PayPal, потім повернися сюди і натисни «Я оплатив PayPal — перевірити».");
-         }else{
-           msg("plan","💳 Оплати на сторінці PayPal. Після оплати напиши в підтримку свій Telegram — активуємо тариф після перевірки платежу.");
-         }
-         if(tg&&tg.openLink)tg.openLink(j.link);else window.open(j.link,"_blank");
-       }).catch(function(e){msg("plan","⚠️ "+e.message);})
-       .then(function(){b.disabled=false;});
+       var plan=b.getAttribute("data-stars");
+       if(!PLANS[plan]||!paypalEnabled||!back){payStars(plan);return;}
+       current=plan;
+       document.getElementById("pay-choice-title").textContent=
+         "Оплата тарифу "+PLANS[plan].name;
+       document.getElementById("pay-choice-paypal").textContent=
+         "💳 PayPal / картка · $"+PLANS[plan].usd;
+       document.getElementById("pay-choice-stars").textContent=
+         "⭐ Telegram Stars · "+PLANS[plan].stars+" ⭐";
+       back.hidden=false;
      });
    });
+   var ppBtn=document.getElementById("pay-choice-paypal");
+   var stBtn=document.getElementById("pay-choice-stars");
+   var cancel=document.getElementById("pay-choice-cancel");
+   if(ppBtn)ppBtn.addEventListener("click",function(){
+     var plan=current; closeChoice(); if(plan)payPaypal(plan,ppBtn);
+   });
+   if(stBtn)stBtn.addEventListener("click",function(){
+     var plan=current; closeChoice(); if(plan)payStars(plan);
+   });
+   if(cancel)cancel.addEventListener("click",closeChoice);
+   if(back)back.addEventListener("click",function(e){if(e.target===back)closeChoice();});
    if(check)check.addEventListener("click",function(){
      var oid=pendingOrder();
      if(!oid){check.hidden=true;return;}
@@ -1838,6 +1889,44 @@ else tick();
      }).catch(function(e){msg("plan","⚠️ "+e.message);})
      .then(function(){check.disabled=false;});
    });
+ })();
+
+ // Owner balance panel (2026-12-17): server decides, non-owner gets 403
+ // and the block never unhides.
+ (function(){
+   var box=document.getElementById("owner-panel");
+   if(!box)return;
+   var me=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+   if(!me||me.id!==7789590836)return;
+   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+   call({action:"owner_stats"}).then(function(j){
+     var st=j&&j.stats; if(!st)return;
+     document.getElementById("owner-stars").textContent=
+       st.stars_total.toLocaleString("uk-UA")+" ⭐";
+     document.getElementById("owner-stars-note").textContent=
+       "Stars зароблено · оплат: "+st.stars_count+
+       " · приблизно $"+st.stars_usd_approx;
+     document.getElementById("owner-paypal").textContent=
+       "$"+st.paypal_total_usd.toLocaleString("uk-UA");
+     document.getElementById("owner-paypal-note").textContent=
+       "PayPal зароблено · оплат: "+st.paypal_count;
+     document.getElementById("owner-subs").textContent=st.active_subscriptions;
+     document.getElementById("owner-users").textContent=st.users_total;
+     var rows=(st.recent||[]).map(function(r){
+       var d=r.paid_at?new Date(r.paid_at):null;
+       var when=d?d.toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",
+         hour:"2-digit",minute:"2-digit"}):"";
+       var amt=r.currency==="USD"?("$"+r.amount):(r.amount+" ⭐");
+       var who=r.username?("@"+r.username):("id "+r.uid);
+       return "• "+esc(when)+" · <b>"+esc(amt)+"</b> · "+esc(r.plan)+
+         " · "+esc(r.channel)+" · "+esc(who);
+     });
+     document.getElementById("owner-recent").innerHTML=
+       "<b>Останні оплати:</b><br>"+
+       (rows.length?rows.join("<br>"):"оплат ще немає");
+     box.hidden=false;
+   }).catch(function(){});
  })();
 
  // Business profile: saved on device, prefills the service form account/niche.
