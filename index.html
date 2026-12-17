@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 3 відео безкоштовно з лімітами, далі повний Преміум $60/місяць.">
+<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі СТАРТ $19 за 10 роликів без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0A0A0C">
 <meta name="referrer" content="no-referrer">
@@ -309,72 +309,7 @@ button.plan{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .support-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:transparent;color:#f4d77d;font-size:17px;cursor:pointer}
 .support-msg{margin:10px 0 0;font-size:13px;color:#f4d77d;min-height:16px}
 
-/* VPN bonus screen in tariffs, 1-to-1 with Petro mockup 2026-12-16.
-   Honest text: Telegram cannot switch phone VPN on; button opens partner. */
-.vpn-lux{position:relative;margin:18px 0 6px;padding:26px 18px 18px;border-radius:22px;overflow:hidden;text-align:center;
-background:radial-gradient(420px 220px at 50% 0%,rgba(212,175,55,.22),transparent 65%),linear-gradient(170deg,#171410,#0a0a0c 55%);
-border:1.5px solid rgba(212,175,55,.55);box-shadow:0 18px 48px rgba(0,0,0,.6),0 0 34px rgba(212,175,55,.18)}
-.vpn-lux::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
-background-image:radial-gradient(rgba(244,215,125,.55) 1px,transparent 1.4px);background-size:14px 14px;
--webkit-mask-image:radial-gradient(ellipse 90% 42% at 50% 18%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 42% at 50% 18%,#000 30%,transparent 75%)}
-.vpn-lux>*{position:relative}
-.vpn-shield{width:104px;height:104px;margin:2px auto 4px;display:grid;place-items:center;border-radius:50%;
-border:1px solid rgba(244,215,125,.5);box-shadow:0 0 0 10px rgba(212,175,55,.06),0 0 44px rgba(212,175,55,.45),inset 0 0 30px rgba(212,175,55,.25)}
-.vpn-shield svg{width:62px;height:62px;filter:drop-shadow(0 0 10px rgba(244,215,125,.8))}
-.vpn-title{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:54px;font-weight:700;letter-spacing:.14em;line-height:1.05;margin:6px 0 10px;
-background:linear-gradient(180deg,#fff3d6,#f4d77d 45%,#c9972f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vpn-status{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;color:#eaffea;
-border:1px solid rgba(74,222,128,.55);background:rgba(20,60,35,.45);box-shadow:0 0 18px rgba(74,222,128,.25)}
-.vpn-status i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
-.vpn-status b{color:#4ade80}
-.vpn-loc{display:flex;align-items:center;gap:12px;margin:16px 0 12px;padding:14px 16px;border-radius:14px;text-align:left;font-size:15px;
-border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.03)}
-.vpn-flag{flex:none;width:34px;height:24px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.vpn-flag span{flex:1}.vpn-flag span:nth-child(1){background:#111}.vpn-flag span:nth-child(2){background:#dd0000}.vpn-flag span:nth-child(3){background:#ffcc00}
-.vpn-loc .arr{margin-left:auto;color:#f4d77d;font-size:20px}
-.vpn-open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:15px;border-radius:14px;text-decoration:none;
-font-size:18px;font-weight:900;color:#241803;background:linear-gradient(90deg,#c9972f,#f4d77d 55%,#c9972f);box-shadow:0 14px 36px rgba(212,175,55,.45)}
-.vpn-open:active{transform:scale(.98)}
-.vpn-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.vpn-card{padding:14px 6px 12px;border-radius:14px;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.025)}
-.vpn-card.hot{border:1.5px solid #f4d77d;box-shadow:0 0 24px rgba(212,175,55,.4)}
-.vpn-card .ic{font-size:26px;line-height:1}
-.vpn-card b{display:block;margin:8px 0 7px;font-size:13px;letter-spacing:.06em;color:#fff}
-.vpn-card span{display:block;padding-top:7px;border-top:1px solid rgba(212,175,55,.35);font-size:12px;line-height:1.45;color:#f4d77d}
-.vpn-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.25);font-size:13px;color:#cfc4a8}
-.vpn-fine{margin-top:8px;font-size:11.5px;line-height:1.55;color:#9d937c}
 
-/* AI news strip, Petro 2026-12-16. Free source: HN Algolia API, no key. */
-.ai-news{position:relative;margin:16px 0 6px;padding:16px 0 14px;border-radius:22px;overflow:hidden;
-background:radial-gradient(420px 200px at 50% 0%,rgba(212,175,55,.20),transparent 65%),linear-gradient(170deg,#171410,#0a0a0c 60%);
-border:1.5px solid rgba(212,175,55,.5);box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 30px rgba(212,175,55,.14)}
-.ai-news-head{display:flex;align-items:center;gap:10px;padding:0 16px}
-.ai-news-head .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:aiPulse 1.6s infinite}
-@keyframes aiPulse{0%,100%{opacity:1}50%{opacity:.35}}
-.ai-news-head b{font-size:19px;letter-spacing:.02em;color:#fff}
-.ai-news-head span{display:block;font-size:12px;color:#cfc4a8;font-weight:600}
-.ai-news-refresh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,.55);
-background:rgba(212,175,55,.12);color:#f4d77d;font-size:20px;cursor:pointer}
-.ai-news-refresh.spin{animation:aiSpin .8s linear infinite}
-@keyframes aiSpin{to{transform:rotate(360deg)}}
-.ai-ticker{margin:12px 0 4px;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);
-padding:7px 0;font-size:12.5px;font-weight:700;color:#f4d77d;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ai-ticker-in{display:inline-block;padding-left:100%;animation:aiTick 55s linear infinite}
-.ai-ticker:active .ai-ticker-in{animation-play-state:paused}
-@keyframes aiTick{to{transform:translateX(-100%)}}
-.ai-news-row{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ai-news-row::-webkit-scrollbar{display:none}
-.ai-card{flex:0 0 238px;scroll-snap-align:start;text-align:left;border-radius:16px;padding:14px;cursor:pointer;color:#fff;
-border:1px solid rgba(212,175,55,.38);background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));font-family:inherit}
-.ai-card:active{transform:scale(.98)}
-.ai-card .ic{font-size:24px;line-height:1}
-.ai-card .t{display:block;margin:9px 0 8px;font-size:15px;font-weight:800;line-height:1.35;min-height:61px;
-display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ai-card .m{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#cfc4a8}
-.ai-card .m b{color:#f4d77d}
-.ai-news-note{padding:8px 16px 0;font-size:11.5px;color:#9d937c}
-.ai-news-skel{flex:0 0 238px;height:158px;border-radius:16px;border:1px solid rgba(212,175,55,.25);
-background:linear-gradient(100deg,rgba(255,255,255,.03) 40%,rgba(212,175,55,.12) 50%,rgba(255,255,255,.03) 60%);background-size:200% 100%;animation:shine 1.4s linear infinite}
 </style>
 <style>
 /* Dictator chat (icon: TelegramMessenger/Dictator, MIT, Copyright (c) 2026 Telegram Messenger LLP) */
@@ -455,7 +390,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=32"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=33"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -523,7 +458,7 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 @media (min-width:1024px){
   .wrap{max-width:1060px;padding:32px 36px 128px}
   .pagetitle{font-size:34px}
-  .plans{grid-template-columns:repeat(4,1fr);gap:18px}
+  .plans{grid-template-columns:repeat(3,1fr);gap:18px}
   .plan{padding:22px}
   .home-grid{grid-template-columns:repeat(4,1fr)!important}
   .fn-grid{grid-template-columns:1fr 1fr}
@@ -553,83 +488,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="page active" id="page-home">
   <div class="home-top">
     <div class="home-logo" aria-hidden="true"><svg class="ny-hat" viewBox="0 0 32 26" aria-hidden="true"><path d="M5 20C7 10 14 4 24 3c3 0 5 2 4 5-1 4-6 6-10 8l-9 4z" fill="#d62828"/><rect x="3" y="18" width="20" height="6" rx="3" fill="#fff8ec"/><circle cx="27" cy="6" r="4" fill="#fff8ec"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#241a02" stroke-width="2"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg></div>
-    <div class="home-brand"><b>Odesit AI Studio</b><span>Відео і контент-план для бізнесу</span></div>
+    <div class="home-brand"><b>Odesit AI Studio</b><span>Монтаж роликів без анкети</span></div>
     <div class="home-lang" role="group" aria-label="Мова застосунку"><select id="lang-select" aria-label="Мова застосунку" style="font-family:inherit;font-size:12px;font-weight:700;color:#f4d77d;background:transparent;border:0;outline:0;padding:5px 4px;max-width:118px"><option value="uk">🇺🇦 Українська</option><option value="en">🇬🇧 English</option><option value="no">🇳🇴 Norsk</option><option value="de">🇩🇪 Deutsch</option><option value="pl">🇵🇱 Polski</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="fr">🇫🇷 Français</option><option value="nl">🇳🇱 Nederlands</option><option value="sv">🇸🇪 Svenska</option><option value="da">🇩🇰 Dansk</option><option value="fi">🇫🇮 Suomi</option><option value="cs">🇨🇿 Čeština</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option></select></div>
   </div>
 
 
-  <div class="ai-news" id="ai-news" data-no-i18n>
-    <div class="ai-news-head">
-      <i class="dot" aria-hidden="true"></i>
-      <div><b id="ai-news-title">Новини ШІ</b><span id="ai-news-sub">Свіже при кожному відкритті</span></div>
-      <button type="button" class="ai-news-refresh" id="ai-news-refresh" aria-label="Оновити новини">↻</button>
-    </div>
-    <div class="ai-ticker" aria-hidden="true"><span class="ai-ticker-in" id="ai-ticker">Штучний інтелект • OpenAI • Claude • Gemini • AI-відео • AI-агенти •</span></div>
-    <div class="ai-news-row" id="ai-news-row">
-      <div class="ai-news-skel"></div><div class="ai-news-skel"></div><div class="ai-news-skel"></div>
-    </div>
-    <div class="ai-news-note" id="ai-news-note">Джерело: Hacker News • заголовки мовою оригіналу • натисни картку, щоб відкрити</div>
+  <div class="self-hero">
+    <div class="self-tag">БЕЗ АНКЕТИ · БЕЗ ОПЛАТИ</div>
+    <h1>1 безкоштовний ролик</h1>
+    <p>Завантаж 2–6 відео або фото — або напиши коротку тему. Монтаж почнеться одразу, результат — у «Мої заявки».</p>
+    <a class="self-cta" href="#manage/video" data-goto="manage/video">🎬 Змонтувати 1 безкоштовний ролик</a>
+    <div class="self-note">До 20 секунд · з водяним знаком · без оплати</div>
   </div>
-
-
-  <h2 class="home-need">Що потрібно зробити?</h2>
-  <div class="home-grid">
-    <a class="home-card wide" href="#manage/service" data-goto="manage/service"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(56,189,248,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="wide-copy"><b>Що потрібно зробити?</b><span class="desc">Контент-план, статистика і реклама для твого акаунта</span></span></a>
-    <a class="home-card" href="#manage/video" data-goto="manage/video"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(242,201,76,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9"/></svg></span><b>Відео і монтаж</b><span class="desc">Reels, кліпи, субтитри, озвучка</span></a>
-    <a class="home-card" href="#manage/business" data-goto="manage/business"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(46,160,113,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><b>Мій бізнес</b><span class="desc">Профіль, аналітика і контент-план</span></a>
-    <a class="home-card wide" href="#manage/channel" data-goto="manage/channel"><span class="arr" aria-hidden="true">›</span><span class="ic" style="background:rgba(167,139,250,.18)"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" aria-hidden="true"><path d="M4 11v3l11 5V5L4 10zM15 8.5a4 4 0 0 1 0 7M7 14v5a1.5 1.5 0 0 0 3 0v-4"/></svg></span><span class="wide-copy"><b>Мій канал</b><span class="desc">Автопости, новини і контент для Telegram-каналу</span></span></a>
-  </div>
-
-
-  <div class="connected-block" id="connected-block">
-    <style>
-    .connected-block{margin-top:18px;padding:16px 14px 12px;border-radius:20px;border:1px solid rgba(242,201,76,.28);background:linear-gradient(165deg,rgba(20,16,8,.72),rgba(10,10,18,.66));backdrop-filter:blur(6px)}
-    .connected-block h2{margin:0 0 4px;font-size:19px;color:#f6d365}
-    .connected-block .cb-sub{margin:0 0 12px;font-size:12.5px;color:#cfc3a5;line-height:1.4}
-    .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .cb-tile{display:flex;gap:9px;align-items:flex-start;padding:11px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
-    .cb-tile .cb-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
-    .cb-tile b{display:block;font-size:13.5px;line-height:1.25;color:#f5efe2}
-    .cb-tile span.cb-desc{display:block;font-size:11.5px;line-height:1.35;color:#b9ad93;margin-top:2px}
-    .cb-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:5px;vertical-align:1px}
-    .cb-status{font-size:11px;color:#8fe3ae;font-weight:700}
-    @media(max-width:330px){.cb-grid{grid-template-columns:1fr}}
-    </style>
-    <h2>🔌 Підключено</h2>
-    <p class="cb-sub">Сила студії вже працює на тебе — без додаткових сервісів і налаштувань.</p>
-    <div class="cb-grid">
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(56,189,248,.18)">🎙</span><div><b>Gemini Live</b><span class="cb-desc">Голосовий помічник твоєю мовою</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(242,201,76,.16)">🧠</span><div><b>Claude Opus</b><span class="cb-desc">Розумний копірайтер: сценарії з хуком</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(167,139,250,.18)">🔊</span><div><b>Озвучка Aoede</b><span class="cb-desc">Професійний диктор, реалістичний голос</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(74,222,128,.16)">🎬</span><div><b>Автоматичний монтаж</b><span class="cb-desc">Заявка одразу йде в роботу</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(244,114,182,.16)">💬</span><div><b>Субтитри</b><span class="cb-desc">Різні стилі, синхронно з голосом</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-      <div class="cb-tile"><span class="cb-ic" style="background:rgba(251,146,60,.16)">📊</span><div><b>Аналіз статистики</b><span class="cb-desc">Контент-план під цифри акаунта</span><span class="cb-status"><i class="cb-dot"></i>Працює</span></div></div>
-    </div>
-  </div>
-  <details class="team-compact" id="team-sec">
-    <summary>👥 Команда агентів — хто за що відповідає</summary>
-    <div id="agents-grid"></div>
-    <div class="tools-compact"><b>Інструменти студії:</b> <span id="tools-list"></span></div>
-  </details>
-  <details class="team-compact" id="whats-new">
-    <summary>✨ Що нового в студії</summary>
-    <div style="display:flex;flex-direction:column;gap:7px;margin-top:10px;font-size:14px;line-height:1.45">
-      <p style="margin:0">🎧 Gemini — новий агент команди. Жива голосова розмова в Dictator твоєю мовою, до 2,5 хвилини.</p>
-      <p style="margin:0">🎬 Gemini аналізує твоє відео: сцени з таймкодами, субтитри й сценарій-хук під кадри. Автоматично для відео до 15 МБ.</p>
-      <p style="margin:0">💎 Люкс-стиль студії: чисте кінематографічне відео 9:16 без зайвого тексту, швидка нарізка в ритм музики.</p>
-      <p style="margin:0">🎵 Трендова пісня — чесно: монтуємо в її ритм, а саму пісню додаємо з офіційної бібліотеки Instagram при публікації.</p>
-    </div>
-  </details>
-  <a class="sticky-cta" href="#manage/service" data-goto="manage/service">🎁 Безкоштовний тест: аналіз + відео</a>
-  <style>
-  .sticky-cta{display:none}
-  body[data-page="home"] .sticky-cta{display:block;position:fixed;left:14px;right:74px;bottom:88px;z-index:40;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:15.5px;text-align:center;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  </style>
   <div class="home-steps">
-    <div class="home-step"><i>1</i><p>Обери папку і опиши задачу</p></div>
-    <div class="home-step"><i>2</i><p>Команда робить, статус тут</p></div>
-    <div class="home-step"><i>3</i><p>Отримай готовий результат</p></div>
+    <div class="home-step"><i>1</i><p>Завантаж 2–6 файлів або тему</p></div>
+    <div class="home-step"><i>2</i><p>Монтаж іде сам</p></div>
+    <div class="home-step"><i>3</i><p>Дивись і скачуй результат</p></div>
   </div>
+  <div class="self-links">
+    <a href="#manage/video" data-goto="manage/video" data-self-my="1">📨 Мої заявки</a>
+    <a href="#profile" data-goto="profile">💎 Тарифи</a>
+  </div>
+  <style>
+  .self-hero{margin-top:18px;padding:26px 20px 22px;border-radius:26px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(242,201,76,.20),rgba(20,16,8,.78) 55%);border:1.5px solid rgba(242,201,76,.5);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+  .self-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(242,201,76,.16);border:1px solid rgba(242,201,76,.5);color:#f6d365;font-size:11.5px;font-weight:900;letter-spacing:.08em}
+  .self-hero h1{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:38px;line-height:1.1;margin:14px 0 8px;color:#fff6dd}
+  .self-hero p{margin:0 auto;max-width:420px;font-size:15px;line-height:1.5;color:#e8dfca}
+  .self-cta{display:block;margin-top:20px;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:19px;line-height:1.25;text-decoration:none;box-shadow:0 14px 36px rgba(242,153,74,.4)}
+  .self-cta:active{transform:scale(.985)}
+  .self-note{margin-top:12px;font-size:13px;font-weight:700;color:#cfc3a5}
+  .self-links{display:flex;gap:10px;margin-top:16px}
+  .self-links a{flex:1;text-align:center;padding:15px 8px;border-radius:15px;border:1px solid rgba(242,201,76,.4);background:rgba(255,255,255,.05);color:#f6d365;font-weight:800;font-size:15px;text-decoration:none}
+  /* Business questionnaire stays hidden until the first video request. */
+  body:not(.has-first-video) [data-folder="business"]{display:none!important}
+  </style>
 </section>
 
 <section class="page" id="page-manage">
@@ -705,7 +597,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <button type="submit" id="service-submit-btn">📨 Надіслати заявку</button>
 </form>
 <p class="msg" data-msg="service"></p>
-<p class="note">Безкоштовно — 1 сервісна заявка, у Преміумі — 20 на місяць. Якщо акаунт приватний, відкрий його або надішли скріншоти статистики — інакше цифри не видно.</p>
+<p class="note">Безкоштовно — 1 сервісна заявка. Якщо акаунт приватний, відкрий його або надішли скріншоти статистики — інакше цифри не видно.</p>
 </div>
   </div>
   <div class="msec" id="sec-channel"><h2>📢 Канал</h2>
@@ -743,8 +635,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 <div class="msec" id="sec-content"><h2>🎬 Відео і монтаж</h2>
 <div class="inapp" id="inapp-video">
-<h3>🎬 Замовити монтаж — прямо в застосунку</h3>
-<p><b>Крок 1.</b> Прикріпи відео з телефона — або без файлу, тільки описом. <b>Крок 2.</b> Опиши задачу. <b>Крок 3.</b> Натисни «Надіслати на монтаж» — заявка і статус будуть тут, у застосунку.</p>
+<h3>🎬 Швидкий старт — 1 безкоштовний ролик</h3>
+<p>Крок 1: завантаж 2–6 відео або фото (можна до 30 файлів) — або без файлів, тільки короткою темою. Крок 2: натисни «Змонтувати ролик». Статус і результат — у «Мої заявки».</p>
 <style>
 #video-upload-form .attach-wrap{position:relative;display:block;width:100%;border-radius:16px;-webkit-tap-highlight-color:transparent}
 #video-upload-form .attach-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:18px;border:2px dashed rgba(242,201,76,.75);border-radius:16px;background:rgba(242,201,76,.10);color:#f6d365;font-size:18px;font-weight:800;text-align:center;pointer-events:none;transition:transform .12s ease,background .12s ease}
@@ -778,9 +670,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <div id="video-steps"><span id="vstep1" class="on">1 · 📎 Відео</span><span id="vstep2">2 · ✍️ Опис</span><span id="vstep3">3 · 🎬 Монтаж</span></div>
 <form id="video-upload-form" novalidate>
-<div class="attach-wrap" id="video-attach-wrap"><div class="attach-btn" aria-hidden="true">📎 Прикріпити відео і фото (до 30 файлів)</div><input id="video-file" name="video_file" type="file" multiple accept="video/*,image/*,.mp4,.mov,.m4v,.webm,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="📎 Прикріпити відео і фото (до 30 файлів)"></div>
+<div class="attach-wrap" id="video-attach-wrap"><div class="attach-btn" aria-hidden="true">📎 Завантажити 2–6 відео або фото</div><input id="video-file" name="video_file" type="file" multiple accept="video/*,image/*,.mp4,.mov,.m4v,.webm,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="📎 Завантажити 2–6 відео або фото"></div>
 <div id="video-attached"><b>✅ Файли прикріплено</b><div class="file-info" id="video-file-info"></div><div id="video-file-list"></div></div><style>#video-file-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}#video-file-list .vf{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;font-size:13px}#video-file-list .vf span{flex:1;word-break:break-all}#video-file-list .vf button{flex:0 0 auto;border:0;border-radius:8px;padding:6px 10px;background:rgba(255,90,90,.18);color:#ffb3b3;font-weight:800;cursor:pointer}</style>
-<textarea name="text" rows="3" placeholder="Опиши відео: про що ролик, для кого, якою мовою. Файл можна не прикріплювати"></textarea>
+<textarea name="text" rows="3" placeholder="Або коротка тема: наприклад, барбершоп у Бергені, ролик норвезькою…"></textarea>
 <select name="style" aria-label="Стиль монтажу">
 <option>Стиль: динамічний, з хуком у перші секунди</option>
 <option>Стиль: спокійний і чистий</option>
@@ -791,13 +683,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <label><input type="checkbox" name="voice"> Озвучка</label>
 <label><input type="checkbox" name="cover" checked> Обкладинка</label>
 </div>
-<button type="button" id="video-submit-btn">🎬 Передати на монтаж</button>
+<button type="button" id="video-submit-btn">🎬 Змонтувати ролик</button>
 <div id="upload-progress"><div class="bar"><div class="fill" id="upload-fill"></div></div><p class="file-info" id="upload-stage"></p></div>
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
-<p class="note">Без файлу теж можна: просто опиши відео словами — студія сама створить нові кадри за описом, наприклад ролик для барбершопа норвезькою мовою.</p>
-<p class="note">Автоматичний монтаж: відео завантажується прямо тут, Gemini аналізує кадри й мову, команда агентів монтує 9:16 із субтитрами Word Highlight V3 і озвучкою Aoede за вибором. Статус видно в «Мої заявки», готове відео скачуєш там же однією кнопкою. Бот тільки сповістить, що готово.</p>
+<p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі СТАРТ водяний знак прибирається і відкривається 10 роликів.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -1067,16 +958,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 
-  <h2 id="plans-anchor">💎 Тарифи <span class="hint">пакети для бізнесу</span></h2>
+  <h2 id="plans-anchor">💎 Тарифи <span class="hint">починай безкоштовно</span></h2>
   <div class="plans">
     <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
-      <ul><li>Аналіз твого акаунта</li><li>1 тестовий рілс + 3 сторіз</li><li>Контент-план на 7 днів</li><li>Без оплати і зобов'язань</li></ul></button>
-    <button type="button" class="plan" data-stars="start"><span class="price">🚀 $60 · 4700 ⭐</span><span class="name">СТАРТ / місяць</span>
-      <ul><li>60 відео/рілс на місяць — 2 щодня</li><li>Генерація 60 сторіз на місяць</li><li>Контент-план і аналітика щомісяця</li><li>Монтаж 1080p без водяного знака</li><li>Субтитри й озвучка Aoede</li><li>Монтаж 30 FPS</li></ul></button>
-    <button type="button" class="plan premium" data-stars="business"><span class="badge">🔥 Для росту</span><span class="price">💼 $150 · 11750 ⭐</span><span class="name">БІЗНЕС / місяць</span>
-      <ul><li>120 відео/рілс на місяць — 4 щодня</li><li>Генерація 120 сторіз на місяць</li><li>Контент-план на 30 днів</li><li>Публікація за розкладом</li><li>Аналіз конкурентів і щотижневий звіт</li><li>Монтаж 120 FPS + 4K</li></ul></button>
-    <button type="button" class="plan premium" data-stars="premium"><span class="badge">👑 Повний супровід</span><span class="price">💎 $300 · 23500 ⭐</span><span class="name">ПРЕМІУМ / місяць</span>
-      <ul><li>240 відео/рілс на місяць — 2 акаунти</li><li>Генерація 240 сторіз на місяць</li><li>Пріоритет без черги</li><li>Реклама і залучення клієнтів</li><li>Особистий супровід, 2 акаунти</li><li>Монтаж у 4K</li></ul></button>
+      <ul><li>1 ролик до 20 секунд</li><li>З водяним знаком</li><li>Без оплати і зобов'язань</li></ul></button>
+    <button type="button" class="plan hot" data-stars="start"><span class="badge">🔥 Найкращий старт</span><span class="price">🚀 $19 · 1500 ⭐</span><span class="name">СТАРТ · одноразово</span>
+      <ul><li>10 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
+    <button type="button" class="plan premium" data-stars="profi"><span class="badge">👑 Для щоденного контенту</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">ПРОФІ / місяць</span>
+      <ul><li>30 відео на місяць без водяного знака</li><li>1080×1920 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
   </div>
 
 
@@ -1098,7 +987,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Натисни пакет — обери оплату: 💳 PayPal / картка або ⭐ Stars. Revolut / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
+  <div class="note">Оплата ⭐ Telegram Stars — основна. PayPal / картка з'явиться у виборі оплати тільки коли сервер підтвердить суму саме цього тарифу; до того активація PayPal — вручну через підтримку після перевірки платежу.</div>
   <h2>📰 Канал з новинами</h2>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
@@ -1125,7 +1014,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="pay-choice-back" id="pay-choice-back" hidden>
     <div class="pay-choice" role="dialog" aria-label="Вибір оплати">
       <div class="pay-choice-title" id="pay-choice-title">Оплата тарифу</div>
-      <div class="pay-choice-sub">Обери спосіб оплати, 30 днів. Тариф активується тільки після підтвердження оплати.</div>
+      <div class="pay-choice-sub">Обери спосіб оплати. Тариф активується тільки після підтвердження оплати.</div>
       <button type="button" class="pay-choice-btn" id="pay-choice-paypal">💳 PayPal / картка</button>
       <button type="button" class="pay-choice-btn" id="pay-choice-stars">⭐ Telegram Stars</button>
       <button type="button" class="pay-choice-cancel" id="pay-choice-cancel">Скасувати</button>
@@ -1183,6 +1072,7 @@ function showPage(name, push){
     if (name === "home") tg.BackButton.hide(); else tg.BackButton.show();
   });
 }
+window.showPage=showPage;
 document.querySelectorAll("nav button").forEach(function(btn){
   btn.addEventListener("click", function(){
     showPage(btn.dataset.page, true); if(btn.dataset.page==="manage") closeFolder();
@@ -1583,7 +1473,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=32";
+ sc.src="i18n.js?v=33";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -1856,23 +1746,33 @@ else tick();
  // Amounts are server-side fixed (Stars invoice / PayPal checkout).
  (function(){
    var PLANS={
-     start:{name:"СТАРТ",usd:60,stars:4700},
-     business:{name:"БІЗНЕС",usd:150,stars:11750},
-     premium:{name:"ПРЕМІУМ",usd:300,stars:23500}
+     start:{name:"СТАРТ",usd:19,stars:1500},
+     profi:{name:"ПРОФІ",usd:49,stars:3850}
    };
-   var paypalEnabled=false, current=null;
+   var paypalPlans={}, current=null;
+   // PayPal is offered only when the server confirms this exact plan price
+   // (new $19/$49 links); old $60/$150/$300 links never open from here.
+   function paypalOk(plan){
+     var p=paypalPlans[plan];
+     return !!(PLANS[plan]&&p&&p.available!==false&&Number(p.amount)===PLANS[plan].usd);
+   }
    var back=document.getElementById("pay-choice-back");
    var check=document.getElementById("paypal-check");
    function pendingOrder(){try{return localStorage.getItem("odesit-paypal-order")||"";}catch(e){return "";}}
    function showCheck(){if(check&&pendingOrder())check.hidden=false;}
    call({action:"paypal_config"}).then(function(j){
-     paypalEnabled=!!(j&&j.paypal_enabled); showCheck();
+     paypalPlans=(j&&j.paypal_enabled&&j.plans)||{}; showCheck();
    }).catch(function(){});
    function payStars(plan){
      msg("plan","⭐ Відкриваю оплату Stars…");
      call({action:"invoice",plan:plan}).then(function(j){
+       if(!PLANS[plan]||Number(j.stars)!==PLANS[plan].stars){
+         msg("plan","⚠️ Сума Stars на сервері ще не оновлена (сервер: "+(j.stars||"?")+" ⭐, тариф: "+(PLANS[plan]?PLANS[plan].stars:"?")+" ⭐). Оплату не відкрив, щоб не списати зайве. Спробуй трохи пізніше або напиши в підтримку.");
+         return;
+       }
        if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
-         if(status==="paid"){msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
+         if(status==="paid"){try{localStorage.setItem("odesit-paid-plan",plan);}catch(e){}
+           msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
            call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: пакет "+plan}).then(function(){refreshMy();}).catch(function(){});
          }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
          else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
@@ -1884,6 +1784,11 @@ else tick();
      if(btn)btn.disabled=true;
      msg("plan","💳 Відкриваю оплату PayPal…");
      call({action:"paypal_checkout",plan:plan}).then(function(j){
+       var linkOk=typeof j.link==="string"&&/^https:\/\/(www\.)?paypal\.(com|me)\//.test(j.link);
+       if(!PLANS[plan]||Number(j.amount)!==PLANS[plan].usd||!linkOk){
+         msg("plan","💳 PayPal для цього тарифу ще не підтверджено сервером на суму $"+(PLANS[plan]?PLANS[plan].usd:"?")+". Оплати Stars або напиши в підтримку — активуємо вручну після перевірки платежу.");
+         return;
+       }
        if(j.mode==="api"&&j.order_id){
          try{localStorage.setItem("odesit-paypal-order",j.order_id);}catch(e){}
          showCheck();
@@ -1899,7 +1804,7 @@ else tick();
    document.querySelectorAll("[data-stars]").forEach(function(b){
      b.addEventListener("click",function(){
        var plan=b.getAttribute("data-stars");
-       if(!PLANS[plan]||!paypalEnabled||!back){payStars(plan);return;}
+       if(!PLANS[plan]||!paypalOk(plan)||!back){payStars(plan);return;}
        current=plan;
        document.getElementById("pay-choice-title").textContent=
          "Оплата тарифу "+PLANS[plan].name;
@@ -1929,7 +1834,7 @@ else tick();
      call({action:"paypal_capture",order_id:oid}).then(function(j){
        try{localStorage.removeItem("odesit-paypal-order");}catch(e){}
        check.hidden=true;
-       msg("plan",j.duplicate?"✅ Цю оплату вже зараховано, тариф активний.":"✅ Оплату PayPal отримано, тариф активовано на 30 днів!");
+       msg("plan",j.duplicate?"✅ Цю оплату вже зараховано, тариф активний.":"✅ Оплату PayPal отримано, тариф активовано!");
        if(typeof refreshMy==="function")refreshMy();
      }).catch(function(e){msg("plan","⚠️ "+e.message);})
      .then(function(){check.disabled=false;});
@@ -2027,9 +1932,10 @@ else tick();
  })();
  document.querySelectorAll("[data-free-plan]").forEach(function(b){
     b.addEventListener("click",function(){
-      try{localStorage.setItem("odesit-free-plan",JSON.stringify({plan:"Безкоштовно",videos:3,activated_at:new Date().toISOString()}));}catch(e){}
-      msg("plan","🎁 Тест активовано: аналіз акаунта + 1 відео + план на 7 днів. Заповни «Що потрібно зробити?» — і команда почне.");
-      call({action:"request",kind:"plan",text:"Активовано безкоштовний ТЕСТ: аналіз акаунта + 1 відео + план на 7 днів"}).then(function(){refreshMy();}).catch(function(){});
+       try{localStorage.setItem("odesit-free-plan",JSON.stringify({plan:"ТЕСТ",videos:1,activated_at:new Date().toISOString()}));}catch(e){}
+      msg("plan","🎁 Тест активовано: 1 ролик до 20 секунд з водяним знаком. Завантаж 2–6 файлів або напиши тему.");
+      call({action:"request",kind:"plan",text:"Активовано безкоштовний ТЕСТ: 1 ролик до 20 секунд з водяним знаком"}).then(function(){refreshMy();}).catch(function(){});
+      setTimeout(function(){if(window.showPage)window.showPage("manage/video",true);},700);
     });
   });
  var ST={new:"🆕 Нова",accepted:"🎬 У роботі",declined:"❌ Відхилена",done:"✅ Готово",cancelled:"🚫 Скасована"};
@@ -2089,6 +1995,14 @@ else tick();
    h+='<p class="st" data-order-status="'+esc(r.id)+'" style="text-align:center;font-weight:800"></p></div>';
    return h;
  }
+ function upsellHtml(r){
+   var paidLocal=false;
+   try{paidLocal=!!localStorage.getItem("odesit-paid-plan");}catch(e){}
+   var paidPlan=/premium|profi|business|studio/.test(String(r.plan||r.subscription_plan||""));
+   if(paidLocal||paidPlan||r.is_premium===true||r.watermark===false||
+      (r.pipeline&&r.pipeline.watermark===false))return "";
+   return '<button type="button" data-upsell-start="1" style="width:100%;margin-top:12px;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;line-height:1.3">✨ Прибрати водяний знак і відкрити 10 роликів за $19</button>';
+ }
  function reqLine(r,inbox){
    var btns="";
    if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+r.id+'" data-st="declined">Відхилити</button>';
@@ -2106,7 +2020,9 @@ else tick();
      if(r.result_available)pipe+='<button type="button" data-watch="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">▶️ Дивитися відео</button>'
       +'<button type="button" data-save-gallery="'+r.id+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Зберегти у «Фото» (галерею)</button>'
       +'<p class="st" style="text-align:center;margin:8px 0 0">Збереження: відкриється меню телефона — обери «Зберегти відео», і відео буде у «Фото» (галерея).</p>'
-      +'<div data-player="'+r.id+'"></div><p class="st" data-save-status="'+r.id+'" style="text-align:center;font-weight:800"></p>';
+      +'<div data-player="'+r.id+'"></div>'
+     +upsellHtml(r)
+     +'<p class="st" data-save-status="'+r.id+'" style="text-align:center;font-weight:800"></p>';
      if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
      if(r.pipeline.stage==="done"&&!r.result_available&&hasResult){
        resBlock='<button type="button" data-open-result="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">'+esc(resTxt().open_result)+'</button>'
@@ -2123,6 +2039,8 @@ else tick();
    if(silent&&box.querySelector("[data-result-body]:not([hidden])"))return;
    if(!silent||!box.querySelector("[data-watch]"))box.innerHTML='<p class="st">Оновлюю…</p>';
    call({action:"my"}).then(function(j){
+     if(j.mine&&j.mine.length){try{localStorage.setItem("odesit-first-video","1");}catch(e){}
+       document.body.classList.add("has-first-video");}
      var html="<h4>Мої заявки</h4>"+(j.mine.length?j.mine.map(function(r){return reqLine(r,false);}).join(""):'<p class="st">Ще немає.</p>');
      html+="<h4>Заявки мені</h4>"+(j.inbox.length?j.inbox.map(function(r){return reqLine(r,true);}).join(""):'<p class="st">Ще немає.</p>');
      box.innerHTML=html;
@@ -2180,7 +2098,16 @@ else tick();
          }).catch(function(e){btn.disabled=false;btn.textContent="▶️ Дивитися відео";alert(e.message);});
        });
      });
-     box.querySelectorAll("[data-save-gallery]").forEach(function(btn){
+     box.querySelectorAll("[data-upsell-start]").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(window.showPage)window.showPage("profile",true);
+       setTimeout(function(){
+         var planBtn=document.querySelector('[data-stars="start"]');
+         if(planBtn){planBtn.scrollIntoView({behavior:"smooth",block:"center"});planBtn.click();}
+       },400);
+     });
+   });
+   box.querySelectorAll("[data-save-gallery]").forEach(function(btn){
        btn.addEventListener("click",function(){
          var id=btn.getAttribute("data-save-gallery");
          var c=vidCache[id]=vidCache[id]||{};
@@ -2831,6 +2758,8 @@ function _gtmrClearHighlight(){
   if(_gtmrHighlightEl){_gtmrHighlightEl.style.outline="";_gtmrHighlightEl.style.boxShadow="";_gtmrHighlightEl=null;}
 }
 function goToMyRequests(html){
+ try{localStorage.setItem("odesit-first-video","1");}catch(e){}
+ try{document.body.classList.add("has-first-video");}catch(e){}
   if(_gtmrScrollTimer){clearTimeout(_gtmrScrollTimer);_gtmrScrollTimer=null;}
   if(_gtmrHighlightTimer){clearTimeout(_gtmrHighlightTimer);_gtmrHighlightTimer=null;}
   _gtmrRetryTimers.forEach(function(t){clearTimeout(t);});_gtmrRetryTimers=[];
@@ -3888,117 +3817,20 @@ var tries=0,timer=setInterval(function(){tries++;if(window.__ODESIT_BG__||tries>
 </script>
 
 <script>
-/* AI news strip: free HN Algolia API (no key, no AI-model spend).
-   Fresh fetch on every opening; query set rotates so headlines differ. */
+/* Self-service 2026-12-17: business questionnaire appears after first video. */
 (function(){
-"use strict";
-var row=document.getElementById("ai-news-row"); if(!row)return;
-var titleEl=document.getElementById("ai-news-title"),subEl=document.getElementById("ai-news-sub"),
-    noteEl=document.getElementById("ai-news-note"),tickEl=document.getElementById("ai-ticker"),
-    btn=document.getElementById("ai-news-refresh");
-var L={
- uk:["Новини ШІ","Свіже при кожному відкритті","Джерело: Hacker News • заголовки мовою оригіналу • натисни картку, щоб відкрити","Оновити новини","год тому","хв тому","дн тому","Свіжі новини ШІ в нашому каналі"],
- en:["AI News","Fresh on every opening","Source: Hacker News • headlines in the original language • tap a card to open","Refresh news","h ago","min ago","d ago","Fresh AI news in our channel"],
- ru:["Новости ИИ","Свежее при каждом открытии","Источник: Hacker News • заголовки на языке оригинала • нажми карточку, чтобы открыть","Обновить новости","ч назад","мин назад","дн назад","Свежие новости ИИ в нашем канале"],
- no:["AI-nyheter","Ferskt ved hver åpning","Kilde: Hacker News • overskrifter på originalspråket • trykk på et kort for å åpne","Oppdater nyheter","t siden","min siden","d siden","Ferske AI-nyheter i kanalen vår"],
- de:["KI-Nachrichten","Frisch bei jedem Öffnen","Quelle: Hacker News • Schlagzeilen in Originalsprache • Karte antippen zum Öffnen","Nachrichten aktualisieren","Std. her","Min. her","T. her","Frische KI-Nachrichten in unserem Kanal"],
- pl:["Wiadomości AI","Świeże przy każdym otwarciu","Źródło: Hacker News • nagłówki w oryginale • dotknij karty, aby otworzyć","Odśwież wiadomości","godz. temu","min temu","dni temu","Świeże wiadomości AI na naszym kanale"],
- es:["Noticias de IA","Fresco en cada apertura","Fuente: Hacker News • titulares en idioma original • toca una tarjeta para abrir","Actualizar noticias","h atrás","min atrás","d atrás","Noticias frescas de IA en nuestro canal"],
- it:["Notizie IA","Fresco a ogni apertura","Fonte: Hacker News • titoli in lingua originale • tocca una scheda per aprire","Aggiorna notizie","h fa","min fa","g fa","Notizie IA fresche nel nostro canale"],
- fr:["Actualités IA","Frais à chaque ouverture","Source : Hacker News • titres en langue originale • touchez une carte pour ouvrir","Actualiser","h","min","j","Actualités IA fraîches sur notre chaîne"],
- nl:["AI-nieuws","Vers bij elke opening","Bron: Hacker News • koppen in originele taal • tik op een kaart om te openen","Nieuws verversen","u geleden","min geleden","d geleden","Vers AI-nieuws op ons kanaal"],
- sv:["AI-nyheter","Färskt vid varje öppning","Källa: Hacker News • rubriker på originalspråk • tryck på ett kort för att öppna","Uppdatera nyheter","tim sedan","min sedan","d sedan","Färska AI-nyheter i vår kanal"],
- da:["AI-nyheder","Friskt ved hver åbning","Kilde: Hacker News • overskrifter på originalsprog • tryk på et kort for at åbne","Opdater nyheder","t siden","min siden","d siden","Friske AI-nyheder på vores kanal"],
- fi:["AI-uutiset","Tuoretta joka avauksella","Lähde: Hacker News • otsikot alkukielellä • napauta korttia avataksesi","Päivitä uutiset","t sitten","min sitten","pv sitten","Tuoreet AI-uutiset kanavallamme"],
- cs:["Novinky AI","Čerstvé při každém otevření","Zdroj: Hacker News • titulky v originále • klepni na kartu pro otevření","Obnovit novinky","h zpět","min zpět","d zpět","Čerstvé novinky AI na našem kanálu"],
- pt:["Notícias de IA","Fresco a cada abertura","Fonte: Hacker News • títulos no idioma original • toque num cartão para abrir","Atualizar notícias","h atrás","min atrás","d atrás","Notícias frescas de IA no nosso canal"]};
-function lang(){var l="uk";try{l=localStorage.getItem("odesit-lang")||document.documentElement.lang||"uk";}catch(e){}
-  l=String(l).slice(0,2); if(l==="nb")l="no"; return L[l]?l:"en";}
-function words(){return L[lang()];}
-function applyWords(){var w=words();titleEl.textContent=w[0];subEl.textContent=w[1];noteEl.textContent=w[2];btn.setAttribute("aria-label",w[3]);}
-var QUERIES=["artificial intelligence","OpenAI","Anthropic Claude","Google Gemini AI",
-             "ChatGPT","AI video generation","AI agents","Nvidia AI",
-             "AI model release","machine learning"];
-var batch=0; try{batch=(parseInt(localStorage.getItem("odesit-ai-news-batch")||"0",10)||0)+1;
-  localStorage.setItem("odesit-ai-news-batch",String(batch));}catch(e){}
-function icon(t){t=t.toLowerCase();
-  if(/video|image|photo|film|music|voice|audio/.test(t))return "🎬";
-  if(/agent|robot|autonom/.test(t))return "🤖";
-  if(/chip|gpu|nvidia|hardware|data ?center/.test(t))return "💾";
-  if(/money|billion|funding|market|stock|revenue|startup/.test(t))return "💰";
-  if(/law|court|regulat|ban|privacy|security|safety/.test(t))return "⚖️";
-  if(/code|coding|developer|programming|open.?source/.test(t))return "💻";
-  return "✨";}
-function ago(ts){var w=words(),d=Math.max(0,Math.floor(Date.now()/1000)-ts);
-  if(d<3600)return Math.max(1,Math.floor(d/60))+" "+w[5];
-  if(d<86400)return Math.floor(d/3600)+" "+w[4];
-  return Math.floor(d/86400)+" "+w[6];}
-function safeUrl(u){try{var x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x:null;}catch(e){return null;}}
-function openUrl(u){var tg=window.Telegram&&window.Telegram.WebApp;
-  if(tg&&tg.openLink){try{tg.openLink(u);return;}catch(e){}}
-  window.open(u,"_blank","noopener");}
-function render(items){
-  row.textContent="";
-  items.forEach(function(it){
-    var card=document.createElement("button");card.type="button";card.className="ai-card";
-    var ic=document.createElement("span");ic.className="ic";ic.textContent=icon(it.title);
-    var t=document.createElement("span");t.className="t";t.textContent=it.title;
-    var m=document.createElement("span");m.className="m";
-    var src=document.createElement("b");src.textContent=it.host;
-    var when=document.createElement("span");when.textContent=ago(it.ts);
-    var pts=document.createElement("span");pts.textContent="▲ "+it.points+"  💬 "+it.comments;
-    m.appendChild(src);m.appendChild(when);m.appendChild(pts);
-    card.appendChild(ic);card.appendChild(t);card.appendChild(m);
-    card.addEventListener("click",function(){openUrl(it.url);});
-    row.appendChild(card);
-  });
-  tickEl.textContent=items.map(function(i){return i.title;}).join("  •  ")+"  •  ";
-  row.scrollLeft=0;
-}
-function fallback(){
-  render([{title:words()[7]+" — ODESIT NEWS",url:"https://t.me/ODESITNEWS",host:"t.me",
-           ts:Math.floor(Date.now()/1000),points:0,comments:0}]);
-}
-function load(){
-  applyWords(); btn.classList.add("spin");
-  var since=Math.floor(Date.now()/1000)-7*86400, jobs=[];
-  for(var k=0;k<4;k++){
-    var q=QUERIES[(batch*2+k)%QUERIES.length];
-    var byDate=(k%2===1);
-    var url="https://hn.algolia.com/api/v1/"+(byDate?"search_by_date":"search")+
-      "?query="+encodeURIComponent(q)+"&tags=story&hitsPerPage=15"+
-      "&numericFilters="+encodeURIComponent("created_at_i>"+since+",points>2");
-    jobs.push(fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .catch(function(){return {hits:[]};}));
-  }
-  Promise.all(jobs).then(function(pages){
-    var seen={},items=[];
-    pages.forEach(function(pg){(pg.hits||[]).forEach(function(h){
-      if(!h||!h.title)return;
-      var u=safeUrl(h.url||("https://news.ycombinator.com/item?id="+h.objectID)); if(!u)return;
-      var key=h.title.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-      if(seen[key])return; seen[key]=1;
-      items.push({title:h.title,url:u.href,host:u.hostname.replace(/^www\./,""),
-        ts:h.created_at_i||0,points:h.points||0,comments:h.num_comments||0});
-    });});
-    items.sort(function(a,b){
-      var sa=a.points+Math.max(0,72-(Date.now()/1000-a.ts)/3600);
-      var sb=b.points+Math.max(0,72-(Date.now()/1000-b.ts)/3600);
-      return sb-sa;});
-    items=items.slice(0,15);
-    if(items.length){render(items);
-      try{localStorage.setItem("odesit-ai-news-cache",JSON.stringify(items));}catch(e){}
-    }else{
-      try{var c=JSON.parse(localStorage.getItem("odesit-ai-news-cache")||"[]");
-        if(c.length)render(c);else fallback();}catch(e){fallback();}
-    }
-  }).catch(function(){fallback();}).then(function(){btn.classList.remove("spin");});
-}
-btn.addEventListener("click",function(){batch++;load();});
-var sel=document.getElementById("lang-select");
-if(sel)sel.addEventListener("change",function(){setTimeout(load,60);});
-load();
-setInterval(function(){if(!document.hidden)load();},10*60*1000);
+ try{
+   if(localStorage.getItem("odesit-first-video")||localStorage.getItem("odesit-paid-plan"))
+     document.body.classList.add("has-first-video");
+ }catch(e){}
+ var my=document.querySelector("[data-self-my]");
+ if(my)my.addEventListener("click",function(){
+   setTimeout(function(){
+     var el=document.getElementById("inapp-my");
+     if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+     var rb=document.querySelector("[data-my-refresh]"); if(rb)rb.click();
+   },350);
+ });
 })();
 </script>
 </body>
