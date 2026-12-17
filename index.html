@@ -121,6 +121,13 @@ border:1px solid rgba(212,175,55,.20);border-radius:15px;padding:12px 4px}
 .bars .col i{display:block;width:100%;max-width:64px;border-radius:11px 11px 5px 5px}
 .bars .col b{font-size:13px}.bars .col span{font-size:11px;color:#b8ad96;font-weight:700}
 .plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px}
+.paypal-box{margin-top:16px;border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:16px;background:rgba(212,175,55,.05)}
+.paypal-title{font-weight:800;font-size:16px;color:#fff;margin-bottom:12px}
+.paypal-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.paypal-btn{font:inherit;cursor:pointer;border-radius:14px;padding:13px 6px;border:1px solid rgba(212,175,55,.55);background:linear-gradient(180deg,#1c1a14,#141418);color:#f4d77d;font-weight:800;font-size:13px}
+.paypal-btn:active{transform:scale(.97)}
+.paypal-btn:disabled{opacity:.55}
+#paypal-check{font:inherit;cursor:pointer;width:100%;margin-top:12px;border-radius:14px;padding:13px;border:0;background:linear-gradient(90deg,#c9972f,#f4d77d);color:#2a1c05;font-weight:800;font-size:14px}
 .plan{position:relative;display:block;text-decoration:none;color:#fff;background:rgba(255,215,130,.045);border:1px solid rgba(212,175,55,.20);border-radius:22px;padding:19px;text-align:left;transition:transform .15s,border-color .15s}
 .plan.hot{background:linear-gradient(160deg,rgba(212,175,55,.38),rgba(146,104,20,.30));border-color:rgba(232,199,102,.65);box-shadow:0 12px 36px rgba(212,175,55,.38)}
 .plan.premium{background:linear-gradient(160deg,rgba(212,175,55,.26),rgba(146,104,20,.26));border-color:rgba(212,175,55,.55)}
@@ -1021,8 +1028,20 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   </div>
 
 
+  <!-- PayPal (2026-12-17): hidden until Worker reports paypal_enabled. -->
+  <div class="paypal-box" id="paypal-box" hidden>
+    <div class="paypal-title">💳 PayPal / картка</div>
+    <div class="paypal-row">
+      <button type="button" class="paypal-btn" data-paypal="start">СТАРТ · $60</button>
+      <button type="button" class="paypal-btn" data-paypal="business">БІЗНЕС · $150</button>
+      <button type="button" class="paypal-btn" data-paypal="premium">ПРЕМІУМ · $300</button>
+    </div>
+    <button type="button" id="paypal-check" hidden>✅ Я оплатив PayPal — перевірити</button>
+    <div class="note">Оплата на сторінці PayPal, 30 днів. Тариф активується тільки після підтвердження оплати.</div>
+  </div>
+
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / PayPal / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
+  <div class="note">Натисни пакет — оплата ⭐ Stars відкриється одразу тут, у застосунку, одним кліком. Revolut / Monobank — напиши в підтримку, золотий кружечок праворуч. Почни з безкоштовного тесту ✅ Пакети БІЗНЕС і ПРЕМІУМ: напиши в підтримку — менеджер допоможе підібрати і запустити.</div>
   <h2>📰 Канал з новинами</h2>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
@@ -1781,6 +1800,49 @@ else tick();
     });
   });
  
+ // PayPal buttons (2026-12-17): shown only when the Worker says enabled.
+ (function(){
+   var box=document.getElementById("paypal-box");
+   var check=document.getElementById("paypal-check");
+   if(!box)return;
+   function pendingOrder(){try{return localStorage.getItem("odesit-paypal-order")||"";}catch(e){return "";}}
+   function showCheck(){if(check&&pendingOrder())check.hidden=false;}
+   call({action:"paypal_config"}).then(function(j){
+     if(j&&j.paypal_enabled){box.hidden=false;showCheck();}
+   }).catch(function(){});
+   document.querySelectorAll("[data-paypal]").forEach(function(b){
+     b.addEventListener("click",function(){
+       var plan=b.getAttribute("data-paypal");
+       b.disabled=true;
+       msg("plan","💳 Відкриваю оплату PayPal…");
+       call({action:"paypal_checkout",plan:plan}).then(function(j){
+         if(j.mode==="api"&&j.order_id){
+           try{localStorage.setItem("odesit-paypal-order",j.order_id);}catch(e){}
+           showCheck();
+           msg("plan","💳 Оплати на сторінці PayPal, потім повернися сюди і натисни «Я оплатив PayPal — перевірити».");
+         }else{
+           msg("plan","💳 Оплати на сторінці PayPal. Після оплати напиши в підтримку свій Telegram — активуємо тариф після перевірки платежу.");
+         }
+         if(tg&&tg.openLink)tg.openLink(j.link);else window.open(j.link,"_blank");
+       }).catch(function(e){msg("plan","⚠️ "+e.message);})
+       .then(function(){b.disabled=false;});
+     });
+   });
+   if(check)check.addEventListener("click",function(){
+     var oid=pendingOrder();
+     if(!oid){check.hidden=true;return;}
+     check.disabled=true;
+     msg("plan","💳 Перевіряю оплату PayPal…");
+     call({action:"paypal_capture",order_id:oid}).then(function(j){
+       try{localStorage.removeItem("odesit-paypal-order");}catch(e){}
+       check.hidden=true;
+       msg("plan",j.duplicate?"✅ Цю оплату вже зараховано, тариф активний.":"✅ Оплату PayPal отримано, тариф активовано на 30 днів!");
+       if(typeof refreshMy==="function")refreshMy();
+     }).catch(function(e){msg("plan","⚠️ "+e.message);})
+     .then(function(){check.disabled=false;});
+   });
+ })();
+
  // Business profile: saved on device, prefills the service form account/niche.
  (function(){
    var KEY="odesit-business-profile";
