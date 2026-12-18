@@ -131,7 +131,7 @@ border:1px solid rgba(212,175,55,.20);border-radius:15px;padding:12px 4px}
 .owner-recent b{color:#f4d77d}
 .pay-choice-back{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
 .pay-choice-back[hidden]{display:none}
-body.pay-open nav,body.pay-open .support-fab,body.pay-open .support-panel,body.pay-open .ny-tree{visibility:hidden!important;pointer-events:none!important}
+body.pay-open nav,body.pay-open .support-fab,body.pay-open .support-panel,body.pay-open .spruce-branch{visibility:hidden!important;pointer-events:none!important}
 .pay-choice{width:100%;max-width:480px;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:linear-gradient(180deg,#1c1a14,#121216);border:1px solid rgba(212,175,55,.45);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
 .pay-choice-title{font-weight:800;font-size:17px;color:#fff;margin-bottom:4px}
 .pay-choice-sub{font-size:13px;color:#cbbd93;margin-bottom:14px}
@@ -414,12 +414,10 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 .wrap{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#ny-garland{animation:none}}
 /* New Year decor: small trees in corners + Santa hat on logo (delicate, non-interactive) */
-.ny-tree{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));width:40px;height:56px;z-index:9;pointer-events:none;opacity:.92;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
-.ny-tree.left{left:3px}.ny-tree.right{right:3px;transform:scaleX(-1)}
 #page-home .home-logo{position:relative;overflow:visible}
 .ny-hat{position:absolute;top:-15px;right:-11px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(16deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
-@media(max-width:380px){.ny-tree{width:34px;height:48px;bottom:calc(80px + env(safe-area-inset-bottom))}.ny-hat{width:26px;top:-13px;right:-9px}}
-@media(prefers-reduced-motion:reduce){.ny-tree,.ny-hat{animation:none}}
+@media(max-width:380px){.ny-hat{width:26px;top:-13px;right:-9px}}
+@media(prefers-reduced-motion:reduce){}
 </style>
 <style>
 /* Page backgrounds: different photo per page, user can pin one. Snow/garland stay above. */
@@ -449,8 +447,6 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   .owner-grid{grid-template-columns:repeat(4,1fr)}
   .support-fab{right:max(16px,calc(50% - 294px))}
   .support-panel{right:max(16px,calc(50% - 294px))}
-  .ny-tree.left{left:max(3px,calc(50% - 307px))}
-  .ny-tree.right{right:max(3px,calc(50% - 307px))}
   nav{max-width:520px}
   .pay-choice-back{align-items:center;padding:24px}
   .pay-choice{max-width:520px;border-radius:24px}
@@ -464,8 +460,6 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
   .fn-grid{grid-template-columns:1fr 1fr}
   .support-fab{right:max(16px,calc(50% - 514px))}
   .support-panel{right:max(16px,calc(50% - 514px))}
-  .ny-tree.left{left:max(3px,calc(50% - 527px))}
-  .ny-tree.right{right:max(3px,calc(50% - 527px))}
   nav{max-width:600px}
   nav button{font-size:12px;min-height:56px}
 }
@@ -552,17 +546,32 @@ nav button.on{background:linear-gradient(135deg,#E5C158,#B88A28);color:#1d1402}
  nav{max-width:600px}
  .support-fab{right:max(16px,calc(50% - 404px))}
  .support-panel{right:max(16px,calc(50% - 404px))}
- .ny-tree.left{left:max(3px,calc(50% - 417px))}
- .ny-tree.right{right:max(3px,calc(50% - 417px))}
  .pay-choice{max-width:520px}
 }
 @media (max-width:768px){
  .plans{grid-template-columns:1fr}
 }
 </style>
+
+<style id="spruce-branches">
+/* Realistic spruce branch, mirrored top corners (Петро 2026-12-18) */
+.spruce-branch{position:absolute;top:0;width:122px;height:auto;z-index:1;pointer-events:none;mix-blend-mode:lighten;opacity:.96;transform-origin:top center;animation:spruceSway 4.6s ease-in-out infinite alternate;will-change:transform,filter}
+.spruce-branch.right{right:-14px}
+.spruce-branch.left{left:-14px;transform:scaleX(-1);animation-name:spruceSwayLeft;animation-duration:5.2s}
+@keyframes spruceSway{from{transform:rotate(-1.1deg);filter:brightness(.94)}to{transform:rotate(1.1deg);filter:brightness(1.10)}}
+@keyframes spruceSwayLeft{from{transform:scaleX(-1) rotate(-1.1deg);filter:brightness(1.08)}to{transform:scaleX(-1) rotate(1.1deg);filter:brightness(.95)}}
+@media(min-width:769px){
+ .spruce-branch{width:205px}
+ .spruce-branch.right{right:max(-10px,calc(50% - 440px))}
+ .spruce-branch.left{left:max(-10px,calc(50% - 440px))}
+}
+@media(max-width:380px){.spruce-branch{width:112px}}
+@media(prefers-reduced-motion:reduce){.spruce-branch{animation:none}}
+</style>
 </head>
 <body>
-<div id="bg-photo" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div><div class="bg-shade"></div></div><div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div><svg class="ny-tree left" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg><svg class="ny-tree right" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg>
+<img class="spruce-branch left" src="assets/spruce_branch.png" alt="" aria-hidden="true"><img class="spruce-branch right" src="assets/spruce_branch.png" alt="" aria-hidden="true"><script src="spruce-branch.js?v=1"></script>
+<div id="bg-photo" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div><div class="bg-shade"></div></div><div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div>
 <div class="wrap">
 
 <section class="page active" id="page-home">
