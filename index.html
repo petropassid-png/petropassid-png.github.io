@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі СТАРТ $19 за 10 роликів без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#060607">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
 <title>Odesit AI Studio — монтаж відео командою AI-агентів</title>
@@ -480,12 +480,103 @@ animation:nyTwinkle 2.6s ease-in-out infinite alternate}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:2px solid #d4af37;outline-offset:2px}
 </style>
+
+<style id="obsidian-brushed-gold">
+/* ===== Obsidian & Brushed Gold Luxury (Петро, 2026-12-18) =====
+   Тільки візуал: логіка, оплата, чекбокс субтитрів і самообслуговування без змін. */
+html{background:#060607}
+body{background-color:#060607;color:#f7f1e3;
+ background-image:
+  radial-gradient(circle at 50% -10%, rgba(212,175,55,.16), transparent 60%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px),
+  repeating-linear-gradient(0deg, rgba(212,175,55,.012) 0 1px, transparent 1px 4px);
+ background-attachment:fixed}
+#bg-photo{background:#060607}
+#bg-photo .bg-layer.on{opacity:.16}
+#bg-photo .bg-shade{background:linear-gradient(180deg,rgba(6,6,7,.72),rgba(6,6,7,.86) 40%,rgba(6,6,7,.96))}
+#ny-garland{opacity:.35}
+.wrap{max-width:460px;margin:0 auto}
+
+/* Шапка з фірмовим логотипом по центру */
+.lux-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px 0 14px}
+.lux-brand .lux-emblem{width:74px;height:74px;filter:drop-shadow(0 8px 22px rgba(212,175,55,.35))}
+.lux-brand .lux-name{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:34px;font-weight:700;letter-spacing:.14em;line-height:1.05;margin-top:8px;
+ background:linear-gradient(180deg,#ffffff 42%,#E5C158 58%,#B88A28 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+.lux-brand .lux-sub{font-size:12px;font-weight:600;letter-spacing:.52em;text-indent:.52em;color:#ffffff;margin-top:5px}
+.lux-brand .lux-line{width:120px;height:1px;margin-top:12px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.85),transparent)}
+#page-home .home-top{justify-content:flex-end}
+#page-home .home-logo,#page-home .home-brand{display:none}
+
+/* Головна золота капсула + оплата СТАРТ */
+.self-cta,#video-submit-btn,#service-submit-btn,.pay-choice-btn#pay-choice-stars,#paypal-check{
+ background:linear-gradient(135deg,#E5C158 0%,#B88A28 100%)!important;color:#1d1402!important;
+ border:0!important;border-radius:999px!important;font-weight:900;
+ box-shadow:0 12px 34px rgba(212,175,55,.38),inset 0 1px 0 rgba(255,255,255,.55)!important}
+.self-cta{padding:20px 18px}
+.self-cta:active,#video-submit-btn:active{transform:scale(.985)}
+.plan.hot{border:1px solid rgba(229,193,88,.75)!important;
+ box-shadow:0 16px 42px rgba(212,175,55,.30),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.plan.hot .price{background:linear-gradient(135deg,#E5C158,#B88A28);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E5C158}
+.plan.hot .badge{background:linear-gradient(135deg,#E5C158,#B88A28);color:#1d1402;border-radius:999px;
+ box-shadow:0 8px 22px rgba(212,175,55,.45)}
+
+/* Smoked glassmorphism + gold rim: тарифи, завантаження, картки */
+.plan,.inapp,.panel,.info,.self-hero,#page-home .home-card,#page-home .home-step,.foldercard,.bizcard,.biz-card,.owner-box,.pay-choice,.support-panel,.honest,.statcard,.fn-card{
+ background:rgba(18,18,22,.72)!important;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ border:1px solid rgba(212,175,55,.25)!important;
+ box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.self-hero{border-radius:26px}
+#inapp-video{border-radius:22px}
+#video-upload-form .attach-btn{background:rgba(212,175,55,.07);border:1.5px dashed rgba(212,175,55,.55);color:#E5C158;border-radius:18px}
+#video-upload-form .opts label{border:1px solid rgba(212,175,55,.30);background:rgba(18,18,22,.6)}
+#video-upload-form select,#video-upload-form textarea,#video-upload-form input[type=text]{background:rgba(6,6,7,.55);border:1px solid rgba(212,175,55,.28)}
+.plans{grid-template-columns:1fr}
+nav{background:rgba(10,10,12,.82);border:1px solid rgba(212,175,55,.28);
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+nav button.on{background:linear-gradient(135deg,#E5C158,#B88A28);color:#1d1402}
+
+/* Desktop / Telegram Web: широкий екран */
+@media (min-width:769px){
+ .wrap{max-width:840px;margin:0 auto;padding-left:28px;padding-right:28px}
+ .plans{grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+ .plan{height:100%}
+ .plan .price{font-size:25px}
+ .plan .name{display:block;margin:4px 0 0}
+ .lux-brand .lux-emblem{width:88px;height:88px}
+ .lux-brand .lux-name{font-size:40px}
+ .self-hero{padding:32px 36px 28px}
+ .self-cta{max-width:560px;margin-left:auto;margin-right:auto}
+ #page-home .home-grid{grid-template-columns:repeat(3,1fr)!important}
+ .foldergrid{grid-template-columns:repeat(3,1fr)}
+ nav{max-width:600px}
+ .support-fab{right:max(16px,calc(50% - 404px))}
+ .support-panel{right:max(16px,calc(50% - 404px))}
+ .ny-tree.left{left:max(3px,calc(50% - 417px))}
+ .ny-tree.right{right:max(3px,calc(50% - 417px))}
+ .pay-choice{max-width:520px}
+}
+@media (max-width:768px){
+ .plans{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <div id="bg-photo" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div><div class="bg-shade"></div></div><div id="ny-bg" aria-hidden="true"><div id="ny-garland"></div><canvas id="ny-snow"></canvas></div><svg class="ny-tree left" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg><svg class="ny-tree right" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#f4d77d"/><path d="M20 6 31 22H9z" fill="#1f7a4d"/><path d="M20 15 34 34H6z" fill="#17633e"/><path d="M20 25 36 46H4z" fill="#0f5233"/><rect x="17" y="46" width="6" height="7" rx="1" fill="#7a4a21"/><circle cx="15" cy="24" r="2" fill="#e63946"/><circle cx="25" cy="30" r="2" fill="#f4d77d"/><circle cx="16" cy="38" r="2" fill="#f4d77d"/><circle cx="26" cy="42" r="2" fill="#e63946"/><circle cx="20" cy="18" r="1.7" fill="#fff3c4"/></svg>
 <div class="wrap">
 
 <section class="page active" id="page-home">
+  <div class="lux-brand" aria-label="ODESIT AI STUDIO">
+    <svg class="lux-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="60" cy="60" r="44" stroke="#ffffff" stroke-width="2.6"/>
+      <ellipse cx="60" cy="60" rx="27" ry="44" stroke="#ffffff" stroke-width="2.6"/>
+      <path d="M34 44 L74 24 L96 42 M24 76 L62 98 L88 82" stroke="#D4AF37" stroke-width="2.6" stroke-linejoin="round"/>
+    </svg>
+    <div class="lux-name">ODESIT</div>
+    <div class="lux-sub">AI STUDIO</div>
+    <div class="lux-line" aria-hidden="true"></div>
+  </div>
   <div class="home-top">
     <div class="home-logo" aria-hidden="true"><svg class="ny-hat" viewBox="0 0 32 26" aria-hidden="true"><path d="M5 20C7 10 14 4 24 3c3 0 5 2 4 5-1 4-6 6-10 8l-9 4z" fill="#d62828"/><rect x="3" y="18" width="20" height="6" rx="3" fill="#fff8ec"/><circle cx="27" cy="6" r="4" fill="#fff8ec"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#241a02" stroke-width="2"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9 5 4.5h15L21.5 9M8 4.8 10.5 9M13 4.8 15.5 9"/></svg></div>
     <div class="home-brand"><b>Odesit AI Studio</b><span>Монтаж роликів без анкети</span></div>
@@ -1029,8 +1120,8 @@ function safe(fn){ try{ fn(); }catch(e){} }
 if (tg) {
   safe(function(){ tg.ready(); });
   safe(function(){ tg.expand(); });
-  safe(function(){ tg.setHeaderColor("#0A0A0C"); });
-  safe(function(){ tg.setBackgroundColor("#0A0A0C"); });
+  safe(function(){ tg.setHeaderColor("#060607"); });
+  safe(function(){ tg.setBackgroundColor("#060607"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","ai","profile"];
@@ -1052,7 +1143,7 @@ function showPage(name, push){
   document.body.dataset.page = name;
   if (window.__odesitBgPage) window.__odesitBgPage(name, sec);
   if (name === "manage" && sec) document.body.dataset.section = sec; else delete document.body.dataset.section;
-  safe(function(){ if(tg){ var c = (name==="manage" && sec==="teachers") ? "#0e2a23" : "#0A0A0C"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
+  safe(function(){ if(tg){ var c = "#060607"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
   document.querySelectorAll(".secchips button").forEach(function(b){ b.classList.toggle("on", b.dataset.sec === sec); });
   document.querySelectorAll("nav button").forEach(function(b){
     var on = b.dataset.page === name;
