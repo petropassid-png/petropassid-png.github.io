@@ -1070,7 +1070,8 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <button type="button" id="liveBtn" aria-label="Жива розмова з Dictator">🎧</button>
     <button type="submit" aria-label="Надіслати">➤</button>
   </form>
-  <p class="dnote">🎧 Жива розмова починається сама: відкрий Dictator і говори голосом, до 2,5 хвилини.</p>
+  <p class="dnote" id="dictator-mic-ready" aria-live="polite">⏳ Мікрофон прокидається…</p>
+  <p class="dnote">🎧 Відкрий Dictator, дочекайся «🟢 Готовий слухати» і натисни кнопку початку. Останні 0,7 секунди до натискання тримаються тільки в пам’яті, щоб перше слово не обрізалося.</p>
   <p class="msg" data-ai-status aria-live="polite"></p>
   <p class="dnote">1 повідомлення = 1 з ліміту тарифу (Безкоштовно 200 / Преміум 2.000). Чернетку перевір і надсилай сам. Значок: Telegram Dictator (MIT).</p>
   <span id="dictator-status" hidden></span>
@@ -3344,6 +3345,7 @@ var ws=null,stream=null,ctx=null,proc=null,srcNode=null,stopTimer=null;
 var playCtx=null,nextPlay=0,sources=[];
 var playGain=null,playGainOut=null,playStarted=false;
 var muteGain=null,micBuf=[],micBufLen=0,MIC_BUF_MAX=64000,liveReady=false;
+var preRoll=[],preRollLen=0,PRE_ROLL_MAX=11200,micPrewarmed=false,micWarming=false; /* 0.7s at 16kHz, memory only */
 var liveBusy=false,liveGen=0;
 var inBubble=null,outBubble=null,inText="",outText="";
 var sessionId=null,fullIn="",fullOut="",taskNotified=false;
@@ -3386,7 +3388,7 @@ function orbCss(){
   "#dvo .dvo-mute[aria-pressed=true]{background:rgba(255,255,255,.92);color:#111}",
   "#dvo .dvo-end{width:76px;height:76px;font-size:30px;background:#E0383E;box-shadow:0 6px 24px rgba(224,56,62,.45)}",
   "#dvo .dvo-retry{height:64px;padding:0 22px;border-radius:32px;font-size:16px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(196,168,255,.65);display:none}",
-  "#dvo[data-state=error] .dvo-retry{display:flex}",
+  "#dvo[data-state=error] .dvo-retry,#dvo[data-state=ready] .dvo-retry{display:flex}",
   "#dvo[data-state=error] .dvo-mute{display:none}",
   "#dvo[data-state=error] .dvo-ball{filter:saturate(.45) brightness(.75);animation:dvoBreath 5s ease-in-out infinite}",
   "#dvo[data-state=error] .dvo-cap{color:#FFD7D7}",
@@ -3447,7 +3449,7 @@ function orbSetState(s){
   if(orb.state===s)return;
   orb.state=s;orb.el.setAttribute("data-state",s);
   var t=TXT[lang()];
-  var map={connecting:t.orbConnecting,listening:t.orbListening,speaking:t.orbSpeaking,muted:t.orbMuted,error:t.orbError};
+  var map={connecting:t.orbConnecting,ready:"🟢 Готовий слухати",listening:t.orbListening,speaking:t.orbSpeaking,muted:t.orbMuted,error:t.orbError};
   if(orb.label)orb.label.textContent=map[s]||"";
   if(s==="connecting"||s==="error"){orbStopLoop();if(orb.ball)orb.ball.style.transform="";if(orb.halo){orb.halo.style.transform="";orb.halo.style.opacity="";}}
   else orbStartLoop();
@@ -3677,9 +3679,58 @@ function stopPlayback(){
  list.forEach(function(n){try{n.stop();}catch(e){}});
  if(playGain&&playCtx){try{playGain.gain.setValueAtTime(0,playCtx.currentTime);}catch(e3){}}
 }
+
+function setMicReady(text){var el=document.getElementById("dictator-mic-ready");if(el)el.textContent=text;}
+function pushPreRoll(pcm){
+ preRoll.push(pcm);preRollLen+=pcm.length;
+ while(preRollLen>PRE_ROLL_MAX&&preRoll.length){
+  var excess=preRollLen-PRE_ROLL_MAX,first=preRoll[0];
+  if(first.length<=excess){preRollLen-=first.length;preRoll.shift();}
+  else{preRoll[0]=first.slice(excess);preRollLen-=excess;}
+ }
+}
+function attachMicProcessor(){
+ if(!ctx)ctx=newAC();
+ if(ctx.state==="suspended")ctx.resume();
+ if(srcNode&&proc)return;
+ srcNode=ctx.createMediaStreamSource(stream);
+ proc=ctx.createScriptProcessor(4096,1,1);
+ muteGain=ctx.createGain();muteGain.gain.value=0;
+ proc.onaudioprocess=function(e){
+  if(!ctx||!stream)return;
+  var pcm=downsample(e.inputBuffer.getChannelData(0),ctx.sampleRate);
+  if(micPrewarmed&&!liveBusy)pushPreRoll(pcm); /* memory only, never sent before the button */
+  else if(liveReady&&ws&&ws.readyState===1)sendMicPcm(pcm);
+  else bufferMicPcm(pcm);
+ };
+ srcNode.connect(proc);proc.connect(muteGain);muteGain.connect(ctx.destination);
+}
+function prewarmMic(){
+ if(ws||liveBusy||micPrewarmed||micWarming)return;
+ var t=TXT[lang()];
+ try{orbOpen();}catch(e){}
+ setMicReady("⏳ Мікрофон прокидається…");
+ try{orb.state="";orbSetState("connecting");if(orb.label)orb.label.textContent="⏳ Мікрофон прокидається…";orbCaption("Дозволь мікрофон, якщо Telegram запитає. Запис не почнеться без кнопки.","ai");}catch(e1){}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setMicReady("🔴 Мікрофон недоступний");cleanup(t.nomic,true);return;}
+ micWarming=true;
+ try{ctx=newAC();if(ctx.state==="suspended")ctx.resume();}catch(e0){ctx=null;}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}})
+ .then(function(st){
+  micWarming=false;
+  if(!orb.el){st.getTracks().forEach(function(x){x.stop();});return;}
+  stream=st;preRoll=[];preRollLen=0;micPrewarmed=true;
+  attachMicProcessor();
+  setMicReady("🟢 Готовий слухати");
+  try{orb.state="";orbSetState("ready");if(orb.retryBtn)orb.retryBtn.textContent="▶ Почати розмову";orbCaption("Натисни «Почати розмову». Перше слово збереже буфер 0,7 секунди.","ai");}catch(e2){}
+ })
+ .catch(function(e){
+  micWarming=false;micPrewarmed=false;setMicReady("🔴 Мікрофон недоступний");
+  cleanup(t.nomic,true);
+ });
+}
 function cleanup(msg,keepOrb){
  liveGen++;
- liveBusy=false;liveReady=false;micBuf=[];micBufLen=0;
+ liveBusy=false;liveReady=false;micBuf=[];micBufLen=0;preRoll=[];preRollLen=0;micPrewarmed=false;micWarming=false;setMicReady("⏳ Мікрофон прокидається…");
  if(stopTimer){clearTimeout(stopTimer);stopTimer=null;}
  if(proc){try{proc.onaudioprocess=null;proc.disconnect();}catch(e){}proc=null;}
  if(srcNode){try{srcNode.disconnect();}catch(e){}srcNode=null;}
@@ -3698,39 +3749,27 @@ function cleanup(msg,keepOrb){
  if(msg)status(msg);
 }
 function start(){
- if(liveBusy||ws||stream)return;
+ if(liveBusy||ws)return;
  var l=lang(),t=TXT[l];
  try{orbOpen();}catch(e){}
  if(!tg||!tg.initData){cleanup(t.fail+"Telegram",true);return;}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){cleanup(t.nomic,true);return;}
  liveBusy=true;
  var gen=++liveGen;
- liveReady=false;micBuf=[];micBufLen=0;nextPlay=0;playStarted=false;
+ liveReady=false;micBuf=preRoll;micBufLen=preRollLen;preRoll=[];preRollLen=0;nextPlay=0;playStarted=false; /* pre-roll becomes the head of the recording */
  try{ctx=newAC();if(ctx.state==="suspended")ctx.resume();}catch(e0){ctx=null;}
  try{ensurePlayCtx();}catch(e01){}
  btn.disabled=true;status(t.connect);
  warmPlayCtx();
  sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});fullIn="";fullOut="";taskNotified=false;
  var aborted=function(){return gen!==liveGen||!orb.el;};
- var gum=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+ var gum=(micPrewarmed&&stream)?Promise.resolve(stream):navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}})
  .then(function(st){
   if(gen!==liveGen){st.getTracks().forEach(function(x){x.stop();});throw new Error("__aborted");}
-  stream=st;
+  stream=st;micPrewarmed=true;
   if(!orb.el)throw new Error("__aborted");
-  try{
-   if(!ctx)ctx=newAC();
-   if(ctx.state==="suspended")ctx.resume();
-   srcNode=ctx.createMediaStreamSource(stream);
-   proc=ctx.createScriptProcessor(4096,1,1);
-   muteGain=ctx.createGain();muteGain.gain.value=0;
-   proc.onaudioprocess=function(e){
-    if(gen!==liveGen||!ctx)return;
-    var pcm=downsample(e.inputBuffer.getChannelData(0),ctx.sampleRate);
-    if(liveReady&&ws&&ws.readyState===1)sendMicPcm(pcm);
-    else bufferMicPcm(pcm);
-   };
-   srcNode.connect(proc);proc.connect(muteGain);muteGain.connect(ctx.destination);
-  }catch(e5){}
+  try{attachMicProcessor();}catch(e5){}
+  setMicReady("🟢 Готовий слухати");
   return st;
  });
  var tok=fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
@@ -3796,13 +3835,13 @@ function start(){
  });
 }
 btn.addEventListener("click",function(){
- if(ws||stream||liveBusy)cleanup(TXT[lang()].done);
+ if(ws||liveBusy)cleanup(TXT[lang()].done);
  else start();
 });
 /* No Dictator screen: showPage("ai") routes here and opens orb immediately. */
 window.__odesitDictatorStart=function(){
- if(ws||stream||liveBusy||orb.el)return;
- start();
+ if(ws||liveBusy)return;
+ prewarmMic(); /* tab open only warms the mic; recording starts from the button */
 };
 if(window.__odesitDictatorPending){window.__odesitDictatorPending=false;window.__odesitDictatorStart();}
 })();
