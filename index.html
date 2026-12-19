@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі СТАРТ $19 за 10 роликів без водяного знака.">
+<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі СТАРТ $19 за 15 роликів без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#060607">
 <meta name="referrer" content="no-referrer">
@@ -813,7 +813,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
-<p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі СТАРТ водяний знак прибирається і відкривається 10 роликів.</p>
+<p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі СТАРТ водяний знак прибирається і відкривається 15 роликів.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -1089,13 +1089,13 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
       <ul><li>1 ролик до 20 секунд</li><li>З водяним знаком</li><li>Без оплати і зобов'язань</li></ul></button>
     <button type="button" class="plan hot" data-stars="start"><span class="badge">🔥 Найкращий старт</span><span class="price">🚀 $19 · 1500 ⭐</span><span class="name">СТАРТ · одноразово</span>
-      <ul><li>10 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
+      <ul><li>15 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
     <button type="button" class="plan premium" data-stars="profi"><span class="badge">👑 Для щоденного контенту</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">ПРОФІ / місяць</span>
-      <ul><li>30 відео на місяць без водяного знака</li><li>1080×1920 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
-    <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Преміальна генерація</span><span class="price">👑 $19 · 1500 ⭐</span><span class="name">VIP 3D / КІНО · 1 ролик</span>
-      <ul><li>3D-складання та розбирання предмета з 1 фото</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
-    <button type="button" class="plan premium" data-stars="vip5"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 5 роликів</span>
-      <ul><li>5 преміальних роликів з фото</li><li>3D-складання або кіношний сюжет</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
+      <ul><li>45 відео на місяць без водяного знака</li><li>4K 2160×3840 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Тест-пакет</span><span class="price">👑 $15 · 1180 ⭐</span><span class="name">VIP 3D / КІНО · 1 модель</span>
+      <ul><li>1 3D-модель (.glb) предмета з 1 фото + 360° відео</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip10"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 10 моделей</span>
+      <ul><li>10 3D-моделей (.glb) з фото + 360° відео</li><li>або кіношний сюжет з фото</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
   </div>
 
 
@@ -1878,8 +1878,8 @@ else tick();
    var PLANS={
      start:{name:"СТАРТ",usd:19,stars:1500},
      profi:{name:"ПРОФІ",usd:49,stars:3850},
-     vip1:{name:"VIP 3D / КІНО · 1 ролик",usd:19,stars:1500},
-     vip5:{name:"VIP 3D / КІНО · 5 роликів",usd:79,stars:6200}
+     vip1:{name:"VIP 3D / КІНО · 1 модель + 360° відео",usd:15,stars:1180},
+     vip10:{name:"VIP 3D / КІНО · 10 моделей + 360° відео",usd:79,stars:6200}
    };
    var paypalPlans={}, current=null;
    // PayPal is offered only when the server confirms this exact plan price
@@ -2133,7 +2133,7 @@ else tick();
    var paidPlan=/premium|profi|business|studio/.test(String(r.plan||r.subscription_plan||""));
    if(paidLocal||paidPlan||r.is_premium===true||r.watermark===false||
       (r.pipeline&&r.pipeline.watermark===false))return "";
-   return '<button type="button" data-upsell-start="1" style="width:100%;margin-top:12px;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;line-height:1.3">✨ Прибрати водяний знак і відкрити 10 роликів за $19</button>';
+   return '<button type="button" data-upsell-start="1" style="width:100%;margin-top:12px;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;line-height:1.3">✨ Прибрати водяний знак і відкрити 15 роликів за $19</button>';
  }
  function reqLine(r,inbox){
    var btns="";
