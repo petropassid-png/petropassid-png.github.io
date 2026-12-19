@@ -625,7 +625,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <a class="self-cta" href="#manage/video" data-goto="manage/video">🎬 Змонтувати 1 безкоштовний ролик</a>
     <div class="self-note">До 20 секунд · з водяним знаком · без оплати</div>
     <a class="self-vip-cta" href="#manage/content" data-goto="manage/content" data-vip-open="1">👑 Зробити 3D з 1 фото · VIP</a>
-    <div class="self-note">Відео 360° + модель .glb · $15 / 1 або $79 / 10</div>
+    <div class="self-note">Кіношне 3D-відео 360° · $15 / 1 або $79 / 10</div>
   </div>
   <div class="home-steps">
     <div class="home-step"><i>1</i><p>Завантаж 2–6 файлів або тему</p></div>
@@ -821,7 +821,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 </div>
 <div class="inapp" id="inapp-vip3d">
 <h3>👑 VIP 3D / КІНО з 1 фото</h3>
-<p>Обери режим, завантаж <b>одне фото предмета</b> і натисни кнопку. Для 3D отримаєш одразу два файли: відео обертання 360° і 3D-модель <b>.glb</b> для AR, сайту чи сувенірного друку.</p>
+<p>Обери режим, завантаж <b>одне фото предмета</b> і натисни кнопку. Для 3D отримаєш готовий MP4-ролик: один плавний кіношний обліт камери по колу на 360° у чорній студії.</p>
 <style>
 #inapp-vip3d{border:1.5px solid rgba(212,175,55,.65);background:linear-gradient(165deg,rgba(139,0,255,.10),rgba(255,255,255,.02) 45%)}
 #vip3d-balance{margin:10px 0;padding:11px 13px;border-radius:13px;border:1px solid rgba(242,201,76,.45);background:rgba(242,201,76,.09);font-weight:800;color:#f6d365}
@@ -846,17 +846,17 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 </style>
 <div id="vip3d-balance" data-no-i18n="1">👑 VIP-кредити: перевіряю…</div>
 <div id="vip3d-modes" role="group" aria-label="Режим VIP">
-<button type="button" class="on" aria-pressed="true" data-vip-mode="exploded">🧊 3D-модель (.glb)<br>+ відео 360°</button>
+<button type="button" class="on" aria-pressed="true" data-vip-mode="exploded">🧊 3D-обліт 360°<br>MP4 відео</button>
 <button type="button" aria-pressed="false" data-vip-mode="cinema">🎬 КІНО<br>сюжет з фото</button>
 </div>
 <div id="vip3d-attach-wrap"><div id="vip3d-attach-btn" aria-hidden="true">📸 Обрати 1 фото предмета</div><input id="vip3d-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="📸 Обрати 1 фото предмета"></div>
 <div id="vip3d-preview"><img id="vip3d-preview-img" alt="Обране фото для VIP 3D"><div id="vip3d-file-info" data-no-i18n="1"></div></div>
 <textarea id="vip3d-task" rows="2" placeholder="Побажання необов'язково: наприклад, предмет цілком у кадрі, чорний фон"></textarea>
-<button type="button" id="vip3d-submit">🧊 Зробити 3D-модель + відео 360°</button>
+<button type="button" id="vip3d-submit">🧊 Зробити 3D-відео 360°</button>
 <div id="vip3d-progress"><div class="bar"><div id="vip3d-fill"></div></div><p class="file-info" id="vip3d-stage" data-no-i18n="1"></p></div>
 <p class="msg" id="vip3d-msg" data-no-i18n="1" aria-live="polite"></p>
 <button type="button" id="vip3d-buy" data-goto="profile">👑 Купити VIP: $15 / 1 або $79 / 10</button>
-<p class="note">VIP окремо від ТЕСТ/СТАРТ/ПРОФІ: $15 за 1 або $79 за 10, кредити не згорають. Чесно: з одного фото задня сторона і дрібні деталі добудовуються приблизно — для сувеніра, фігурки, макета, AR і сайту супер, для точної інженерної деталі потрібне 3D-сканування.</p>
+<p class="note">VIP окремо від ТЕСТ/СТАРТ/ПРОФІ: $15 за 1 або $79 за 10, кредити не згорають. Чесно: з одного фото задня сторона і дрібні деталі добудовуються приблизно.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -1135,12 +1135,12 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
       <ul><li>15 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
     <button type="button" class="plan premium" data-stars="profi"><span class="badge">👑 Для щоденного контенту</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">ПРОФІ / місяць</span>
       <ul><li>45 відео на місяць без водяного знака</li><li>4K 2160×3840 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
-    <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Тест-пакет</span><span class="price">👑 $15 · 1180 ⭐</span><span class="name">VIP 3D / КІНО · 1 модель</span>
-      <ul><li>Два файли: відео обертання 360° + 3D-модель (.glb) з 1 фото</li><li>.glb для 3D/AR, сайту або сувенірного друку</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
-    <button type="button" class="plan premium" data-stars="vip10"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 10 моделей</span>
-      <ul><li>10 моделей, до кожної два файли: відео 360° + .glb</li><li>.glb для 3D/AR, сайту або сувенірного друку</li><li>або кіношний сюжет з фото</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Тест-пакет</span><span class="price">👑 $15 · 1180 ⭐</span><span class="name">VIP 3D / КІНО · 1 ролик</span>
+      <ul><li>Готовий MP4: плавний кіношний обліт 360° з 1 фото</li><li>Чорна 3D-студія, без різких склейок</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip10"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 10 роликів</span>
+      <ul><li>10 роликів: плавний кіношний обліт 360° з 1 фото</li><li>Чорна 3D-студія, без різких склейок</li><li>або кіношний сюжет з фото</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
   </div>
-  <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо 3D-модель.</b> Отримаєш одразу два файли: 🎬 відео обертання на 360° (Full HD 60 FPS, чорний студійний фон) і 📦 файл 3D-моделі <b>.glb</b> — відкрити в 3D/AR на телефоні, поставити на сайт або надрукувати сувенір. 💎 Тест: $15 / 1 модель · Пакет: $79 / 10 моделей.<br>Чесно: модель будується з одного фото, тому форма спереду і збоку схожа на предмет, а задня сторона і дрібні деталі добудовуються приблизно. Це ідеально для сувеніра, фігурки, макета, AR і сайту — і як готова основа, яку можна допрацювати під себе. Для точної інженерної деталі з міліметрами потрібне 3D-сканування, це не наш формат.</p>
+  <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо кіношне 3D-відео.</b> Отримаєш готовий MP4-ролик: 🎬 один плавний обліт камери по колу на 360° (Full HD 60 FPS, чорна студія, без різких склейок). 💎 Тест: $15 / 1 ролик · Пакет: $79 / 10 роликів.<br>Чесно: 3D будується з одного фото, тому форма спереду і збоку схожа на предмет, а задня сторона і дрібні деталі добудовуються приблизно.</p>
 
 
   <button type="button" id="paypal-check" hidden>✅ Я оплатив PayPal — перевірити</button>
@@ -1922,8 +1922,8 @@ else tick();
    var PLANS={
      start:{name:"СТАРТ",usd:19,stars:1500},
      profi:{name:"ПРОФІ",usd:49,stars:3850},
-     vip1:{name:"VIP 3D / КІНО · 1 модель + 360° відео",usd:15,stars:1180},
-     vip10:{name:"VIP 3D / КІНО · 10 моделей + 360° відео",usd:79,stars:6200}
+     vip1:{name:"VIP 3D / КІНО · 1 ролик 360°",usd:15,stars:1180},
+     vip10:{name:"VIP 3D / КІНО · 10 роликів 360°",usd:79,stars:6200}
    };
    var paypalPlans={}, current=null;
    // PayPal is offered only when the server confirms this exact plan price
@@ -4248,7 +4248,7 @@ var tries=0,timer=setInterval(function(){tries++;if(window.__ODESIT_BG__||tries>
 </script>
 <script>
 /* VIP 3D Mini App button (Петро 2026-12-19): one photo -> VIP credit ->
-   3D model (.glb) + 360 video, or Cinema. Server stamps/consumes credit. */
+   MP4 360 orbit video only, or Cinema. Server stamps/consumes credit. */
 (function(){
 "use strict";
 var panel=document.getElementById("inapp-vip3d"); if(!panel)return;
@@ -4274,7 +4274,7 @@ function showMsg(t,isErr){msg.textContent=t||"";msg.style.display=t?"block":"non
 function setProgress(pc,text){progress.style.display="block";fill.style.width=Math.max(0,Math.min(100,pc))+"%";stage.textContent=text||"";}
 function hideProgress(){progress.style.display="none";fill.style.width="0%";}
 function newIdem(){return "vip-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
-function submitLabel(){submit.textContent=mode==="cinema"?"🎬 Зробити кіно з фото":"🧊 Зробити 3D-модель + відео 360°";}
+function submitLabel(){submit.textContent=mode==="cinema"?"🎬 Зробити кіно з фото":"🧊 Зробити 3D-відео 360°";}
 function setBalance(v){
   if(v===null||v===undefined)balanceEl.textContent="👑 VIP-кредити: безліміт власника";
   else balanceEl.textContent="👑 VIP-кредитів: "+v+(Number(v)>0?" · вистачить на "+v+" VIP-заявку(и)":" · купи VIP у тарифах");
