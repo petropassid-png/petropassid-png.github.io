@@ -2071,7 +2071,7 @@ else tick();
     });
   });
  var ST={new:"🆕 Нова",accepted:"🎬 У роботі",declined:"❌ Відхилена",done:"✅ Готово",cancelled:"🚫 Скасована"};
- var PIPE={queued_topic:"🎬 Тематична заявка у черзі — студія створює нові кадри за описом",waiting_video:"⏳ Чекаємо відео — прикріпи файл вище",queued:"🕐 У черзі на монтаж",processing:"🤖 Gemini аналізує відео",voiceover:"🎙 Озвучка Aoede",subtitles:"💬 Субтитри Word Highlight V3",rendering:"🎬 Монтаж і рендер",done:"✅ Відео готове — натисни велику кнопку нижче",failed:"⚠️ Автомонтаж не вдався, команда доробить вручну"};
+ var PIPE={queued_topic:"🎬 Тематична заявка у черзі — студія створює нові кадри за описом",waiting_video:"⏳ Чекаємо відео — прикріпи файл вище",queued:"🕐 У черзі на монтаж",processing:"🤖 Обробка: Gemini аналізує відео",voiceover:"🎙 Озвучка Aoede",subtitles:"💬 Субтитри Word Highlight V3",rendering:"🎬 Рендер 60 FPS",done:"✅ Готово — натисни «Завантажити на iPhone» нижче",vip_queued:"🕐 VIP 3D у черзі",collecting_stats:"📊 Обробка: збираємо статистику",failed:"⚠️ Автомонтаж не вдався, команда доробить вручну"};
 
  var RES_TXT={"uk": {"title": "Аналітика і план", "ready": "✓ Готово", "works": "Що працює", "plan": "Контент-план", "order": "Замовити відео", "pack": "Замовити пакет відео", "ordered": "✅ Заявку на відео прийнято. Статус — у «Мої заявки».", "followers": "Підписники", "avg_views": "Середні перегляди", "best_reel": "Найкращий Reel", "comments": "Коментарі", "posts": "Пости", "reach": "Охоплення", "likes": "Вподобайки", "shares": "Поширення", "saves": "Збереження", "profile_visits": "Візити в профіль"}, "en": {"title": "Analytics and plan", "ready": "✓ Ready", "works": "What works", "plan": "Content plan", "order": "Order video", "pack": "Order a video pack", "ordered": "✅ Video request accepted. Status in “My requests”.", "followers": "Followers", "avg_views": "Average views", "best_reel": "Best Reel", "comments": "Comments", "posts": "Posts", "reach": "Reach", "likes": "Likes", "shares": "Shares", "saves": "Saves", "profile_visits": "Profile visits"}, "no": {"title": "Analyse og plan", "ready": "✓ Klar", "works": "Hva som fungerer", "plan": "Innholdsplan", "order": "Bestill video", "pack": "Bestill videopakke", "ordered": "✅ Videoforespørselen er mottatt. Status under «Mine forespørsler».", "followers": "Følgere", "avg_views": "Gjennomsnittlige visninger", "best_reel": "Beste Reel", "comments": "Kommentarer", "posts": "Innlegg", "reach": "Rekkevidde", "likes": "Likerklikk", "shares": "Delinger", "saves": "Lagrede", "profile_visits": "Profilbesøk"}, "ru": {"title": "Аналитика и план", "ready": "✓ Готово", "works": "Что работает", "plan": "Контент-план", "order": "Заказать видео", "pack": "Заказать пакет видео", "ordered": "✅ Заявка на видео принята. Статус — в «Мои заявки».", "followers": "Подписчики", "avg_views": "Средние просмотры", "best_reel": "Лучший Reel", "comments": "Комментарии", "posts": "Посты", "reach": "Охват", "likes": "Лайки", "shares": "Репосты", "saves": "Сохранения", "profile_visits": "Визиты в профиль"}, "de": {"title": "Analyse und Plan", "ready": "✓ Fertig", "works": "Was funktioniert", "plan": "Content-Plan", "order": "Video bestellen", "pack": "Videopaket bestellen", "ordered": "✅ Videoanfrage erhalten. Status unter „Meine Anfragen“.", "followers": "Follower", "avg_views": "Durchschnittliche Aufrufe", "best_reel": "Bestes Reel", "comments": "Kommentare", "posts": "Beiträge", "reach": "Reichweite", "likes": "Likes", "shares": "Geteilt", "saves": "Gespeichert", "profile_visits": "Profilbesuche"}, "pl": {"title": "Analityka i plan", "ready": "✓ Gotowe", "works": "Co działa", "plan": "Plan treści", "order": "Zamów wideo", "pack": "Zamów pakiet wideo", "ordered": "✅ Zgłoszenie wideo przyjęte. Status w „Moje zgłoszenia”.", "followers": "Obserwujący", "avg_views": "Średnie wyświetlenia", "best_reel": "Najlepszy Reel", "comments": "Komentarze", "posts": "Posty", "reach": "Zasięg", "likes": "Polubienia", "shares": "Udostępnienia", "saves": "Zapisane", "profile_visits": "Wizyty w profilu"}, "es": {"title": "Analítica y plan", "ready": "✓ Listo", "works": "Qué funciona", "plan": "Plan de contenido", "order": "Pedir vídeo", "pack": "Pedir paquete de vídeos", "ordered": "✅ Solicitud de vídeo aceptada. Estado en «Mis solicitudes».", "followers": "Seguidores", "avg_views": "Vistas medias", "best_reel": "Mejor Reel", "comments": "Comentarios", "posts": "Publicaciones", "reach": "Alcance", "likes": "Me gusta", "shares": "Compartidos", "saves": "Guardados", "profile_visits": "Visitas al perfil"}, "it": {"title": "Analisi e piano", "ready": "✓ Pronto", "works": "Cosa funziona", "plan": "Piano contenuti", "order": "Ordina video", "pack": "Ordina pacchetto video", "ordered": "✅ Richiesta video accettata. Stato in «Le mie richieste».", "followers": "Follower", "avg_views": "Visualizzazioni medie", "best_reel": "Reel migliore", "comments": "Commenti", "posts": "Post", "reach": "Copertura", "likes": "Mi piace", "shares": "Condivisioni", "saves": "Salvataggi", "profile_visits": "Visite al profilo"}, "fr": {"title": "Analyse et plan", "ready": "✓ Prêt", "works": "Ce qui marche", "plan": "Plan de contenu", "order": "Commander une vidéo", "pack": "Commander un pack vidéo", "ordered": "✅ Demande vidéo acceptée. Statut dans « Mes demandes ».", "followers": "Abonnés", "avg_views": "Vues moyennes", "best_reel": "Meilleur Reel", "comments": "Commentaires", "posts": "Publications", "reach": "Portée", "likes": "J’aime", "shares": "Partages", "saves": "Enregistrements", "profile_visits": "Visites du profil"}, "nl": {"title": "Analyse en plan", "ready": "✓ Klaar", "works": "Wat werkt", "plan": "Contentplan", "order": "Video bestellen", "pack": "Videopakket bestellen", "ordered": "✅ Videoaanvraag ontvangen. Status bij “Mijn aanvragen”.", "followers": "Volgers", "avg_views": "Gemiddelde weergaven", "best_reel": "Beste Reel", "comments": "Reacties", "posts": "Berichten", "reach": "Bereik", "likes": "Likes", "shares": "Gedeeld", "saves": "Opgeslagen", "profile_visits": "Profielbezoeken"}, "sv": {"title": "Analys och plan", "ready": "✓ Klart", "works": "Vad som fungerar", "plan": "Innehållsplan", "order": "Beställ video", "pack": "Beställ videopaket", "ordered": "✅ Videoförfrågan mottagen. Status under ”Mina förfrågningar”.", "followers": "Följare", "avg_views": "Genomsnittliga visningar", "best_reel": "Bästa Reel", "comments": "Kommentarer", "posts": "Inlägg", "reach": "Räckvidd", "likes": "Gilla", "shares": "Delningar", "saves": "Sparade", "profile_visits": "Profilbesök"}, "da": {"title": "Analyse og plan", "ready": "✓ Klar", "works": "Hvad der virker", "plan": "Indholdsplan", "order": "Bestil video", "pack": "Bestil videopakke", "ordered": "✅ Videoforespørgsel modtaget. Status under »Mine forespørgsler«.", "followers": "Følgere", "avg_views": "Gennemsnitlige visninger", "best_reel": "Bedste Reel", "comments": "Kommentarer", "posts": "Opslag", "reach": "Rækkevidde", "likes": "Synes godt om", "shares": "Delinger", "saves": "Gemte", "profile_visits": "Profilbesøg"}, "fi": {"title": "Analytiikka ja suunnitelma", "ready": "✓ Valmis", "works": "Mikä toimii", "plan": "Sisältösuunnitelma", "order": "Tilaa video", "pack": "Tilaa videopaketti", "ordered": "✅ Videopyyntö vastaanotettu. Tila kohdassa ”Omat pyynnöt”.", "followers": "Seuraajat", "avg_views": "Keskimääräiset katselut", "best_reel": "Paras Reel", "comments": "Kommentit", "posts": "Julkaisut", "reach": "Kattavuus", "likes": "Tykkäykset", "shares": "Jaot", "saves": "Tallennukset", "profile_visits": "Profiilivierailut"}, "cs": {"title": "Analytika a plán", "ready": "✓ Hotovo", "works": "Co funguje", "plan": "Plán obsahu", "order": "Objednat video", "pack": "Objednat balíček videí", "ordered": "✅ Žádost o video přijata. Stav v „Moje žádosti“.", "followers": "Sledující", "avg_views": "Průměrná zhlédnutí", "best_reel": "Nejlepší Reel", "comments": "Komentáře", "posts": "Příspěvky", "reach": "Dosah", "likes": "To se mi líbí", "shares": "Sdílení", "saves": "Uložení", "profile_visits": "Návštěvy profilu"}, "pt": {"title": "Análise e plano", "ready": "✓ Pronto", "works": "O que funciona", "plan": "Plano de conteúdo", "order": "Pedir vídeo", "pack": "Pedir pacote de vídeos", "ordered": "✅ Pedido de vídeo aceite. Estado em «Os meus pedidos».", "followers": "Seguidores", "avg_views": "Visualizações médias", "best_reel": "Melhor Reel", "comments": "Comentários", "posts": "Publicações", "reach": "Alcance", "likes": "Gostos", "shares": "Partilhas", "saves": "Guardados", "profile_visits": "Visitas ao perfil"}};
 
@@ -2147,13 +2147,17 @@ else tick();
      var hasResult=!!(r.result||r.pipeline.result_note);
      if(r.pipeline.stage==="done"&&!r.result_available)
        stageTxt=hasResult?resTxt().result_ready:"✅ Готово";
-     pipe='<p><b>'+esc(stageTxt)+'</b>'+(r.pipeline.queue_position&&r.pipeline.stage!=="done"?' · <span style="color:#f6d365;font-weight:900">Черга № '+r.pipeline.queue_position+'</span>':"")+(r.pipeline.eta_minutes&&r.pipeline.stage!=="done"?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':"")+'</p>'
-       +'<div style="height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a)"></div></div>';
+     var isActive=["done","failed","cancelled"].indexOf(r.pipeline.stage)<0;
+     pipe='<div '+(isActive?'data-progress-active="1" ':'')+'data-progress-box="'+r.id+'">'
+       +'<p style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0 0"><b>'+esc(stageTxt)+'</b><b style="color:#f6d365;font-size:20px">'+pr+'%</b></p>'
+       +(r.pipeline.queue_position&&r.pipeline.stage!=="done"?'<p class="st" style="margin:2px 0 0">Черга № '+r.pipeline.queue_position+(r.pipeline.eta_minutes?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':'')+'</p>':"")
+       +'<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pr+'" aria-label="'+esc(stageTxt)+' '+pr+'%" style="height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .6s ease"></div></div></div>';
      if(r.result_available)pipe+='<button type="button" data-watch="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">▶️ Дивитися відео</button>'
-      +'<button type="button" data-save-gallery="'+r.id+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Зберегти у «Фото» (галерею)</button>'
-      +'<p class="st" style="text-align:center;margin:8px 0 0">Збереження: відкриється меню телефона — обери «Зберегти відео», і відео буде у «Фото» (галерея).</p>'
+      +'<button type="button" data-save-gallery="'+r.id+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Завантажити на iPhone</button>'
+      +'<p class="st" style="text-align:center;margin:8px 0 0">Відео також автоматично дублюється у чат бота — там його можна зберегти у «Фото» одним дотиком.</p>'
       +'<div data-player="'+r.id+'"></div>'
      +upsellHtml(r)
+     +'<div data-download-progress="'+r.id+'" hidden style="margin-top:10px"><p class="st" data-download-label style="display:flex;justify-content:space-between;margin:0 0 6px"><span>Завантаження…</span><b style="color:#f6d365">0%</b></p><div style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div data-download-fill style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .3s ease"></div></div></div>'
      +'<p class="st" data-save-status="'+r.id+'" style="text-align:center;font-weight:800"></p>';
      if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
      if(r.pipeline.stage==="done"&&!r.result_available&&hasResult){
@@ -2240,53 +2244,80 @@ else tick();
      });
    });
    box.querySelectorAll("[data-save-gallery]").forEach(function(btn){
-       btn.addEventListener("click",function(){
-         var id=btn.getAttribute("data-save-gallery");
-         var c=vidCache[id]=vidCache[id]||{};
-         function shareFile(file){
-           return navigator.share({files:[file],title:"Odesit AI Studio"}).then(function(){
-             btn.textContent="✅ Готово — дивись у «Фото»";
-             saveStatus(id,"✅ Якщо ти обрав «Зберегти відео» у меню — відео вже у «Фото» (галерея), розділ «Нещодавні» / «Відео».");
-             try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");}catch(e){}
-           });
-         }
-         function fallback(j){
-           if(tg&&tg.downloadFile){tg.downloadFile({url:j.url,file_name:j.file_name||"odesit-video.mp4"},function(ok){
-             btn.disabled=false;btn.textContent="📲 Зберегти у «Фото» (галерею)";
-             saveStatus(id,ok?"✅ Відео завантажено телефоном. Відкрий «Фото» (галерея) і перевір «Нещодавні».":"⚠️ Не збереглося автоматично. Відео відкриється окремо — натисни поділитися і «Зберегти відео».");
-             if(!ok&&tg.openLink)tg.openLink(j.play_url||j.url);
-           });return;}
-           btn.disabled=false;btn.textContent="📲 Зберегти у «Фото» (галерею)";
-           saveStatus(id,"Відео відкрилося окремо — натисни поділитися і «Зберегти відео», воно буде у «Фото».");
-           if(tg&&tg.openLink)tg.openLink(j.play_url||j.url);else window.open(j.play_url||j.url,"_blank");
-         }
-         if(c.file&&navigator.canShare&&navigator.canShare({files:[c.file]})){
-           shareFile(c.file).catch(function(e){if(e&&e.name!=="AbortError")vidLink(id).then(fallback);});
-           return;
-         }
-         btn.disabled=true;btn.textContent="⏳ Готую відео до збереження…";
-         saveStatus(id,"⏳ Завантажую відео в застосунок, потім відкриється меню телефона…");
-         vidLink(id).then(function(j){
-           return fetch(j.play_url||j.url).then(function(r){
-             if(!r.ok)throw new Error("download "+r.status);
-             return r.blob();
-           }).then(function(blob){
-             var file=new File([blob],j.file_name||"odesit-video.mp4",{type:"video/mp4"});
-             c.file=file;
-             btn.disabled=false;
-             if(navigator.canShare&&navigator.canShare({files:[file]})){
-               btn.textContent="📲 Тепер натисни ще раз — зберегти у «Фото»";
-               saveStatus(id,"✅ Відео готове. Натисни кнопку ще раз — відкриється меню телефона, обери «Зберегти відео». Відео буде у «Фото» (галерея).");
-               return shareFile(file).catch(function(e){
-                 if(e&&e.name==="AbortError"){btn.textContent="📲 Зберегти у «Фото» (галерею)";saveStatus(id,"Збереження скасовано. Натисни кнопку ще раз, коли будеш готовий.");}
-               });
-             }
-             fallback(j);
-           }).catch(function(){fallback(j);});
-         }).catch(function(e){btn.disabled=false;btn.textContent="📲 Зберегти у «Фото» (галерею)";alert(e.message);});
-       });
-     });
-     box.querySelectorAll("[data-open-result]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var id=btn.getAttribute("data-save-gallery");
+        var c=vidCache[id]=vidCache[id]||{};
+        var label="📲 Завантажити на iPhone";
+        function dlProgress(pct,txt){
+          var boxEl=box.querySelector('[data-download-progress="'+id+'"]');if(!boxEl)return;
+          boxEl.hidden=false;
+          var fill=boxEl.querySelector("[data-download-fill]");
+          var lab=boxEl.querySelector("[data-download-label]");
+          if(fill)fill.style.width=Math.max(0,Math.min(100,pct))+"%";
+          if(lab)lab.innerHTML="<span>"+(txt||"Завантаження…")+"</span><b style=\"color:#f6d365\">"+Math.round(pct)+"%</b>";
+        }
+        function done(ok,txt){
+          window.__odesitDownloading=false;btn.disabled=false;btn.textContent=label;
+          dlProgress(ok?100:0,ok?"✅ Завантажено":"⚠️ Не вдалося");
+          saveStatus(id,txt);
+          try{if(ok&&tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");}catch(e){}
+        }
+        function openFallback(j){
+          saveStatus(id,"Відео відкриється окремо — натисни поділитися і «Зберегти відео». Копія також є у чаті бота.");
+          if(tg&&tg.openLink)tg.openLink(j.play_url||j.url);else window.open(j.play_url||j.url,"_blank");
+        }
+        function shareFile(file){
+          return navigator.share({files:[file],title:"Odesit AI Studio"}).then(function(){
+            done(true,"✅ Якщо ти обрав «Зберегти відео» у меню — відео вже у «Фото» (галерея).");
+          });
+        }
+        window.__odesitDownloading=true;btn.disabled=true;btn.textContent="⏳ Завантажую…";
+        dlProgress(2,"Підготовка посилання…");
+        // Auto-duplicate into the bot chat (sendVideo, supports_streaming);
+        // worker claims once per request, so repeat taps never spam.
+        call({action:"send_to_chat",request_id:id}).catch(function(){});
+        vidLink(id).then(function(j){
+          var fileName="odesit_studio.mp4";
+          if(tg&&tg.downloadFile){
+            dlProgress(10,"Завантаження через Telegram…");
+            tg.downloadFile({url:j.url,file_name:fileName},function(ok){
+              if(ok){done(true,"✅ Відео завантажено. Відкрий «Фото» (галерея) і перевір «Нещодавні». Копія також у чаті бота.");}
+              else{window.__odesitDownloading=false;btn.disabled=false;btn.textContent=label;dlProgress(0,"⚠️ Telegram не зберіг файл");openFallback(j);}
+            });
+            return;
+          }
+          // No native downloadFile (old client / browser): fetch with a
+          // real 0-100% progress bar, then system share sheet.
+          dlProgress(5,"Завантаження відео…");
+          return fetch(j.play_url||j.url).then(function(r){
+            if(!r.ok)throw new Error("download "+r.status);
+            var total=Number(r.headers.get("Content-Length"))||0;
+            if(!r.body||!r.body.getReader)return r.blob();
+            var reader=r.body.getReader(),chunks=[],got=0;
+            function pump(){return reader.read().then(function(x){
+              if(x.done)return new Blob(chunks,{type:"video/mp4"});
+              chunks.push(x.value);got+=x.value.length;
+              if(total)dlProgress(5+90*got/total,"Завантаження відео…");
+              return pump();
+            });}
+            return pump();
+          }).then(function(blob){
+            dlProgress(100,"✅ Завантажено");
+            var file=new File([blob],fileName,{type:"video/mp4"});c.file=file;
+            if(navigator.canShare&&navigator.canShare({files:[file]})){
+              btn.disabled=false;btn.textContent="📲 Тепер натисни ще раз — зберегти у «Фото»";
+              saveStatus(id,"✅ Відео готове (100%). Натисни кнопку ще раз — відкриється меню телефона, обери «Зберегти відео».");
+              window.__odesitDownloading=false;
+              btn.onclick=function(){btn.onclick=null;shareFile(file).catch(function(e){
+                if(e&&e.name==="AbortError")saveStatus(id,"Збереження скасовано. Копія відео є у чаті бота.");});};
+              return;
+            }
+            window.__odesitDownloading=false;btn.disabled=false;btn.textContent=label;openFallback(j);
+          }).catch(function(){window.__odesitDownloading=false;btn.disabled=false;btn.textContent=label;openFallback(j);});
+        }).catch(function(e){done(false,"⚠️ "+e.message);});
+      });
+    });
+   box.querySelectorAll("[data-open-result]").forEach(function(btn){
        btn.addEventListener("click",function(){
          var body=box.querySelector('[data-result-body="'+btn.getAttribute("data-open-result")+'"]');
          if(!body)return;
@@ -2325,7 +2356,7 @@ else tick();
  }
  var rb=document.querySelector("[data-my-refresh]");
  if(rb)rb.addEventListener("click",refreshMy);
- setInterval(function(){var b=document.querySelector("[data-my-list]");if(!document.hidden&&b&&b.offsetParent!==null&&!b.querySelector("[data-player] video"))refreshMy(true);},60000);
+ var __myTick=0;setInterval(function(){var b=document.querySelector("[data-my-list]");if(document.hidden||!b||b.offsetParent===null||b.querySelector("[data-player] video")||window.__odesitDownloading)return;__myTick++;if(b.querySelector("[data-progress-active]")||__myTick%12===0)refreshMy(true);},5000);
 
  // AI chat: question -> Worker queue -> local Claude handler -> poll status.
  var aiForm=document.querySelector("[data-ai-chat]");
