@@ -1092,6 +1092,10 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
       <ul><li>10 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
     <button type="button" class="plan premium" data-stars="profi"><span class="badge">👑 Для щоденного контенту</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">ПРОФІ / місяць</span>
       <ul><li>30 відео на місяць без водяного знака</li><li>1080×1920 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Преміальна генерація</span><span class="price">👑 $19 · 1500 ⭐</span><span class="name">VIP 3D / КІНО · 1 ролик</span>
+      <ul><li>3D-складання та розбирання предмета з 1 фото</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
+    <button type="button" class="plan premium" data-stars="vip5"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 5 роликів</span>
+      <ul><li>5 преміальних роликів з фото</li><li>3D-складання або кіношний сюжет</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
   </div>
 
 
@@ -1873,7 +1877,9 @@ else tick();
  (function(){
    var PLANS={
      start:{name:"СТАРТ",usd:19,stars:1500},
-     profi:{name:"ПРОФІ",usd:49,stars:3850}
+     profi:{name:"ПРОФІ",usd:49,stars:3850},
+     vip1:{name:"VIP 3D / КІНО · 1 ролик",usd:19,stars:1500},
+     vip5:{name:"VIP 3D / КІНО · 5 роликів",usd:79,stars:6200}
    };
    var paypalPlans={}, current=null;
    // PayPal is offered only when the server confirms this exact plan price
