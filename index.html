@@ -2784,14 +2784,22 @@ function hideProgress(){
   if(upBox)upBox.style.display="none";
   if(upFill)upFill.style.width="0%";
 }
+function closingGuard(on){
+  try{
+    if(tg&&on&&tg.enableClosingConfirmation)tg.enableClosingConfirmation();
+    if(tg&&!on&&tg.disableClosingConfirmation)tg.disableClosingConfirmation();
+  }catch(e){}
+}
 function startSending(){
   busy=true;
+  closingGuard(true);
   if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}
   setBtn("⏳ Передаю на монтаж…");
   setProgress(3,"🎬 Передаю відео на монтаж…");
 }
 function done(ok){
   busy=false;
+  closingGuard(false);
   if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove("sending");}
   if(ok){
     setBtn("✅ Надіслано на монтаж");
@@ -3025,87 +3033,237 @@ function submitTopic(task,subs,voice,cover,style,lang){
   });
 }
 
+/* Resumable chunked upload (2026-12-19): 2 MiB chunks, state + file
+   blobs in IndexedDB, mirror in localStorage. Closing Telegram / the
+   Mini App loses nothing: on return the upload resumes from the parts
+   the server already has. fetch keepalive is tried first (browsers cap
+   keepalive bodies at ~64 KiB, so a 2 MiB chunk falls back to a normal
+   fetch automatically). */
+var CHUNK_BYTES=2*1024*1024;
+function idbOpen(){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error("no indexedDB"));return;}
+    var req=indexedDB.open("odesit-uploads",1);
+    req.onupgradeneeded=function(){
+      req.result.createObjectStore("jobs",{keyPath:"id"});
+    };
+    req.onsuccess=function(){resolve(req.result);};
+    req.onerror=function(){reject(req.error);};
+  });
+}
+function idbTx(mode,fn){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("jobs",mode),store=tx.objectStore("jobs"),out;
+      try{out=fn(store);}catch(e){reject(e);return;}
+      tx.oncomplete=function(){db.close();resolve(out&&out.result);};
+      tx.onerror=function(){db.close();reject(tx.error);};
+    });
+  });
+}
+function idbSave(rec){
+  try{localStorage.setItem("odesit-upload-state",JSON.stringify({
+    id:rec.id,percent:rec.percent||0,requestId:rec.requestId||null,
+    files:rec.files.map(function(f){return {name:f.name,size:f.size,
+      session_id:f.session_id||null,done:!!f.done};}),at:Date.now()}));}catch(e){}
+  return idbTx("readwrite",function(store){store.put(rec);}).catch(function(){});
+}
+function idbDelete(id){
+  try{localStorage.removeItem("odesit-upload-state");}catch(e){}
+  return idbTx("readwrite",function(store){store.delete(id);}).catch(function(){});
+}
+function idbAll(){
+  return idbTx("readonly",function(store){return store.getAll();})
+    .then(function(v){return v||[];}).catch(function(){return [];});
+}
+function apiJson(path,body){
+  return fetch(UPLOAD+path,{method:"POST",keepalive:true,
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({initData:tg.initData},body))})
+  .then(function(r){return r.json().catch(function(){return null;})
+    .then(function(j){return {status:r.status,j:j};});});
+}
+function sendChunk(sessionId,part,blob){
+  var url=UPLOAD+"/chunk?session="+encodeURIComponent(sessionId)+"&part="+part;
+  var opts={method:"POST",keepalive:true,
+    headers:{"Content-Type":"application/octet-stream","X-Init-Data":tg.initData},
+    body:blob};
+  return fetch(url,opts).catch(function(e){
+    /* keepalive body cap in browsers: retry the same chunk normally */
+    opts.keepalive=false;
+    return fetch(url,opts);
+  }).then(function(r){
+    return r.json().catch(function(){return null;})
+      .then(function(j){return {status:r.status,j:j};});
+  });
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function uploadFiles(files,text,task,subs,voice,cover,style,lang){
-  var total=files.length,totalBytes=0,sentBytes=0,requestId=null,index=0;
-  files.forEach(function(f){totalBytes+=f.size||0;});
-  showMsg("Завантажую файли прямо в студію… Не закривай застосунок.");
-  setBtn("⏳ Передаю на монтаж… 0%");
-  setProgress(3,"⬆️ Файли передаються у студію… 0%");
-  function overall(loadedInFile){
-    var done=sentBytes+(loadedInFile||0);
-    return totalBytes?Math.min(99,Math.round(done/totalBytes*100)):0;
+  var rec={id:"up-"+Date.now()+"-"+Math.random().toString(36).slice(2,10),
+    created:Date.now(),text:text,task:task,subs:subs,voice:voice,
+    cover:cover,style:style,lang:lang,requestId:null,percent:0,
+    files:files.map(function(f){return {blob:f,name:f.name,type:f.type,
+      size:f.size,session_id:null,done:false};})};
+  idbSave(rec).then(function(){processUpload(rec);});
+}
+function processUpload(rec){
+  if(busy&&rec._running)return;
+  rec._running=true;
+  closingGuard(true);
+  var total=rec.files.length,totalBytes=0;
+  rec.files.forEach(function(f){totalBytes+=f.size||0;});
+  showMsg("Завантажую файли частинами… Можна згорнути Telegram: завантаження продовжиться з того самого місця.");
+  function progress(sent){
+    var pc=totalBytes?Math.min(99,Math.round(sent/totalBytes*100)):0;
+    rec.percent=pc;
+    setBtn("⏳ Передаю на монтаж… "+pc+"%");
+    setProgress(Math.max(3,pc),"⬆️ Завантаження частинами · "+pc+"%");
+    return pc;
   }
-  function next(){
+  function sentBytes(upto,partBytes){
+    var t=0;
+    rec.files.forEach(function(f,i){
+      if(f.done||i<upto)t+=f.size||0;
+    });
+    return t+(partBytes||0);
+  }
+  function failKeep(msg){
+    rec._running=false;
+    idbSave(rec);
+    fail(msg+" Завантаження збережено: відкрий застосунок ще раз — продовжиться з "+(rec.percent||0)+"%.");
+  }
+  function oneFile(index){
     if(index>=total){
-      setProgress(100,"✅ Файли передано на монтаж");
+      rec._running=false;
+      closingGuard(false);
+      setProgress(100,"✅ Відео отримано, почали монтаж!");
       haptic("notify","success");
-      showMsg("✅ "+total+" файл(ів) передано на монтаж і оброблюється.");
+      showMsg("✅ Відео отримано, почали монтаж! Можна закривати застосунок — бот напише в чат, коли буде готово.");
       done(true);
       selectedFiles=[];renderFileList();
+      idbDelete(rec.id);
       goToMyRequests("<b>🎬 Заявку з "+total+" файл(ів) прийнято</b><br>Студія монтує з усіх прикріплених відео і фото. Статус оновлюється в «Мої заявки», готове відео скачуєш там однією кнопкою. Бот тільки сповістить, що готово.");
       startPolling();
       return;
     }
-    var f=files[index];
-    var up=new FormData();
-    up.append("file",f,f.name);
-    up.append("initData",tg.initData);
-    up.append("text",text);
-    up.append("task",task);
-    up.append("subs",subs?"1":"0");
-    up.append("subtitles",subs?"1":"0");
-    up.append("voice",voice?"1":"0");
-    up.append("cover",cover?"1":"0");
-    up.append("style",style);
-    up.append("lang",lang);
-    up.append("file_index",String(index));
-    up.append("file_total",String(total));
-    if(requestId)up.append("request_id",requestId);
-    var xhr=new XMLHttpRequest(),finished=false;
-    function once(){if(finished)return false;finished=true;return true;}
-    xhr.open("POST",UPLOAD,true);
-    xhr.timeout=600000;
-    if(xhr.upload){
-      xhr.upload.onprogress=function(e){
-        try{
-          if(finished||!e.lengthComputable)return;
-          var pc=overall(e.loaded);
-          setBtn("⏳ Передаю на монтаж… "+pc+"%");
-          setProgress(Math.max(3,pc),"⬆️ Файл "+(index+1)+" з "+total+" · "+pc+"%");
-          if(msgEl)msgEl.textContent="Завантажую файл "+(index+1)+" з "+total+" ("+f.name+")… "+pc+"%. Не закривай застосунок.";
-        }catch(err){}
-      };
+    var f=rec.files[index];
+    if(f.done){oneFile(index+1);return;}
+    var blob=f.blob;
+    if(!blob||!blob.size){
+      failKeep("⚠️ Файл "+f.name+" не зберігся у браузері.");
+      return;
     }
-    xhr.onload=function(){
-      if(!once())return;
-      try{
-        var j=null;
-        try{j=JSON.parse(xhr.responseText);}catch(e){}
-        if(xhr.status>=200&&xhr.status<300&&j&&j.ok){
-          if(j.request_id)requestId=j.request_id;
-          sentBytes+=f.size||0;
-          index++;
-          next();
-        }else if(xhr.status===401){
-          fail("⚠️ Сесія Telegram застаріла. Закрий застосунок і відкрий його знову з бота, потім натисни «Передати на монтаж» ще раз.");
-        }else if(xhr.status===429){
-          fail("⚠️ Забагато завантажень за годину (ліміт). Зачекай трохи і спробуй ще раз.");
-        }else{
-          var reason=(j&&j.error)?String(j.error):("код "+xhr.status);
-          fail("⚠️ Студія не прийняла файл "+f.name+" ("+reason+"). Натисни «Передати на монтаж» ще раз.");
-        }
-      }catch(e){
-        fail("⚠️ Помилка після завантаження: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
+    apiJson("/init",{name:f.name,type:f.type||blob.type,size:f.size,
+      text:rec.text,task:rec.task,subs:rec.subs,subtitles:rec.subs,
+      voice:rec.voice,cover:rec.cover,style:rec.style,lang:rec.lang,
+      file_index:index,file_total:total,request_id:rec.requestId||"",
+      session_id:f.session_id||""})
+    .then(function(res){
+      if(res.status===401){
+        failKeep("⚠️ Сесія Telegram застаріла. Закрий і відкрий застосунок з бота.");
+        return null;
       }
-    };
-    xhr.onerror=function(){if(once())fail("⚠️ Немає зв'язку зі студією. Файли не передано повністю. Перевір інтернет і натисни ще раз.");};
-    xhr.ontimeout=function(){if(once())fail("⚠️ Завантаження зависло (повільний інтернет). Перевір зв'язок і натисни ще раз.");};
-    xhr.onabort=function(){if(once())fail("⚠️ Завантаження перервано. Натисни «Передати на монтаж» ще раз.");};
-    try{xhr.send(up);}
-    catch(e){if(once())fail("⚠️ Не вдалося почати завантаження: "+errText(e)+". Натисни ще раз.");}
+      if(!(res.j&&res.j.ok)){
+        failKeep("⚠️ Студія не прийняла файл "+f.name+" ("+
+          ((res.j&&res.j.error)||("код "+res.status))+").");
+        return null;
+      }
+      if(res.j.completed&&res.j.result){
+        f.done=true;
+        if(res.j.result.request_id)rec.requestId=res.j.result.request_id;
+        return idbSave(rec).then(function(){oneFile(index+1);});
+      }
+      f.session_id=res.j.session_id;
+      var received={};
+      (res.j.received||[]).forEach(function(p){received[p]=true;});
+      var partsTotal=res.j.parts_total||Math.ceil(f.size/CHUNK_BYTES);
+      if(Object.keys(received).length){
+        showMsg("↩️ Продовжую завантаження "+f.name+" з уже переданих частин ("+
+          Object.keys(received).length+" з "+partsTotal+").");
+      }
+      progress(sentBytes(index,Object.keys(received).length*CHUNK_BYTES));
+      return idbSave(rec).then(function(){
+        var part=0;
+        function nextPart(){
+          while(part<partsTotal&&received[part])part++;
+          if(part>=partsTotal){
+            return apiJson("/complete",{session_id:f.session_id})
+            .then(function(cres){
+              if(cres.j&&cres.j.ok){
+                f.done=true;
+                if(cres.j.request_id)rec.requestId=cres.j.request_id;
+                progress(sentBytes(index+1,0));
+                return idbSave(rec).then(function(){oneFile(index+1);});
+              }
+              if(cres.status===409&&cres.j&&cres.j.received){
+                received={};
+                cres.j.received.forEach(function(p){received[p]=true;});
+                part=0;
+                return nextPart();
+              }
+              failKeep("⚠️ Не вдалося завершити завантаження "+f.name+" ("+
+                ((cres.j&&cres.j.error)||("код "+cres.status))+").");
+              return null;
+            });
+          }
+          var startB=part*CHUNK_BYTES,
+              endB=Math.min(f.size,startB+CHUNK_BYTES),
+              slice=blob.slice(startB,endB),
+              attempt=0;
+          function tryChunk(){
+            attempt++;
+            return sendChunk(f.session_id,part,slice).then(function(cres){
+              if(cres.j&&cres.j.ok){
+                received[part]=true;
+                progress(sentBytes(index,
+                  Object.keys(received).length*CHUNK_BYTES));
+                if(msgEl)msgEl.textContent="⬆️ Файл "+(index+1)+" з "+total+
+                  " ("+f.name+") · "+(rec.percent||0)+
+                  "%. Можна згорнути Telegram — докачає саме.";
+                return idbSave(rec).then(function(){
+                  part++;
+                  return nextPart();
+                });
+              }
+              if(cres.status===401){
+                failKeep("⚠️ Сесія Telegram застаріла. Закрий і відкрий застосунок з бота.");
+                return null;
+              }
+              throw new Error((cres.j&&cres.j.error)||("код "+cres.status));
+            }).catch(function(e){
+              if(attempt<5)return sleep(1000*attempt).then(tryChunk);
+              failKeep("⚠️ Немає зв'язку зі студією ("+errText(e)+").");
+              return null;
+            });
+          }
+          return tryChunk();
+        }
+        return nextPart();
+      });
+    })
+    .catch(function(e){
+      failKeep("⚠️ Немає зв'язку зі студією ("+errText(e)+").");
+    });
   }
-  next();
+  progress(sentBytes(0,0));
+  oneFile(0);
 }
+/* Auto-resume on open: unfinished uploads continue by themselves. */
+setTimeout(function(){
+  if(busy||!tg||!tg.initData)return;
+  idbAll().then(function(recs){
+    var rec=(recs||[]).filter(function(r){
+      return r&&r.files&&r.files.some(function(f){return !f.done;});
+    }).sort(function(a,b){return (b.created||0)-(a.created||0);})[0];
+    if(!rec||busy)return;
+    busy=true;
+    if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}
+    setStep(3);
+    showMsg("↩️ Знайшов незавершене завантаження ("+(rec.percent||0)+
+      "%). Продовжую з того самого місця…");
+    processUpload(rec);
+  });
+},1200);
 
 form.addEventListener("submit",function(ev){
   try{onSend(ev);}catch(e){fail("⚠️ Помилка: "+errText(e)+". Натисни ще раз.");}
