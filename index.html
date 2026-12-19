@@ -624,6 +624,8 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <p>Завантаж 2–6 відео або фото — або напиши коротку тему. Монтаж почнеться одразу, результат — у «Мої заявки».</p>
     <a class="self-cta" href="#manage/video" data-goto="manage/video">🎬 Змонтувати 1 безкоштовний ролик</a>
     <div class="self-note">До 20 секунд · з водяним знаком · без оплати</div>
+    <a class="self-vip-cta" href="#manage/content" data-goto="manage/content" data-vip-open="1">👑 Зробити 3D з 1 фото · VIP</a>
+    <div class="self-note">Відео 360° + модель .glb · $15 / 1 або $79 / 10</div>
   </div>
   <div class="home-steps">
     <div class="home-step"><i>1</i><p>Завантаж 2–6 файлів або тему</p></div>
@@ -642,6 +644,8 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   .self-cta{display:block;margin-top:20px;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:19px;line-height:1.25;text-decoration:none;box-shadow:0 14px 36px rgba(242,153,74,.4)}
   .self-cta:active{transform:scale(.985)}
   .self-note{margin-top:12px;font-size:13px;font-weight:700;color:#cfc3a5}
+  .self-vip-cta{display:block;margin-top:18px;padding:17px 16px;border-radius:18px;border:1.5px solid rgba(242,201,76,.85);background:linear-gradient(165deg,rgba(139,0,255,.22),rgba(20,16,8,.82) 58%);color:#fff3d6;font-weight:900;font-size:18px;line-height:1.25;text-decoration:none;box-shadow:0 12px 34px rgba(139,0,255,.28)}
+  .self-vip-cta:active{transform:scale(.985)}
   .self-links{display:flex;gap:10px;margin-top:16px}
   .self-links a{flex:1;text-align:center;padding:15px 8px;border-radius:15px;border:1px solid rgba(242,201,76,.4);background:rgba(255,255,255,.05);color:#f6d365;font-weight:800;font-size:15px;text-decoration:none}
   /* Business questionnaire stays hidden until the first video request. */
@@ -814,6 +818,45 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
 <p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі СТАРТ водяний знак прибирається і відкривається 15 роликів.</p>
+</div>
+<div class="inapp" id="inapp-vip3d">
+<h3>👑 VIP 3D / КІНО з 1 фото</h3>
+<p>Обери режим, завантаж <b>одне фото предмета</b> і натисни кнопку. Для 3D отримаєш одразу два файли: відео обертання 360° і 3D-модель <b>.glb</b> для AR, сайту чи сувенірного друку.</p>
+<style>
+#inapp-vip3d{border:1.5px solid rgba(212,175,55,.65);background:linear-gradient(165deg,rgba(139,0,255,.10),rgba(255,255,255,.02) 45%)}
+#vip3d-balance{margin:10px 0;padding:11px 13px;border-radius:13px;border:1px solid rgba(242,201,76,.45);background:rgba(242,201,76,.09);font-weight:800;color:#f6d365}
+#vip3d-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#vip3d-modes button{padding:14px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-weight:800;font-size:14.5px;line-height:1.3;cursor:pointer}
+#vip3d-modes button.on{border-color:#f2c94c;background:rgba(242,201,76,.18);color:#f6d365}
+#vip3d-attach-wrap{position:relative;display:block;width:100%;border-radius:16px;-webkit-tap-highlight-color:transparent}
+#vip3d-attach-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:18px;border:2px dashed rgba(242,201,76,.8);border-radius:16px;background:rgba(242,201,76,.10);color:#f6d365;font-size:17px;font-weight:900;text-align:center;pointer-events:none}
+#vip3d-attach-wrap:active #vip3d-attach-btn{background:rgba(242,201,76,.24)}
+#vip3d-file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px;z-index:3}
+#vip3d-preview{display:none;margin-top:12px;text-align:center}
+#vip3d-preview img{max-width:100%;max-height:340px;border-radius:16px;border:1px solid rgba(242,201,76,.45);object-fit:contain;background:#000}
+#vip3d-file-info{margin-top:8px;font-size:14px;word-break:break-all}
+#vip3d-task{width:100%;box-sizing:border-box;margin:12px 0;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-size:15px}
+#vip3d-submit{width:100%;box-sizing:border-box;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;cursor:pointer}
+#vip3d-submit:disabled{opacity:.6}
+#vip3d-progress{display:none;margin-top:14px}
+#vip3d-progress .bar{height:16px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#vip3d-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .25s ease}
+#vip3d-buy{display:none;width:100%;box-sizing:border-box;margin-top:12px;padding:16px;border-radius:14px;border:1.5px solid #f2c94c;background:rgba(242,201,76,.14);color:#f6d365;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+@media(max-width:360px){#vip3d-modes{grid-template-columns:1fr}}
+</style>
+<div id="vip3d-balance" data-no-i18n="1">👑 VIP-кредити: перевіряю…</div>
+<div id="vip3d-modes" role="group" aria-label="Режим VIP">
+<button type="button" class="on" aria-pressed="true" data-vip-mode="exploded">🧊 3D-модель (.glb)<br>+ відео 360°</button>
+<button type="button" aria-pressed="false" data-vip-mode="cinema">🎬 КІНО<br>сюжет з фото</button>
+</div>
+<div id="vip3d-attach-wrap"><div id="vip3d-attach-btn" aria-hidden="true">📸 Обрати 1 фото предмета</div><input id="vip3d-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="📸 Обрати 1 фото предмета"></div>
+<div id="vip3d-preview"><img id="vip3d-preview-img" alt="Обране фото для VIP 3D"><div id="vip3d-file-info" data-no-i18n="1"></div></div>
+<textarea id="vip3d-task" rows="2" placeholder="Побажання необов'язково: наприклад, предмет цілком у кадрі, чорний фон"></textarea>
+<button type="button" id="vip3d-submit">🧊 Зробити 3D-модель + відео 360°</button>
+<div id="vip3d-progress"><div class="bar"><div id="vip3d-fill"></div></div><p class="file-info" id="vip3d-stage" data-no-i18n="1"></p></div>
+<p class="msg" id="vip3d-msg" data-no-i18n="1" aria-live="polite"></p>
+<button type="button" id="vip3d-buy" data-goto="profile">👑 Купити VIP: $15 / 1 або $79 / 10</button>
+<p class="note">VIP окремо від ТЕСТ/СТАРТ/ПРОФІ: $15 за 1 або $79 за 10, кредити не згорають. Чесно: з одного фото задня сторона і дрібні деталі добудовуються приблизно — для сувеніра, фігурки, макета, AR і сайту супер, для точної інженерної деталі потрібне 3D-сканування.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -4201,6 +4244,162 @@ var tries=0,timer=setInterval(function(){tries++;if(window.__ODESIT_BG__||tries>
      var rb=document.querySelector("[data-my-refresh]"); if(rb)rb.click();
    },350);
  });
+})();
+</script>
+<script>
+/* VIP 3D Mini App button (Петро 2026-12-19): one photo -> VIP credit ->
+   3D model (.glb) + 360 video, or Cinema. Server stamps/consumes credit. */
+(function(){
+"use strict";
+var panel=document.getElementById("inapp-vip3d"); if(!panel)return;
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+var UPLOAD="https://odesit-stats.odesit-studio.workers.dev/api/upload";
+var mode="exploded", prepared=null, busy=false, preparing=false, idem=null, previewUrl=null;
+var balanceEl=document.getElementById("vip3d-balance"),
+    fileInput=document.getElementById("vip3d-file"),
+    preview=document.getElementById("vip3d-preview"),
+    previewImg=document.getElementById("vip3d-preview-img"),
+    fileInfo=document.getElementById("vip3d-file-info"),
+    taskEl=document.getElementById("vip3d-task"),
+    submit=document.getElementById("vip3d-submit"),
+    buy=document.getElementById("vip3d-buy"),
+    msg=document.getElementById("vip3d-msg"),
+    progress=document.getElementById("vip3d-progress"),
+    fill=document.getElementById("vip3d-fill"),
+    stage=document.getElementById("vip3d-stage");
+function haptic(kind,val){try{if(tg&&tg.HapticFeedback){if(kind==="impact")tg.HapticFeedback.impactOccurred(val);else tg.HapticFeedback.notificationOccurred(val);}}catch(e){}}
+function fmtSize(b){return b>1048576?(b/1048576).toFixed(1)+" МБ":Math.max(1,Math.round(b/1024))+" КБ";}
+function showMsg(t,isErr){msg.textContent=t||"";msg.style.display=t?"block":"none";if(isErr)msg.setAttribute("data-error","1");else msg.removeAttribute("data-error");}
+function setProgress(pc,text){progress.style.display="block";fill.style.width=Math.max(0,Math.min(100,pc))+"%";stage.textContent=text||"";}
+function hideProgress(){progress.style.display="none";fill.style.width="0%";}
+function newIdem(){return "vip-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
+function submitLabel(){submit.textContent=mode==="cinema"?"🎬 Зробити кіно з фото":"🧊 Зробити 3D-модель + відео 360°";}
+function setBalance(v){
+  if(v===null||v===undefined)balanceEl.textContent="👑 VIP-кредити: безліміт власника";
+  else balanceEl.textContent="👑 VIP-кредитів: "+v+(Number(v)>0?" · вистачить на "+v+" VIP-заявку(и)":" · купи VIP у тарифах");
+  buy.style.display=(v!==null&&v!==undefined&&Number(v)<=0)?"block":"none";
+}
+function refreshBalance(){
+  if(!tg||!tg.initData){balanceEl.textContent="👑 VIP-кредити: відкрий застосунок у Telegram";return;}
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"tariffs",initData:tg.initData})})
+  .then(function(r){return r.json();})
+  .then(function(j){var e=j&&j.entitlement;if(e)setBalance(e.vip_credits_remaining);})
+  .catch(function(){balanceEl.textContent="👑 VIP-кредити: не вдалося перевірити";});
+}
+panel.querySelectorAll("[data-vip-mode]").forEach(function(b){
+  b.addEventListener("click",function(){
+    mode=b.dataset.vipMode; idem=null;
+    panel.querySelectorAll("[data-vip-mode]").forEach(function(x){
+      var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");});
+    submitLabel();haptic("impact","light");
+  });
+});
+document.querySelectorAll("[data-vip-open]").forEach(function(a){
+  a.addEventListener("click",function(){
+    setTimeout(function(){panel.scrollIntoView({behavior:"smooth",block:"start"});refreshBalance();},380);
+  });
+});
+function loadBitmap(file){
+  if(window.createImageBitmap){
+    try{return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){return createImageBitmap(file);});}catch(e){}
+  }
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){resolve(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode"));};
+    img.src=url;
+  });
+}
+function prepareFile(file){
+  var name=(file.name||"photo.jpg").toLowerCase();
+  var heic=/\.(heic|heif)$/.test(name)||/image\/hei[cf]/.test(file.type||"");
+  var valid=/\.(jpe?g|png|webp)$/.test(name)&&["image/jpeg","image/png","image/webp"].indexOf(file.type)>-1;
+  if(!heic&&!valid)return Promise.reject(new Error("Для VIP 3D потрібне фото JPG, PNG, WebP або HEIC з iPhone."));
+  if(valid&&file.size<=8*1048576)return Promise.resolve(file);
+  return loadBitmap(file).then(function(bmp){
+    var w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+    if(!w||!h)throw new Error("decode");
+    var scale=Math.min(1,2048/Math.max(w,h));
+    var canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    var ctx=canvas.getContext("2d");ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bmp,0,0,canvas.width,canvas.height);
+    if(bmp.close)try{bmp.close();}catch(e){}
+    return new Promise(function(resolve,reject){
+      canvas.toBlob(function(blob){
+        if(!blob){reject(new Error("convert"));return;}
+        resolve(new File([blob],name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));
+      },"image/jpeg",0.92);
+    });
+  }).catch(function(e){
+    if(valid&&file.size<=20*1048576)return file;
+    throw new Error(heic?"Не вдалося прочитати HEIC у застосунку. Обери це фото ще раз або збережи його як JPG.":"Не вдалося підготувати фото. Спробуй інше JPG/PNG/WebP.");
+  });
+}
+fileInput.addEventListener("change",function(){
+  var file=fileInput.files&&fileInput.files[0]; if(!file)return;
+  preparing=true;prepared=null;idem=null;submit.disabled=true;showMsg("Готую фото…");hideProgress();
+  prepareFile(file).then(function(out){
+    if(out.size>20*1048576)throw new Error("Фото завелике навіть після підготовки (максимум 20 МБ).");
+    prepared=out;
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewUrl=URL.createObjectURL(out);previewImg.src=previewUrl;preview.style.display="block";
+    fileInfo.textContent="✅ "+out.name+" · "+fmtSize(out.size)+" · 1 фото готове";
+    showMsg("Фото готове. Натисни кнопку нижче — спишеться 1 VIP-кредит.");
+    haptic("notify","success");
+  }).catch(function(e){
+    prepared=null;preview.style.display="none";showMsg("⚠️ "+e.message,true);haptic("notify","error");
+  }).then(function(){preparing=false;submit.disabled=false;try{fileInput.value="";}catch(e){}});
+});
+submit.addEventListener("click",function(){
+  if(busy||preparing)return;
+  if(!tg||!tg.initData){showMsg("⚠️ Відкрий застосунок у Telegram через бота, щоб заявка пішла від твого імені.",true);return;}
+  if(!prepared){showMsg("⚠️ Спочатку обери 1 фото предмета.",true);
+    document.getElementById("vip3d-attach-wrap").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  busy=true;submit.disabled=true;buy.style.display="none";showMsg("");
+  if(!idem)idem=newIdem();
+  var fd=new FormData();
+  fd.append("initData",tg.initData);fd.append("file",prepared,prepared.name);
+  fd.append("purpose","vip_3d");fd.append("mode",mode);
+  fd.append("task",String(taskEl.value||"").trim());
+  fd.append("text","VIP 3D / КІНО з Mini App");fd.append("idempotency_key",idem);
+  fd.append("file_index","0");fd.append("file_total","1");fd.append("lang","uk");
+  var xhr=new XMLHttpRequest();xhr.open("POST",UPLOAD,true);
+  setProgress(3,"⬆️ Завантажую фото… 3%");haptic("impact","medium");
+  try{if(tg.enableClosingConfirmation)tg.enableClosingConfirmation();}catch(e){}
+  xhr.upload.onprogress=function(ev){
+    if(ev.lengthComputable){var pc=Math.max(3,Math.min(95,Math.round(ev.loaded/ev.total*100)));
+      setProgress(pc,"⬆️ Завантажую фото… "+pc+"%");}
+  };
+  xhr.onload=function(){
+    busy=false;submit.disabled=false;
+    try{if(tg.disableClosingConfirmation)tg.disableClosingConfirmation();}catch(e){}
+    var j=null;try{j=JSON.parse(xhr.responseText||"null");}catch(e){}
+    if(xhr.status>=200&&xhr.status<300&&j&&j.ok){
+      setProgress(100,"✅ VIP-заявку прийнято");
+      if(j.vip_credits_remaining!==undefined)setBalance(j.vip_credits_remaining);
+      showMsg(j.duplicate?"✅ Ця VIP-заявка вже в роботі. Статус — у «Мої заявки».":"✅ VIP-заявку прийнято! Статус і результат будуть у «Мої заявки», бот також напише в чат.");
+      haptic("notify","success");prepared=null;idem=null;preview.style.display="none";taskEl.value="";
+      setTimeout(function(){var rb=document.querySelector("[data-my-refresh]");if(rb)rb.click();
+        var my=document.getElementById("inapp-my");if(my)my.scrollIntoView({behavior:"smooth",block:"start"});},700);
+    }else{
+      hideProgress();
+      var err=(j&&j.error)?String(j.error):("код "+xhr.status);
+      showMsg("⚠️ "+err,true);haptic("notify","error");
+      if(j&&j.vip_required){setBalance(0);buy.style.display="block";}
+    }
+  };
+  xhr.onerror=function(){
+    busy=false;submit.disabled=false;hideProgress();
+    try{if(tg.disableClosingConfirmation)tg.disableClosingConfirmation();}catch(e){}
+    showMsg("⚠️ Немає зв'язку зі студією. Натисни кнопку ще раз — повтор не спише другий кредит.",true);
+    haptic("notify","error");
+  };
+  xhr.send(fd);
+});
+submitLabel();refreshBalance();
 })();
 </script>
 </body>
