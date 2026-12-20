@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі СТАРТ $19 за 15 роликів без водяного знака.">
+<meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі МАКСИМУМ $49 — 45 роликів, повний доступ без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#060607">
 <meta name="referrer" content="no-referrer">
@@ -501,7 +501,7 @@ body{background-color:#060607;color:#f7f1e3;
 #page-home .home-top{justify-content:flex-end}
 #page-home .home-logo,#page-home .home-brand{display:none}
 
-/* Головна золота капсула + оплата СТАРТ */
+/* Головна золота капсула + оплата МАКСИМУМ */
 .self-cta,#video-submit-btn,#service-submit-btn,.pay-choice-btn#pay-choice-stars,#paypal-check{
  background:linear-gradient(135deg,#E5C158 0%,#B88A28 100%)!important;color:#1d1402!important;
  border:0!important;border-radius:999px!important;font-weight:900;
@@ -625,7 +625,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <a class="self-cta" href="#manage/video" data-goto="manage/video">🎬 Змонтувати 1 безкоштовний ролик</a>
     <div class="self-note">До 20 секунд · з водяним знаком · без оплати</div>
     <a class="self-vip-cta" href="#manage/content" data-goto="manage/content" data-vip-open="1">👑 Зробити 3D з 1 фото · VIP</a>
-    <div class="self-note">Кіношне 3D-відео 360° · $15 / 1 або $79 / 10</div>
+    <div class="self-note">Кіношне 3D-відео 360° · $15 / 1 або $15 / 10</div>
   </div>
   <div class="home-steps">
     <div class="home-step"><i>1</i><p>Завантаж 2–6 файлів або тему</p></div>
@@ -817,7 +817,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 </form>
 <p class="msg" data-msg="video"></p>
 <div id="video-next"></div>
-<p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі СТАРТ водяний знак прибирається і відкривається 15 роликів.</p>
+<p class="note">Тестовий ролик — до 20 секунд, з водяним знаком. У тарифі МАКСИМУМ водяний знак прибирається і відкривається повний доступ: 45 роликів.</p>
 </div>
 <div class="inapp" id="inapp-vip3d">
 <h3>👑 VIP 3D / КІНО з 1 фото</h3>
@@ -855,8 +855,8 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <button type="button" id="vip3d-submit">🧊 Зробити 3D-відео 360°</button>
 <div id="vip3d-progress"><div class="bar"><div id="vip3d-fill"></div></div><p class="file-info" id="vip3d-stage" data-no-i18n="1"></p></div>
 <p class="msg" id="vip3d-msg" data-no-i18n="1" aria-live="polite"></p>
-<button type="button" id="vip3d-buy" data-goto="profile">👑 Купити VIP: $15 / 1 або $79 / 10</button>
-<p class="note">VIP окремо від ТЕСТ/СТАРТ/ПРОФІ: $15 за 1 або $79 за 10, кредити не згорають. Чесно: з одного фото задня сторона і дрібні деталі добудовуються приблизно.</p>
+<button type="button" id="vip3d-buy" data-goto="profile">👑 Купити разовий VIP-рендер: $15 / 1 ролик</button>
+<p class="note">Разовий VIP-рендер окремо: $15 за 1 ролик 360°, кредит не згорає. Чесно: з одного фото задня сторона і дрібні деталі добудовуються приблизно.</p>
 </div>
 <div class="inapp" id="inapp-my">
 <h3>📨 Мої заявки і статуси</h3>
@@ -916,7 +916,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <p>План на 7 або 30 днів під твій бізнес: теми, хуки і дати. Біля кожного пункту плану у «Мої заявки» — кнопка «Зробити відео».</p>
 <div class="biz-cards">
 <div class="biz-card"><b>📅 План на 7 днів</b><span>Безкоштовно у тесті разом з аналізом</span></div>
-<div class="biz-card"><b>🗓 План на 30 днів</b><span>У пакетах від СТАРТ: рілс і сторіз щодня</span></div>
+<div class="biz-card"><b>🗓 План на 30 днів</b><span>У тарифі МАКСИМУМ: рілс і сторіз щодня</span></div>
 </div>
 <button type="button" data-biz-order="content_plan">📅 Замовити контент-план</button>
 <button type="button" data-goto="manage/video" style="margin-top:8px">🎬 Зробити відео</button>
@@ -1131,16 +1131,12 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   <div class="plans">
     <button type="button" class="plan" data-free-plan="1"><span class="price">🎁 $0</span><span class="name">ТЕСТ</span>
       <ul><li>1 ролик до 20 секунд</li><li>З водяним знаком</li><li>Без оплати і зобов'язань</li></ul></button>
-    <button type="button" class="plan hot" data-stars="start"><span class="badge">🔥 Найкращий старт</span><span class="price">🚀 $19 · 1500 ⭐</span><span class="name">СТАРТ · одноразово</span>
-      <ul><li>15 відео без водяного знака</li><li>Стиль субтитрів на вибір</li><li>Пріоритет у черзі</li><li>Кредити не згорають</li></ul></button>
-    <button type="button" class="plan premium" data-stars="profi"><span class="badge">👑 Для щоденного контенту</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">ПРОФІ / місяць</span>
-      <ul><li>45 відео на місяць без водяного знака</li><li>4K 2160×3840 · 60 FPS</li><li>Озвучка + музика</li><li>Субтитри слово за словом</li></ul></button>
+    <button type="button" class="plan premium" data-stars="maximum"><span class="badge">👑 Повний доступ до всіх функцій</span><span class="price">💎 $49/міс · 3850 ⭐</span><span class="name">МАКСИМУМ / місяць</span>
+      <ul><li>45 роликів на місяць без водяного знака</li><li>Розмовні Reels із заміною та блюром фону</li><li>Субтитри Verba Liquid Glass / CapCut Pro</li><li>Живі B-Roll + Авто-мікс Фото+Відео</li><li>VIP 3D обліт 360° · 4K 2160×3840 · 60 FPS</li></ul></button>
     <button type="button" class="plan premium" data-stars="vip1"><span class="badge">👑 Тест-пакет</span><span class="price">👑 $15 · 1180 ⭐</span><span class="name">VIP 3D / КІНО · 1 ролик</span>
       <ul><li>Готовий MP4: плавний кіношний обліт 360° з 1 фото</li><li>Чорна 3D-студія, без різких склейок</li><li>або кіношний сюжет з фото без слоу-мо</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредит не згорає</li></ul></button>
-    <button type="button" class="plan premium" data-stars="vip10"><span class="badge">👑 Вигідніше</span><span class="price">👑 $79 · 6200 ⭐</span><span class="name">VIP 3D / КІНО · 10 роликів</span>
-      <ul><li>10 роликів: плавний кіношний обліт 360° з 1 фото</li><li>Чорна 3D-студія, без різких склейок</li><li>або кіношний сюжет з фото</li><li>Full HD 60 FPS, без водяного знака</li><li>Кредити не згорають</li></ul></button>
   </div>
-  <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо кіношне 3D-відео.</b> Отримаєш готовий MP4-ролик: 🎬 один плавний обліт камери по колу на 360° (Full HD 60 FPS, чорна студія, без різких склейок). 💎 Тест: $15 / 1 ролик · Пакет: $79 / 10 роликів.<br>Чесно: відео генерується з одного фото, тому задня сторона і дрібні деталі добудовуються приблизно.</p>
+  <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо кіношне 3D-відео.</b> Отримаєш готовий MP4-ролик: 🎬 один плавний обліт камери по колу на 360° (Full HD 60 FPS, чорна студія, без різких склейок). 💎 Разовий VIP-рендер: $15 / 1 ролик.<br>Чесно: відео генерується з одного фото, тому задня сторона і дрібні деталі добудовуються приблизно.</p>
 
 
   <button type="button" id="paypal-check" hidden>✅ Я оплатив PayPal — перевірити</button>
@@ -1920,10 +1916,8 @@ else tick();
  // Amounts are server-side fixed (Stars invoice / PayPal checkout).
  (function(){
    var PLANS={
-     start:{name:"СТАРТ",usd:19,stars:1500},
-     profi:{name:"ПРОФІ",usd:49,stars:3850},
-     vip1:{name:"VIP 3D / КІНО · 1 ролик 360°",usd:15,stars:1180},
-     vip10:{name:"VIP 3D / КІНО · 10 роликів 360°",usd:79,stars:6200}
+     maximum:{name:"МАКСИМУМ",usd:49,stars:3850},
+     vip1:{name:"VIP 3D / КІНО · 1 ролик 360°",usd:15,stars:1180}
    };
    var paypalPlans={}, current=null;
    // PayPal is offered only when the server confirms this exact plan price
@@ -2174,10 +2168,10 @@ else tick();
  function upsellHtml(r){
    var paidLocal=false;
    try{paidLocal=!!localStorage.getItem("odesit-paid-plan");}catch(e){}
-   var paidPlan=/premium|profi|business|studio/.test(String(r.plan||r.subscription_plan||""));
+   var paidPlan=/premium|maximum|profi|business|studio/.test(String(r.plan||r.subscription_plan||""));
    if(paidLocal||paidPlan||r.is_premium===true||r.watermark===false||
       (r.pipeline&&r.pipeline.watermark===false))return "";
-   return '<button type="button" data-upsell-start="1" style="width:100%;margin-top:12px;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;line-height:1.3">✨ Прибрати водяний знак і відкрити 15 роликів за $19</button>';
+   return '<button type="button" data-upsell-start="1" style="width:100%;margin-top:12px;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:17px;line-height:1.3">✨ Прибрати водяний знак: МАКСИМУМ — 45 роликів, повний доступ за $49</button>';
  }
  function reqLine(r,inbox){
    var btns="";
@@ -2282,7 +2276,7 @@ else tick();
      btn.addEventListener("click",function(){
        if(window.showPage)window.showPage("profile",true);
        setTimeout(function(){
-         var planBtn=document.querySelector('[data-stars="start"]');
+         var planBtn=document.querySelector('[data-stars="maximum"]');
          if(planBtn){planBtn.scrollIntoView({behavior:"smooth",block:"center"});planBtn.click();}
        },400);
      });
