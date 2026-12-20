@@ -4626,10 +4626,15 @@ h2 .sub,.pagetitle .sub{color:var(--muted2)!important}
    bar or Telegram native top buttons. Original .wrap spacing (18px top /
    112px bottom for the fixed nav) is preserved underneath. */
 body{
-  padding-top:calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + 8px);
+  /* Petro 2026-12-20 23:58: top gap too large. tg safe-area and
+     env(safe-area) are the SAME device inset (do not add both), and
+     .wrap already added env+18 underneath. Take max() once + Telegram
+     content inset (native buttons) + 2px, and trim .wrap top to 10px. */
+  padding-top:calc(var(--tg-content-safe-area-inset-top, 0px) + max(var(--tg-safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 2px);
   padding-bottom:calc(var(--tg-safe-area-inset-bottom, 0px) + 12px);
 }
 nav{bottom:calc(var(--tg-safe-area-inset-bottom, 0px) + 12px)!important}
+.wrap{padding-top:10px!important}
 /* Zero-latency touch: no 300ms tap delay, no tap highlight flash. */
 button,a,[role="button"],label,input,select,textarea{
   touch-action:manipulation;
@@ -4734,13 +4739,13 @@ input,textarea,select,.foldertools input,.carform input,.carform select,.support
 #tree-lights{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
  animation:treeBgIn .6s cubic-bezier(.22,1,.36,1) both}
 #tree-lights .tl-wire{position:absolute;left:0;right:0;width:100%;height:30px;
- top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+ top:calc(max(var(--tg-safe-area-inset-top,0px),env(safe-area-inset-top,0px)) + 2px)}
 #tree-lights .tl-bulb{position:absolute;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,#FFF7D6 0 35%,rgba(251,191,36,.55) 60%,transparent 72%);
  box-shadow:0 0 14px 5px rgba(251,191,36,.5);
  transform:translate(-50%,-50%);
  animation:tlTwinkle var(--d,3.5s) ease-in-out var(--dl,0s) infinite alternate}
-#tree-lights .tl-g{width:5px;height:5px;margin-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+#tree-lights .tl-g{width:5px;height:5px;margin-top:calc(max(var(--tg-safe-area-inset-top,0px),env(safe-area-inset-top,0px)) + 2px)}
 @keyframes tlTwinkle{from{opacity:.45;transform:translate(-50%,-50%) scale(.75)}
  to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){
