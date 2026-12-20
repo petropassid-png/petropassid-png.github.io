@@ -3111,9 +3111,8 @@ function submitTopic(task,subs,voice,cover,style,lang){
 /* Resumable chunked upload (2026-12-19): 2 MiB chunks, state + file
    blobs in IndexedDB, mirror in localStorage. Closing Telegram / the
    Mini App loses nothing: on return the upload resumes from the parts
-   the server already has. fetch keepalive is tried first (browsers cap
-   keepalive bodies at ~64 KiB, so a 2 MiB chunk falls back to a normal
-   fetch automatically). */
+   the server already has. No keepalive (iOS WebView stalls on it);
+   every request has a timeout and retries. */
 var CHUNK_BYTES=2*1024*1024;
 function idbOpen(){
   return new Promise(function(resolve,reject){
@@ -3141,7 +3140,11 @@ function idbSave(rec){
     id:rec.id,percent:rec.percent||0,requestId:rec.requestId||null,
     files:rec.files.map(function(f){return {name:f.name,size:f.size,
       session_id:f.session_id||null,done:!!f.done};}),at:Date.now()}));}catch(e){}
-  return idbTx("readwrite",function(store){store.put(rec);}).catch(function(){});
+  /* IndexedDB on iOS WebView can stall; saving resume state must never
+     block the transfer itself (2026-12-20 upload stall). */
+  return Promise.race([
+    idbTx("readwrite",function(store){store.put(rec);}).catch(function(){}),
+    new Promise(function(r){setTimeout(r,2500);})]);
 }
 function idbDelete(id){
   try{localStorage.removeItem("odesit-upload-state");}catch(e){}
@@ -3151,23 +3154,50 @@ function idbAll(){
   return idbTx("readonly",function(store){return store.getAll();})
     .then(function(v){return v||[];}).catch(function(){return [];});
 }
+/* No keepalive anywhere in upload: iOS Telegram WebView can leave a
+   keepalive fetch pending forever (small file under the 64 KiB cap took
+   that path and the upload silently stalled, 2026-12-20). Every request
+   gets a hard timeout so a stalled connection retries instead. */
+function fetchTimeout(url,opts,ms){
+  if(window.AbortController){
+    var ctl=new AbortController();
+    opts.signal=ctl.signal;
+    var timer=setTimeout(function(){try{ctl.abort();}catch(e){}},ms);
+    return fetch(url,opts).then(function(r){clearTimeout(timer);return r;},
+      function(e){clearTimeout(timer);throw e;});
+  }
+  return fetch(url,opts);
+}
 function apiJson(path,body){
-  return fetch(UPLOAD+path,{method:"POST",keepalive:true,
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(Object.assign({initData:tg.initData},body))})
-  .then(function(r){return r.json().catch(function(){return null;})
-    .then(function(j){return {status:r.status,j:j};});});
+  var attempt=0;
+  function once(){
+    attempt++;
+    return fetchTimeout(UPLOAD+path,{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(Object.assign({initData:tg.initData},body))},30000)
+    .then(function(r){return r.json().catch(function(){return null;})
+      .then(function(j){return {status:r.status,j:j};});})
+    .then(function(res){
+      if(res.status>=500&&attempt<3)
+        return sleep(1000*attempt).then(once);
+      return res;
+    })
+    .catch(function(e){
+      if(attempt<3)return sleep(1000*attempt).then(once);
+      throw e;
+    });
+  }
+  return once();
 }
 function sendChunk(sessionId,part,blob){
   var url=UPLOAD+"/chunk?session="+encodeURIComponent(sessionId)+"&part="+part;
-  var opts={method:"POST",keepalive:true,
+  /* Generous per-chunk budget for slow operator links, but bounded:
+     a hung connection aborts and the caller's retry loop resends. */
+  var ms=Math.min(180000,Math.max(60000,blob.size/20));
+  return fetchTimeout(url,{method:"POST",
     headers:{"Content-Type":"application/octet-stream","X-Init-Data":tg.initData},
-    body:blob};
-  return fetch(url,opts).catch(function(e){
-    /* keepalive body cap in browsers: retry the same chunk normally */
-    opts.keepalive=false;
-    return fetch(url,opts);
-  }).then(function(r){
+    body:blob},ms)
+  .then(function(r){
     return r.json().catch(function(){return null;})
       .then(function(j){return {status:r.status,j:j};});
   });
@@ -3202,6 +3232,15 @@ function processUpload(rec){
     });
     return t+(partBytes||0);
   }
+  function failCancelled(){
+    /* Owner cancelled this pack: drop the saved upload so reopening
+       the app never resurrects it. */
+    rec._running=false;
+    closingGuard(false);
+    idbDelete(rec.id);
+    done(false);
+    showMsg("🛑 Завантаження скасовано. Відео не монтується.",true);
+  }
   function failKeep(msg){
     rec._running=false;
     idbSave(rec);
@@ -3232,8 +3271,12 @@ function processUpload(rec){
       text:rec.text,task:rec.task,subs:rec.subs,subtitles:rec.subs,
       voice:rec.voice,cover:rec.cover,style:rec.style,lang:rec.lang,
       file_index:index,file_total:total,request_id:rec.requestId||"",
-      session_id:f.session_id||""})
+      session_id:f.session_id||"",resumed:!!rec._resumed})
     .then(function(res){
+      if(res.status===410){
+        failCancelled();
+        return null;
+      }
       if(res.status===401){
         failKeep("⚠️ Сесія Telegram застаріла. Закрий і відкрий застосунок з бота.");
         return null;
@@ -3270,6 +3313,7 @@ function processUpload(rec){
                 progress(sentBytes(index+1,0));
                 return idbSave(rec).then(function(){oneFile(index+1);});
               }
+              if(cres.status===410){failCancelled();return null;}
               if(cres.status===409&&cres.j&&cres.j.received){
                 received={};
                 cres.j.received.forEach(function(p){received[p]=true;});
@@ -3300,6 +3344,7 @@ function processUpload(rec){
                   return nextPart();
                 });
               }
+              if(cres.status===410){failCancelled();return null;}
               if(cres.status===401){
                 failKeep("⚠️ Сесія Telegram застаріла. Закрий і відкрий застосунок з бота.");
                 return null;
@@ -3332,6 +3377,7 @@ setTimeout(function(){
     }).sort(function(a,b){return (b.created||0)-(a.created||0);})[0];
     if(!rec||busy)return;
     busy=true;
+    rec._resumed=true;
     if(submitBtn){submitBtn.disabled=true;submitBtn.classList.add("sending");}
     setStep(3);
     showMsg("↩️ Знайшов незавершене завантаження ("+(rec.percent||0)+
