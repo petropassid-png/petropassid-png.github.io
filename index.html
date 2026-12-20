@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі МАКСИМУМ $49 — 45 роликів, повний доступ без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#F7F3EA">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
 <title>Odesit AI Studio — монтаж відео командою AI-агентів</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -624,6 +624,7 @@ nav button.on{color:var(--champagne)!important;background:rgba(255,255,255,.06)!
 input,textarea,select{background:rgba(255,255,255,.04)!important;border:1px solid var(--glass-border)!important;color:#FAFAFA!important;border-radius:16px!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
 <div id="odesit-splash" aria-hidden="true"><div class="sp-inner"><div class="sp-halo"></div><svg class="sp-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="44" stroke="#ffffff" stroke-width="2.6"/><ellipse cx="60" cy="60" rx="27" ry="44" stroke="#ffffff" stroke-width="2.6"/><path d="M34 44 L74 24 L96 42 M24 76 L62 98 L88 82" stroke="#D4AF37" stroke-width="2.6" stroke-linejoin="round"/></svg><div class="sp-name">ODESIT</div><div class="sp-sub">AI STUDIO</div></div></div>
@@ -1236,8 +1237,8 @@ function safe(fn){ try{ fn(); }catch(e){} }
 if (tg) {
   safe(function(){ tg.ready(); });
   safe(function(){ tg.expand(); });
-  safe(function(){ tg.setHeaderColor("#09090B"); });
-  safe(function(){ tg.setBackgroundColor("#09090B"); });
+  safe(function(){ tg.setHeaderColor("#F7F3EA"); });
+  safe(function(){ tg.setBackgroundColor("#F7F3EA"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
 var PAGES = ["home","manage","ai","profile"];
@@ -1259,7 +1260,7 @@ function showPage(name, push){
   document.body.dataset.page = name;
   if (window.__odesitBgPage) window.__odesitBgPage(name, sec);
   if (name === "manage" && sec) document.body.dataset.section = sec; else delete document.body.dataset.section;
-  safe(function(){ if(tg){ var c = "#09090B"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
+  safe(function(){ if(tg){ var c = "#F7F3EA"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } });
   document.querySelectorAll(".secchips button").forEach(function(b){ b.classList.toggle("on", b.dataset.sec === sec); });
   document.querySelectorAll("nav button").forEach(function(b){
     var on = b.dataset.page === name;
@@ -4480,5 +4481,101 @@ submit.addEventListener("click",function(){
 submitLabel();refreshBalance();
 })();
 </script>
+<style id="milk-emerald-2026-12-20">
+/* Петро 2026-12-20 23:10: варіант 1 «Молочний + смарагд».
+   Світлий редакційний дизайн: Playfair Display заголовки, Inter текст,
+   молочний фон, смарагдові кнопки/іконки, без золотистих текстів.
+   Тільки візуал: логіка, завантаження, тарифи й оплата без змін. */
+:root{--milk:#F7F3EA;--paper:#FFFEFA;--ink:#173B2C;--ink2:#24352D;--muted2:#68766E;--emerald:#0B6B4F;--emerald-dark:#084C38;--emerald-soft:#E3EFE7;--line:#D9DED3}
+html,body{background:var(--milk)!important}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important;color:var(--ink2)!important;background-image:none!important;letter-spacing:-.01em}
+h1,h2,h3,.pagetitle,.lux-name,.plan .price,.self-hero h1,.statcard b,.owner-card b{font-family:"Playfair Display",Georgia,"Times New Roman",serif!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+p,.sub,.note,.self-note,.file-info,.pay-choice-sub{color:var(--muted2)!important}
+a{color:var(--emerald)}
+.wrap{max-width:480px;padding-left:20px;padding-right:20px}
+.spruce-branch,#ny-bg,#ny-garland,#ny-snow,#bg-photo{display:none!important}
+.lux-brand{margin:16px 0 24px;align-items:flex-start;text-align:left}
+.lux-brand .lux-emblem{width:52px;height:52px;filter:none}
+.lux-brand .lux-emblem circle,.lux-brand .lux-emblem ellipse,.lux-brand .lux-emblem path{stroke:var(--emerald)!important}
+.lux-brand .lux-name{font-size:30px;letter-spacing:.08em;background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
+.lux-brand .lux-sub{color:var(--muted2)!important;letter-spacing:.42em;text-indent:0}
+.lux-brand .lux-line{background:var(--line)!important;margin-left:0}
+#lang-select{color:var(--emerald-dark)!important}
+.plan,.inapp,.panel,.info,.self-hero,#page-home .home-card,#page-home .home-step,.foldercard,.bizcard,.biz-card,.owner-box,.pay-choice,.support-panel,.honest,.statcard,.fn-card,.card,.tile,.home-step,.owner-card,.mockpost,.team-compact,.inapp,.teachers-theme{
+ background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:24px!important;color:var(--ink2)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 18px 45px rgba(23,59,44,.08)!important}
+.self-hero{padding:32px 24px 26px;text-align:left}
+.self-tag{background:var(--emerald-soft)!important;border:1px solid #C7DCCF!important;color:var(--emerald-dark)!important;letter-spacing:.14em}
+.self-hero h1{font-size:42px;line-height:1.05}
+.hero-num{color:var(--emerald)!important;font-family:"Playfair Display",Georgia,serif!important}
+.self-hero p{margin:0;color:#52625A!important;font-size:16px;line-height:1.55}
+.self-cta,#video-submit-btn,#service-submit-btn,.pay-choice-btn#pay-choice-stars,#paypal-check,#vip3d-submit,.inapp button[type=submit],.support-panel .send{
+ background:var(--emerald)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 14px 30px rgba(11,107,79,.22)!important;
+ transition:transform .28s cubic-bezier(.22,1,.36,1),background .28s cubic-bezier(.22,1,.36,1)!important}
+.self-cta:hover,#video-submit-btn:hover{background:var(--emerald-dark)!important}
+.self-vip-cta,.self-links a,.channel-btn,.pay-choice-btn,.pay-choice-cancel,#vip3d-buy{
+ background:transparent!important;border:1px solid #BFD3C7!important;color:var(--emerald-dark)!important;box-shadow:none!important;border-radius:999px!important}
+button,a,.plan,.card,.tile,.foldercard{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s cubic-bezier(.22,1,.36,1),background .28s cubic-bezier(.22,1,.36,1)!important}
+button:active,a:active,.plan:active,.card:active,.tile:active,.foldercard:active,.self-cta:active,.self-vip-cta:active{transform:scale(.97)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--emerald)!important;outline-offset:2px}
+.plan .price{font-size:38px;font-variant-numeric:tabular-nums;background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
+.plan.hot{border:1.5px solid var(--emerald)!important;box-shadow:0 18px 45px rgba(11,107,79,.14)!important}
+.plan .badge{background:var(--emerald)!important;color:#fff!important;box-shadow:none!important}
+.plan ul li::before{color:var(--emerald)!important}
+input,textarea,select,.foldertools input,.carform input,.carform select,.support-panel textarea,.dcomposer textarea{
+ background:#fff!important;border:1px solid var(--line)!important;color:var(--ink2)!important;border-radius:16px!important}
+input::placeholder,textarea::placeholder{color:#8A968E!important}
+#video-upload-form .attach-btn,#vip3d-attach-btn{background:#fff!important;border:1.5px dashed #9DBEAC!important;color:var(--emerald-dark)!important;border-radius:20px!important}
+#video-upload-form .opts label,.svc-plats label{border:1px solid var(--line)!important;background:#fff!important;color:var(--ink2)!important}
+#video-steps span{border-color:var(--line)!important;color:var(--muted2)!important;background:#fff}
+#video-steps span.on{border-color:var(--emerald)!important;background:var(--emerald-soft)!important;color:var(--emerald-dark)!important}
+#video-steps span.done{border-color:var(--emerald)!important;color:var(--emerald)!important}
+#video-attached{border-color:var(--emerald)!important;background:var(--emerald-soft)!important}
+#video-attached b{color:var(--emerald-dark)!important}
+#video-file-list .vf{border-color:var(--line)!important;background:#fff}
+.bar,#upload-progress .bar,#vip3d-progress .bar{background:#E1E7DE!important}
+.bar i,#upload-progress .fill,#vip3d-fill{background:var(--emerald)!important;transition:width .35s cubic-bezier(.22,1,.36,1)!important}
+.chip,.fn-status,.room,.steps span i{background:var(--emerald-soft)!important;border-color:#C7DCCF!important;color:var(--emerald-dark)!important}
+.steps span.done i,.step .num,#page-home .home-step i{background:var(--emerald)!important;color:#fff!important}
+.foldercard .ic,.toolrow .ic,.home-step i{background:var(--emerald-soft)!important;border:1px solid #C7DCCF!important;color:var(--emerald-dark)!important}
+.svc-type,.svc-chips button,#vip3d-modes button,.secchips button,.langbar button,.bg-opt{
+ background:#fff!important;border:1px solid var(--line)!important;color:var(--ink2)!important}
+.svc-type.on,.svc-chips button.on,#vip3d-modes button.on,.secchips button.on,.langbar button.on{
+ background:var(--emerald-soft)!important;border-color:var(--emerald)!important;color:var(--emerald-dark)!important}
+#vip3d-balance{background:var(--emerald-soft)!important;border-color:#C7DCCF!important;color:var(--emerald-dark)!important}
+nav{background:rgba(255,254,250,.88)!important;border:1px solid var(--line)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 45px rgba(23,59,44,.14)!important}
+nav button{color:var(--muted2)!important}
+nav button.on{color:var(--emerald-dark)!important;background:var(--emerald-soft)!important;box-shadow:inset 0 0 0 1px #C7DCCF!important}
+.nav-ic{stroke:var(--emerald)!important;stroke-width:1.5}
+.support-fab{background:var(--emerald)!important;color:#fff!important;border-color:var(--emerald)!important;box-shadow:0 14px 30px rgba(11,107,79,.28)!important}
+.support-close{border-color:var(--line)!important;color:var(--emerald-dark)!important}
+.dbubble.me{background:var(--emerald)!important;color:#fff!important}
+.dbubble.ai{background:#fff!important;border-color:var(--line)!important;color:var(--ink2)!important}
+.dcomposer{background:rgba(255,254,250,.94)!important;border-color:var(--line)!important}
+.dcomposer button{background:var(--emerald-soft)!important;color:var(--emerald-dark)!important}
+.dcomposer button[type=submit]{background:var(--emerald)!important;color:#fff!important}
+details.more summary{background:#fff!important;border-color:var(--line)!important;color:var(--emerald-dark)!important}
+.teachers-theme{background:var(--paper)!important;color:var(--ink2)!important;border-color:var(--line)!important;background-image:none!important}
+.teachers-theme .panel h3,.teachers-theme .honest h3{color:var(--emerald-dark)!important}
+.teachers-theme .fn-actions a,.teachers-theme .free,.teachers-theme .tc-chips button.on,.teachers-theme .langbar button.on{background:var(--emerald)!important;color:#fff!important;box-shadow:none!important}
+#odesit-splash{background:var(--milk)!important}
+#odesit-splash .sp-inner{border-color:#BFD3C7!important;box-shadow:0 24px 60px rgba(23,59,44,.12),inset 0 0 25px rgba(11,107,79,.06)!important}
+#odesit-splash .sp-halo{background:radial-gradient(circle,rgba(11,107,79,.16) 0%,rgba(11,107,79,.08) 38%,transparent 72%)!important}
+#odesit-splash .sp-emblem{filter:none!important}
+#odesit-splash .sp-emblem circle,#odesit-splash .sp-emblem ellipse,#odesit-splash .sp-emblem path{stroke:var(--emerald)!important}
+#odesit-splash .sp-name{font-family:"Playfair Display",Georgia,serif!important;background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
+#odesit-splash .sp-sub{color:var(--muted2)!important}
+.self-hero h1,.self-hero p,.self-hero .self-note{text-align:left!important}.self-hero .self-tag{margin-left:0}nav button.on,nav button.on span{color:var(--emerald-dark)!important}.support-fab svg,.support-fab span{color:#fff!important;stroke:#fff!important}
+@media(min-width:769px){.wrap{max-width:840px}.lux-brand{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav{border-color:var(--line)!important;background:rgba(255,254,250,.9)!important;box-shadow:0 18px 45px rgba(23,59,44,.14)!important}
+nav button{color:var(--muted2)!important}nav button.on{color:var(--emerald-dark)!important;background:var(--emerald-soft)!important}
+.vip-download,a[download].vip-download,[data-my-list] [data-download]{background:var(--emerald)!important;color:#fff!important;border-radius:999px!important;box-shadow:0 14px 30px rgba(11,107,79,.22)!important}
+.prof{background:#fff!important;border-color:var(--line)!important;color:var(--ink2)!important}
+.plan{border-left:1px solid var(--line)!important}.plan.hot{border-left:1.5px solid var(--emerald)!important}
+.plan .name,.plan li,.plan p,.plan span{color:#52625A!important}.plan .name{color:var(--emerald-dark)!important;font-weight:800}
+h2 .sub,.pagetitle .sub{color:var(--muted2)!important}
+.plan::before{background:var(--emerald)!important;border-color:var(--emerald)!important}
+</style>
 </body>
 </html>
