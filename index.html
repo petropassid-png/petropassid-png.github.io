@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. 1 безкоштовний ролик до 20 секунд, далі МАКСИМУМ $49 — 45 роликів, повний доступ без водяного знака.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#F7F3EA">
+<meta name="theme-color" content="#EFECE6">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
 <title>Odesit AI Studio — монтаж відео командою AI-агентів</title>
@@ -13,6 +13,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="tree-bg.js?v=20261220"></script>
+<style id="tree-bg-early-2026-12-20">
+/* Petro 2026-12-20 23:39+23:41: snowy tree fixed background everywhere,
+   splash tree appears together with the emblem icon. */
+html{background:#EFECE6!important}
+#tree-bg{position:fixed;inset:0;z-index:-1;background-image:var(--tree-bg);background-size:cover;background-position:center bottom;background-repeat:no-repeat;pointer-events:none;animation:treeBgIn .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes treeBgIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+body #odesit-splash{background-color:#EFECE6!important;background-image:var(--tree-bg)!important;background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat!important}
+body #odesit-splash .sp-emblem{animation-delay:0s!important;animation-duration:.6s!important}
+body #odesit-splash .sp-inner{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){#tree-bg{animation:none}}
+</style>
 <script id="fullscreen-init-2026-12-20">
 /* Petro 2026-12-20 23:29: visuals reverted to pre-OLED version;
    keep ONLY true full-screen mode + performance fixes.
@@ -656,6 +668,8 @@ input,textarea,select{background:rgba(255,255,255,.04)!important;border:1px soli
 
 </head>
 <body>
+<div id="tree-bg" aria-hidden="true"></div>
+<script>if(window.__TREE_BG)document.documentElement.style.setProperty("--tree-bg","url("+window.__TREE_BG+")");</script>
 <div id="odesit-splash" aria-hidden="true"><div class="sp-inner"><div class="sp-halo"></div><svg class="sp-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="44" stroke="#ffffff" stroke-width="2.6"/><ellipse cx="60" cy="60" rx="27" ry="44" stroke="#ffffff" stroke-width="2.6"/><path d="M34 44 L74 24 L96 42 M24 76 L62 98 L88 82" stroke="#D4AF37" stroke-width="2.6" stroke-linejoin="round"/></svg><div class="sp-name">ODESIT</div><div class="sp-sub">AI STUDIO</div></div></div>
 <script>
 (function(){var el=document.getElementById("odesit-splash");if(!el)return;try{if(sessionStorage.getItem("odesit_splash_shown")==="1"){el.remove();return;}sessionStorage.setItem("odesit_splash_shown","1");}catch(e){}
@@ -4657,6 +4671,58 @@ button,a,[role="button"],label,input,select,textarea{
       }
     });
   }, {passive:true});
+})();
+</script>
+
+<style id="tree-bg-2026-12-20">
+/* Petro 2026-12-20 23:39: snowy white tree fixed background, frosted
+   white glass cards, dark green text sharp. 23:41: Dictator screen in
+   the same theme as the main app. Logic/fullscreen/perf untouched. */
+html{background:#EFECE6!important}
+body{background:transparent!important;background-image:none!important}
+.plan,.inapp,.panel,.info,.self-hero,#page-home .home-card,#page-home .home-step,.foldercard,.bizcard,.biz-card,.owner-box,.pay-choice,.support-panel,.honest,.statcard,.fn-card,.card,.tile,.home-step,.owner-card,.mockpost,.team-compact,.teachers-theme,.prof{
+ background:rgba(255,255,255,.60)!important;border:1px solid rgba(24,92,68,.14)!important;
+ -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+nav{background:rgba(255,255,255,.85)!important;border:1px solid rgba(24,92,68,.14)!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+input,textarea,select,.foldertools input,.carform input,.carform select,.support-panel textarea,.dcomposer textarea,
+#video-upload-form .attach-btn,#vip3d-attach-btn,#video-upload-form .opts label,.svc-plats label,
+.svc-type,.svc-chips button,#vip3d-modes button,.secchips button,.langbar button,.bg-opt,details.more summary{
+ background:rgba(255,255,255,.85)!important;border-color:rgba(24,92,68,.18)!important}
+.dbubble.ai{background:rgba(255,255,255,.72)!important;border-color:rgba(24,92,68,.14)!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dcomposer{background:rgba(255,255,255,.85)!important;border-color:rgba(24,92,68,.14)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#odesit-splash{background-color:#EFECE6!important;background-image:var(--tree-bg)!important;background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat!important}
+/* Dictator voice overlay: same tree + glass theme, no purple. */
+#dvo{background-color:#EFECE6!important;background-image:var(--tree-bg)!important;background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat!important;color:#173B2C!important}
+#dvo::before{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.35),transparent 55%)!important}
+#dvo .dvo-top{color:#0B6B4F!important;font-weight:700}
+#dvo .dvo-halo{background:radial-gradient(circle,rgba(11,107,79,.28) 0%,rgba(11,107,79,.10) 45%,transparent 70%)!important}
+#dvo .dvo-ring{border-color:rgba(11,107,79,.35)!important}
+#dvo .dvo-ball{background:rgba(255,255,255,.55)!important;
+ box-shadow:inset 0 0 0 1px rgba(24,92,68,.18),0 24px 60px rgba(23,59,44,.18)!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#dvo .dvo-ball::after{background:conic-gradient(from 0deg,transparent,rgba(11,107,79,.35),transparent 38%,rgba(255,255,255,.7),transparent 74%)!important}
+#dvo .dvo-avatar{border-color:rgba(255,255,255,.9)!important;box-shadow:0 18px 45px rgba(23,59,44,.25)!important}
+#dvo .dvo-label,#dvo .dvo-cap{color:#173B2C!important;background:rgba(255,255,255,.72);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ border:1px solid rgba(24,92,68,.14);border-radius:20px;padding:10px 18px}
+#dvo .dvo-cap.me{color:#0B6B4F!important}
+#dvo .dvo-mute{background:rgba(255,255,255,.85)!important;border:1px solid rgba(24,92,68,.18)!important;color:#084C38!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#dvo .dvo-mute[aria-pressed=true]{background:#0B6B4F!important;color:#fff!important}
+#dvo .dvo-retry{background:#0B6B4F!important;border:0!important;color:#fff!important;box-shadow:0 14px 30px rgba(11,107,79,.28)}
+</style>
+<script id="tree-bg-js-2026-12-20">
+(function(){
+  "use strict";
+  function safe(fn){ try{ fn(); }catch(e){} }
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    safe(function(){ tg.setHeaderColor("#EFECE6"); });
+    safe(function(){ tg.setBackgroundColor("#EFECE6"); });
+  }
 })();
 </script>
 </body>
