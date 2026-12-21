@@ -1199,9 +1199,9 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 
   <h2 id="plans-anchor">Тарифи <span class="hint">старт за $2.50</span></h2>
   <div class="plans">
-    <button type="button" class="plan" data-stars="trial"><span class="badge">Старт</span><span class="price">$2.50 · 196 Stars</span><span class="name">ПРОБНИЙ</span>
+    <button type="button" class="plan" data-stars="trial"><span class="badge">Старт</span><span class="price">ПРОБНИЙ — 200 ⭐ ($2.50)</span><span class="name">ПРОБНИЙ</span>
       <ul><li>5 роликів у 60 FPS без водяного знака</li><li>Розмовний монтаж із заміною та блюром фону</li><li>Субтитри Verba Liquid Glass</li><li>Конвеєр серій · переробка Reels за посиланням</li><li>VIP 3D обліт 360° — тільки в МАКСИМУМ</li></ul></button>
-    <button type="button" class="plan premium" data-stars="maximum"><span class="badge">Повний доступ</span><span class="price">$49 · 3850 Stars</span><span class="name">МАКСИМУМ</span>
+    <button type="button" class="plan premium" data-stars="maximum"><span class="badge">Повний доступ</span><span class="price">МАКСИМУМ — 3800 ⭐ ($49)</span><span class="name">МАКСИМУМ</span>
       <ul><li>45 роликів без водяного знака, кредити не згорають</li><li>Розмовні Reels із заміною та блюром фону</li><li>Субтитри Verba Liquid Glass / CapCut Pro</li><li>Живі B-Roll + Авто-мікс Фото+Відео</li><li>VIP 3D обліт 360° · 4K 2160×3840 · 60 FPS</li></ul></button>
   </div>
   <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо кіношне 3D-відео.</b> Отримаєш готовий MP4-ролик: 🎬 один плавний обліт камери по колу на 360° (Full HD 60 FPS, чорна студія, без різких склейок). 💎 VIP 3D входить тільки в тариф МАКСИМУМ $49 (списує 1 ролик із пакета 45).<br>Чесно: відео генерується з одного фото, тому задня сторона і дрібні деталі добудовуються приблизно.</p>
@@ -1225,7 +1225,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   </div>
 
   <p class="msg" data-msg="plan"></p>
-  <div class="note">Оплата ⭐ Telegram Stars — основна. PayPal / картка з'явиться у виборі оплати тільки коли сервер підтвердить суму саме цього тарифу; до того активація PayPal — вручну через підтримку після перевірки платежу.</div>
+  <div class="note">Оплата ⭐ Telegram Stars — миттєва кнопкою тарифу, пакет активується автоматично після оплати. PayPal / картка з'явиться у виборі оплати тільки коли сервер підтвердить суму саме цього тарифу; до того активація PayPal — вручну через підтримку після перевірки платежу.</div>
   <h2>📰 Канал з новинами</h2>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
@@ -2056,8 +2056,8 @@ else tick();
  // Amounts are server-side fixed (Stars invoice / PayPal checkout).
  (function(){
    var PLANS={
-     trial:{name:"ПРОБНИЙ",usd:2.5,stars:196},
-     maximum:{name:"МАКСИМУМ",usd:49,stars:3850}
+     trial:{name:"ПРОБНИЙ",usd:2.5,stars:200},
+     maximum:{name:"МАКСИМУМ",usd:49,stars:3800}
    };
    var paypalPlans={}, current=null;
    // PayPal is offered only when the server confirms this exact plan price
