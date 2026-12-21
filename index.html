@@ -1243,6 +1243,77 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
 </section>
 
+<!-- Series pipeline 2026-12-21: additive tab only, existing design untouched. -->
+<section class="page" id="page-series">
+  <h1 class="pagetitle">Серії роликів</h1>
+  <p class="sub">Конвеєр комбінацій: кожен хук × кожен фон = окремий ролик. Голос Charon, без музики, 60 FPS. Комбінації списуються з балансу роликів твого тарифу.</p>
+
+  <div class="panel inapp series-step">
+    <h3><span class="series-num">1</span>Вхідні матеріали</h3>
+    <label class="series-label" for="series-hooks">Хуки — один рядок = один хук</label>
+    <textarea id="series-hooks" rows="6" placeholder="Наприклад:&#10;Ти досі монтуєш вручну?&#10;Один хук — десять роликів&#10;Подивись, як це працює"></textarea>
+    <p class="series-hint">Підказка: 5–10 хуків дають гарну серію. Зараз хуків: <b id="series-hooks-count">0</b></p>
+
+    <label class="series-toggle" for="series-auto-stock">
+      <span><b>Автопідбір свіжих стоків</b><small>Фони підбере студія, свої файли не потрібні</small></span>
+      <input type="checkbox" id="series-auto-stock">
+    </label>
+
+    <div id="series-own-bg">
+      <label class="series-label" for="series-files">Фони — свої відео</label>
+      <input type="file" id="series-files" accept="video/*" multiple>
+      <ul class="series-filelist" id="series-filelist"></ul>
+      <p class="series-hint">Кожен фон поєднається з кожним хуком.</p>
+    </div>
+
+    <div id="series-stock-bg" hidden>
+      <label class="series-label" for="series-stock-query">Тема стоків</label>
+      <input type="text" id="series-stock-query" placeholder="Наприклад: luxury city night, Bergen fjord, barbershop">
+      <label class="series-label" for="series-stock-count">Кількість фонів</label>
+      <select id="series-stock-count">
+        <option value="1">1 фон</option>
+        <option value="2">2 фони</option>
+        <option value="3" selected>3 фони</option>
+        <option value="4">4 фони</option>
+        <option value="5">5 фонів</option>
+        <option value="6">6 фонів</option>
+      </select>
+    </div>
+
+    <label class="series-toggle" for="series-subtitles">
+      <span><b>Субтитри Verba</b><small>Текст хука поверх ролика у стилі Verba</small></span>
+      <input type="checkbox" id="series-subtitles" checked>
+    </label>
+
+    <div class="series-total" aria-live="polite">
+      <span id="series-total-formula">0 × 0</span>
+      <b id="series-total-count">= 0 роликів</b>
+      <small>Стільки комбінацій спишеться з балансу роликів</small>
+    </div>
+    <button type="button" class="self-cta series-launch" id="series-launch">Запустити серію</button>
+    <p class="msg series-msg" id="series-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="panel series-core" id="series-core">
+    <h3><span class="series-num series-num-core">2</span>Ядро обробки</h3>
+    <p class="series-core-status" id="series-core-status">Очікує запуску. Голос Charon · без музики · 60 FPS.</p>
+    <div class="series-core-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогрес серії" id="series-core-progress">
+      <i id="series-core-fill"></i>
+    </div>
+    <p class="series-core-meta"><span id="series-core-count">0 / 0 готово</span><b id="series-core-pct">0%</b></p>
+    <p class="series-batch" id="series-batch" hidden></p>
+  </div>
+
+  <div class="panel inapp series-step">
+    <h3><span class="series-num">3</span>Стрічка готових</h3>
+    <p class="series-hint">Ролики серії з’являються тут зі статусами. Готові відео також автоматично дублюються у чат бота, а дивитися і зберігати їх можна у «Мої заявки».</p>
+    <ul class="series-feed" id="series-feed">
+      <li class="series-feed-empty">Серію ще не запущено.</li>
+    </ul>
+    <button type="button" class="series-open-my" id="series-open-my">Відкрити «Мої заявки»</button>
+  </div>
+</section>
+
 </div>
 
 
@@ -1258,6 +1329,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <nav aria-label="Розділи застосунку">
   <button type="button" class="on" data-page="home" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg>Огляд</button>
   <button type="button" data-page="manage"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Керування</button>
+  <button type="button" data-page="series"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Серії</button>
   <button type="button" data-page="ai"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>Dictator</button>
   <button type="button" data-page="profile"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M6.5 15h4"/></svg>Тарифи</button>
 </nav>
@@ -1284,8 +1356,8 @@ if (tg) {
   safe(function(){ tg.setBackgroundColor("#F7F3EA"); });
   safe(function(){ if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); });
 }
-var PAGES = ["home","manage","ai","profile"];
-var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/business",masters:"manage/business",business:"manage/business",video:"manage/content",tools:"manage",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content"};
+var PAGES = ["home","manage","series","ai","profile"];
+var ALIAS = {growth:"home",agents:"home",stats:"home",plans:"profile",tariffs:"profile",pay:"profile",balance:"profile",help:"profile",channel:"manage/channel",shop:"manage/channel",studio:"manage/content",content:"manage/content",functions:"manage/content",teachers:"manage/business",masters:"manage/business",business:"manage/business",video:"manage/content",tools:"manage",channelshop:"manage/channel",ai:"ai",aichat:"ai",home_smart:"manage/content",series:"series",pipeline:"series",conveyor:"series"};
 var current = "home";
 function showPage(name, push){
   if (ALIAS[name]) name = ALIAS[name];
@@ -4765,5 +4837,351 @@ input,textarea,select,.foldertools input,.carform input,.carform select,.support
 @keyframes dvoRingPulse{0%{transform:scale(.96);opacity:.75}70%{transform:scale(1.14);opacity:.12}100%{transform:scale(1.18);opacity:0}}
 @media(prefers-reduced-motion:reduce){#dvo .dvo-avatar{animation:none}#dvo .dvo-ring{animation:none!important}}
 </style>
+<style id="series-pipeline-2026-12-21">
+/* Series tab only (2026-12-21): scoped additive styles, milk+emerald theme vars reused. */
+#page-series .series-step h3,#page-series .series-core h3{display:flex;align-items:center;gap:10px}
+#page-series .series-num{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--emerald,#0B6B4F);color:#fff;font-size:13px;font-weight:800}
+#page-series .series-label{display:block;margin:14px 0 6px;font-size:13px;font-weight:800;color:var(--emerald-dark,#084C38)}
+#page-series textarea,#page-series input[type=text],#page-series select{width:100%;box-sizing:border-box}
+#page-series input[type=file]{width:100%;box-sizing:border-box;padding:11px;border-radius:14px;border:1.5px dashed #9DBEAC;background:rgba(255,255,255,.85);color:var(--ink2,#24352D);font:inherit;font-size:13.5px}
+#page-series .series-hint{font-size:12.5px;color:var(--muted2,#68766E);margin:8px 0 0;line-height:1.5}
+#page-series .series-filelist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+#page-series .series-filelist li{font-size:13px;color:var(--ink2,#24352D);background:var(--emerald-soft,#E3EFE7);border:1px solid #C7DCCF;border-radius:12px;padding:9px 12px;word-break:break-word}
+#page-series .series-filelist small{color:var(--muted2,#68766E)}
+#page-series .series-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:13px 14px;border:1px solid var(--line,#D9DED3);border-radius:16px;background:rgba(255,255,255,.85);cursor:pointer}
+#page-series .series-toggle b{display:block;font-size:14.5px;color:var(--ink,#173B2C)}
+#page-series .series-toggle small{display:block;font-size:12.5px;color:var(--muted2,#68766E);margin-top:2px;line-height:1.4}
+#page-series .series-toggle input{width:26px;height:26px;flex:0 0 26px;accent-color:var(--emerald,#0B6B4F);cursor:pointer}
+#page-series .series-total{margin-top:18px;text-align:center;padding:16px 12px;border-radius:18px;background:var(--emerald-soft,#E3EFE7);border:1px solid #C7DCCF}
+#page-series .series-total span{display:block;font-size:15px;font-weight:700;color:var(--emerald-dark,#084C38)}
+#page-series .series-total b{display:block;font-size:30px;line-height:1.15;color:var(--ink,#173B2C);font-variant-numeric:tabular-nums}
+#page-series .series-total small{display:block;font-size:12px;color:var(--muted2,#68766E);margin-top:3px}
+#page-series .series-launch{display:block;width:100%;text-align:center;margin-top:14px;font:inherit;cursor:pointer}
+#page-series .series-launch:disabled{opacity:.55;cursor:default}
+#page-series .series-msg{min-height:1.2em;font-size:13.5px;line-height:1.5;margin:10px 0 0;color:var(--emerald-dark,#084C38)}
+#page-series .series-core{background:linear-gradient(160deg,#0E5A41,#073D2C)!important;border:1px solid rgba(167,232,197,.35)!important;color:#F2F7F0!important;box-shadow:0 18px 42px rgba(8,76,56,.28)}
+#page-series .series-core h3{color:#F2F7F0!important}
+#page-series .series-num-core{background:rgba(255,255,255,.16);border:1px solid rgba(167,232,197,.5);color:#DFF5E7}
+#page-series .series-core-status{color:#DFF5E7!important;font-size:14px;line-height:1.55;margin:6px 0 0}
+#page-series .series-core-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:14px}
+#page-series .series-core-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#A7E8C5,#F4D77D);transition:width .5s cubic-bezier(.22,1,.36,1)}
+#page-series .series-core-meta{display:flex;justify-content:space-between;align-items:baseline;margin:9px 0 0;color:#DFF5E7!important;font-size:13px}
+#page-series .series-core-meta b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+#page-series .series-batch{margin:8px 0 0;font-size:11.5px;color:rgba(223,245,231,.72)!important;word-break:break-all}
+#page-series .series-feed{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#page-series .series-feed li{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:14px;border:1px solid var(--line,#D9DED3);background:rgba(255,255,255,.85);font-size:13.5px;color:var(--ink2,#24352D)}
+#page-series .series-feed li.done{border-color:#9DBEAC;background:var(--emerald-soft,#E3EFE7)}
+#page-series .series-feed li.failed{border-color:#E5B4A6;background:#FBEEE9}
+#page-series .series-feed .series-feed-main{flex:1;min-width:0}
+#page-series .series-feed b{display:block;line-height:1.4;word-break:break-word}
+#page-series .series-feed small{display:block;color:var(--muted2,#68766E);margin-top:2px;line-height:1.4;word-break:break-word}
+#page-series .series-feed .series-feed-st{flex:0 0 auto;font-weight:800;font-size:12.5px;color:var(--emerald-dark,#084C38)}
+#page-series .series-feed li.failed .series-feed-st{color:#9A3B26}
+#page-series .series-feed-empty{color:var(--muted2,#68766E);justify-content:center;text-align:center}
+#page-series .series-open-my{display:block;width:100%;margin-top:14px;padding:15px;border-radius:999px;border:1px solid #BFD3C7;background:transparent;color:var(--emerald-dark,#084C38);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#page-series .series-core-bar i{transition:none}}
+</style>
+<script id="series-pipeline-js-2026-12-21">
+/* Series pipeline tab (2026-12-21). Same /api/app call() pattern and tg
+   handle as the other blocks (they are IIFE-scoped, not global), same
+   chunked-upload protocol as the single-video flow. Additive only. */
+(function(){
+"use strict";
+var tg=(window.Telegram&&window.Telegram.WebApp)||null;
+var API="https://odesit-stats.odesit-studio.workers.dev/api/app";
+var UPLOAD="https://odesit-stats.odesit-studio.workers.dev/api/upload";
+var CHUNK=2*1024*1024;
+function $(id){return document.getElementById(id);}
+var hooksEl=$("series-hooks"),filesEl=$("series-files"),filelistEl=$("series-filelist"),
+    autoEl=$("series-auto-stock"),ownBgEl=$("series-own-bg"),stockBgEl=$("series-stock-bg"),
+    stockQueryEl=$("series-stock-query"),stockCountEl=$("series-stock-count"),
+    subsEl=$("series-subtitles"),launchBtn=$("series-launch"),msgEl=$("series-msg"),
+    coreStatusEl=$("series-core-status"),coreFillEl=$("series-core-fill"),
+    coreProgressEl=$("series-core-progress"),coreCountEl=$("series-core-count"),
+    corePctEl=$("series-core-pct"),batchEl=$("series-batch"),feedEl=$("series-feed");
+if(!hooksEl||!launchBtn)return;
+function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function getLang(){
+  var l="";
+  try{l=document.documentElement.getAttribute("lang")||"";}catch(e){}
+  if(!l){try{l=window.localStorage.getItem("odesit-lang")||"";}catch(e){}}
+  l=String(l||"uk").toLowerCase().split("-")[0];
+  if(l==="nb"||l==="nn")l="no";
+  return l||"uk";
+}
+function call(payload){
+  if(!tg||!tg.initData)return Promise.reject(new Error("Відкрий застосунок у Telegram, щоб дії працювали від твого імені."));
+  payload.initData=tg.initData;
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+      if(!r.ok||!j.ok){var e=new Error(j.error||j.code||("HTTP "+r.status));e.data=j;e.status=r.status;throw e;}
+      return j;});});
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function hooks(){
+  return hooksEl.value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+}
+function files(){return Array.prototype.slice.call(filesEl.files||[]);}
+function bgCount(){return autoEl.checked?Math.max(1,Math.min(6,parseInt(stockCountEl.value,10)||1)):files().length;}
+function fmtSize(b){
+  b=Number(b)||0;
+  if(b>1048576)return (b/1048576).toFixed(1)+" МБ";
+  return Math.max(1,Math.round(b/1024))+" КБ";
+}
+function plural(n){
+  var d=n%10,h=n%100;
+  if(d===1&&h!==11)return "ролик";
+  if(d>=2&&d<=4&&(h<12||h>14))return "ролики";
+  return "роликів";
+}
+function renderCounter(){
+  var n=hooks().length,m=bgCount(),k=n*m;
+  $("series-hooks-count").textContent=String(n);
+  $("series-total-formula").textContent=n+" хуків × "+m+" фонів";
+  $("series-total-count").textContent="= "+k+" "+plural(k);
+  return {n:n,m:m,k:k};
+}
+function renderFiles(){
+  var list=files();
+  filelistEl.innerHTML=list.map(function(f,i){
+    return "<li>"+(i+1)+". "+esc(f.name)+" <small>("+fmtSize(f.size)+")</small></li>";
+  }).join("");
+}
+function renderMode(){
+  ownBgEl.hidden=autoEl.checked;
+  stockBgEl.hidden=!autoEl.checked;
+  renderCounter();
+}
+hooksEl.addEventListener("input",renderCounter);
+filesEl.addEventListener("change",function(){renderFiles();renderCounter();});
+autoEl.addEventListener("change",renderMode);
+stockCountEl.addEventListener("change",renderCounter);
+renderFiles();renderMode();
+
+function setCore(status,pct,countText){
+  if(status!=null)coreStatusEl.textContent=status;
+  if(pct!=null){
+    pct=Math.max(0,Math.min(100,Math.round(pct)));
+    coreFillEl.style.width=pct+"%";
+    corePctEl.textContent=pct+"%";
+    coreProgressEl.setAttribute("aria-valuenow",String(pct));
+  }
+  if(countText!=null)coreCountEl.textContent=countText;
+}
+function setMsg(t){msgEl.textContent=t||"";}
+
+var busy=false,idempotencyKey=null,pollTimer=null,currentBatch=null,expectedTotal=0,pollFails=0;
+function newKey(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return "series-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
+}
+function uploadJson(path,body){
+  return fetch(UPLOAD+path,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({initData:tg.initData},body))})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+      if(!r.ok||!j.ok){var e=new Error(j.error||j.code||("HTTP "+r.status));e.data=j;e.status=r.status;throw e;}
+      return j;});});
+}
+function sendChunk(sessionId,part,blob){
+  var attempt=0;
+  function once(){
+    attempt++;
+    return fetch(UPLOAD+"/chunk?session="+encodeURIComponent(sessionId)+"&part="+part,
+      {method:"POST",headers:{"Content-Type":"application/octet-stream","X-Init-Data":tg.initData},body:blob})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok||!j.ok)throw new Error(j.error||j.code||("HTTP "+r.status));
+        return j;});})
+      .catch(function(e){
+        if(attempt<3)return sleep(1000*attempt).then(once);
+        throw e;
+      });
+  }
+  return once();
+}
+function uploadBackgrounds(list){
+  var totalBytes=0,sentBytes=0,out=[];
+  list.forEach(function(f){totalBytes+=f.size||0;});
+  function one(index){
+    if(index>=list.length)return Promise.resolve(out);
+    var f=list[index];
+    setCore("Завантажую фон "+(index+1)+" з "+list.length+": "+f.name,
+      totalBytes?sentBytes/totalBytes*100:0,null);
+    return uploadJson("/init",{name:f.name,type:f.type||"video/mp4",size:f.size,
+        file_index:index,file_total:list.length,purpose:"series_bg"})
+      .then(function(j){
+        if(j.source_key)return {source_key:j.source_key,name:j.name||f.name,size:j.size||f.size,type:j.type||f.type};
+        var sessionId=j.session_id;
+        if(!sessionId)throw new Error("Сервер не видав сесію завантаження для "+f.name);
+        var parts=Math.max(1,Math.ceil(f.size/CHUNK)),part=0;
+        function nextPart(){
+          if(part>=parts){
+            return uploadJson("/complete",{session_id:sessionId}).then(function(c){
+              var src=c.source_key||(c.result&&c.result.source_key);
+              if(!src)throw new Error("Сервер не повернув source_key для "+f.name);
+              return {source_key:src,name:c.name||f.name,size:c.size||f.size,type:c.type||f.type};
+            });
+          }
+          var start=part*CHUNK,end=Math.min(f.size,start+CHUNK);
+          return sendChunk(sessionId,part,f.slice(start,end)).then(function(){
+            sentBytes+=end-start;part++;
+            setCore("Завантажую фон "+(index+1)+" з "+list.length+": "+f.name,
+              totalBytes?sentBytes/totalBytes*100:0,null);
+            return nextPart();
+          });
+        }
+        return nextPart();
+      })
+      .then(function(bg){out.push(bg);return one(index+1);});
+  }
+  return one(0);
+}
+function seriesOf(r){
+  if(!r)return null;
+  if(r.pipeline&&r.pipeline.options&&r.pipeline.options.series)return r.pipeline.options.series;
+  if(r.pipeline&&r.pipeline.series)return r.pipeline.series;
+  if(r.series)return r.series;
+  return null;
+}
+var STAGE_TXT={queued:"🕐 У черзі",queued_topic:"🕐 У черзі",waiting_video:"⏳ Чекає фон",
+  processing:"🤖 В роботі",voiceover:"🎙 Озвучка Charon",subtitles:"💬 Субтитри Verba",
+  rendering:"🎬 Рендер 60 FPS",done:"✅ Готово",failed:"⚠️ Помилка",cancelled:"🚫 Скасовано"};
+function stageOf(r){return (r.pipeline&&r.pipeline.stage)||r.status||"queued";}
+function isTerminal(r){return ["done","failed","cancelled"].indexOf(stageOf(r))>-1;}
+function renderFeed(items){
+  if(!items.length){
+    feedEl.innerHTML='<li class="series-feed-empty">Серію прийнято, ролики з’являються у стрічці…</li>';
+    return;
+  }
+  feedEl.innerHTML=items.map(function(r,i){
+    var s=seriesOf(r)||{},stage=stageOf(r);
+    var title=s.hook||r.text||("Ролик "+(i+1));
+    var bg=s.background_name||s.bg_name||s.background||"";
+    var cls=stage==="done"?"done":(stage==="failed"||stage==="cancelled")?"failed":"";
+    return '<li class="'+cls+'"><span class="series-feed-main"><b>'+esc(title)+"</b>"+
+      (bg?"<small>Фон: "+esc(bg)+"</small>":"")+"</span>"+
+      '<span class="series-feed-st">'+esc(STAGE_TXT[stage]||stage)+"</span></li>";
+  }).join("");
+}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function pollOnce(){
+  if(!currentBatch)return Promise.resolve();
+  return call({action:"my"}).then(function(j){
+    pollFails=0;
+    var items=(j.mine||[]).filter(function(r){
+      var s=seriesOf(r);
+      return s&&String(s.batch_id)===String(currentBatch);
+    });
+    items.sort(function(a,b){
+      var sa=seriesOf(a)||{},sb=seriesOf(b)||{};
+      var ia=(sa.index!=null?sa.index:(sa.hook_index||0)*100+(sa.bg_index||0));
+      var ib=(sb.index!=null?sb.index:(sb.hook_index||0)*100+(sb.bg_index||0));
+      if(ia!==ib)return ia-ib;
+      return String(a.created_at||"").localeCompare(String(b.created_at||""));
+    });
+    var total=expectedTotal||items.length;
+    var done=items.filter(function(r){return stageOf(r)==="done";}).length;
+    var failed=items.filter(function(r){return stageOf(r)==="failed"||stageOf(r)==="cancelled";}).length;
+    renderFeed(items);
+    setCore(null,total?done/total*100:0,done+" / "+total+" готово");
+    if(total&&items.length>=total&&items.every(isTerminal)){
+      stopPolling();
+      if(done===total){
+        setCore("✅ Серія готова: "+done+" з "+total+" "+plural(total)+". Готові ролики — у «Мої заявки» і в чаті бота.",100,done+" / "+total+" готово");
+        setMsg("✅ Серія готова повністю.");
+      }else{
+        setCore("Серія завершена: готово "+done+" з "+total+", не вдалося "+failed+". Готові ролики — у «Мої заявки» і в чаті бота.",
+          total?done/total*100:0,done+" / "+total+" готово");
+        setMsg("⚠️ Частина роликів не вдалася: "+failed+" з "+total+". Деталі по кожному — у стрічці вище і в «Мої заявки».");
+      }
+    }else{
+      setCore("Серія в роботі: готово "+done+" з "+total+(failed?", не вдалося "+failed:"")+". Статус оновлюється сам кожні 5 секунд.",null,null);
+    }
+  }).catch(function(e){
+    pollFails++;
+    if(pollFails>=6){
+      stopPolling();
+      setCore("⚠️ Не вдається оновити статус серії ("+e.message+"). Ролики не загубляться: перевір «Мої заявки».",null,null);
+    }else{
+      setCore("Оновлюю статус серії… ("+e.message+")",null,null);
+    }
+  });
+}
+function startPolling(){
+  stopPolling();pollFails=0;
+  pollOnce();
+  pollTimer=setInterval(function(){if(!document.hidden)pollOnce();},5000);
+}
+function friendlyError(e,k){
+  var code=String((e&&e.data&&(e.data.code||e.data.error))||(e&&e.message)||"");
+  if(code.indexOf("limit_exceeded")>-1){
+    var d=(e&&e.data)||{},extra="";
+    var need=d.needed!=null?d.needed:(d.required!=null?d.required:k);
+    var have=d.available!=null?d.available:(d.balance!=null?d.balance:null);
+    extra=" Для цієї серії треба "+need+" "+plural(Number(need)||0);
+    if(have!=null)extra+=", на балансі доступно "+have;
+    return "⚠️ Не вистачає роликів на балансі (limit_exceeded)."+extra+
+      ". Зменш кількість хуків або фонів, або обери тариф МАКСИМУМ у вкладці «Тарифи». Серію не запущено, списання не було.";
+  }
+  return "⚠️ "+((e&&e.message)||"Щось пішло не так")+". Серію не підтверджено — натисни «Запустити серію» ще раз, повторний запуск не спише двічі.";
+}
+launchBtn.addEventListener("click",function(){
+  if(busy)return;
+  var c=renderCounter(),list=hooks(),auto=autoEl.checked,ownFiles=files();
+  if(!list.length){setMsg("⚠️ Додай хоча б один хук — один рядок = один хук. Підказка: 5–10 хуків.");hooksEl.focus();return;}
+  if(auto&&!stockQueryEl.value.trim()){setMsg("⚠️ Вкажи тему стоків для автопідбору фонів.");stockQueryEl.focus();return;}
+  if(!auto&&!ownFiles.length){setMsg("⚠️ Додай хоча б одне фонове відео — або увімкни автопідбір свіжих стоків.");return;}
+  if(!tg||!tg.initData){setMsg("⚠️ Відкрий застосунок у Telegram, щоб серія запустилася від твого імені.");return;}
+  busy=true;
+  launchBtn.disabled=true;
+  launchBtn.textContent="⏳ Запускаю серію…";
+  setMsg("");
+  if(!idempotencyKey)idempotencyKey=newKey();
+  var key=idempotencyKey;
+  setCore(auto?"Підбираю свіжі стоки і запускаю серію…":"Завантажую фони…",0,"0 / "+c.k+" готово");
+  feedEl.innerHTML='<li class="series-feed-empty">Готую серію на '+c.k+" "+plural(c.k)+"…</li>";
+  var bgPromise=auto?Promise.resolve([]):uploadBackgrounds(ownFiles);
+  bgPromise.then(function(backgrounds){
+    setCore("Запускаю серію: "+c.n+" хуків × "+c.m+" фонів = "+c.k+" "+plural(c.k)+"…",null,"0 / "+c.k+" готово");
+    return call({action:"series_request",hooks:list,backgrounds:backgrounds,
+      auto_stock:auto,stock_query:auto?stockQueryEl.value.trim():"",
+      stock_count:Math.max(1,Math.min(6,parseInt(stockCountEl.value,10)||1)),
+      subtitles:!!subsEl.checked,lang:getLang(),idempotency_key:key});
+  }).then(function(j){
+    idempotencyKey=null;
+    currentBatch=j.batch_id||j.batch||j.series_id||(j.series&&j.series.batch_id)||null;
+    expectedTotal=Number(j.total||j.count||j.jobs||c.k)||c.k;
+    busy=false;
+    launchBtn.disabled=false;
+    launchBtn.textContent="Запустити серію";
+    if(currentBatch){
+      batchEl.hidden=false;
+      batchEl.textContent="Серія (batch): "+currentBatch;
+      setMsg("✅ Серію прийнято: "+expectedTotal+" "+plural(expectedTotal)+". Готові ролики з’являться у стрічці, у «Мої заявки» і в чаті бота.");
+      setCore("Серію прийнято, ролики стають у чергу…",0,"0 / "+expectedTotal+" готово");
+      startPolling();
+    }else{
+      setMsg("✅ Серію прийнято, але сервер не повернув номер серії. Статуси і готові ролики дивись у «Мої заявки».");
+      setCore("Серію прийнято. Статуси — у «Мої заявки».",null,null);
+    }
+    if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred("success");}catch(e){}}
+  }).catch(function(e){
+    busy=false;
+    launchBtn.disabled=false;
+    launchBtn.textContent="Запустити серію";
+    setCore("Запуск не підтверджено. Можна спробувати ще раз — той самий запуск не спише баланс двічі.",null,null);
+    setMsg(friendlyError(e,c.k));
+  });
+});
+$("series-open-my").addEventListener("click",function(){
+  if(window.showPage)window.showPage("manage/video",true);
+  setTimeout(function(){
+    var el=document.getElementById("inapp-my");
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    var refresh=document.querySelector("[data-my-refresh]");
+    if(refresh)refresh.click();
+  },350);
+});
+})();
+</script>
 </body>
 </html>
