@@ -431,7 +431,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.write('<script src="i18n.js?v=34"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt","ar"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.documentElement.dir=__l==="ar"?"rtl":"ltr";document.write('<script src="i18n.js?v=35"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1217,6 +1217,7 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <button type="button" class="plan premium" data-stars="maximum"><span class="badge">Повний доступ</span><span class="price">МАКСИМУМ — 3800 ⭐ ($49)</span><span class="name">МАКСИМУМ</span>
       <ul><li>45 роликів без водяного знака, кредити не згорають</li><li>Розмовні Reels із заміною та блюром фону</li><li>Субтитри Verba Liquid Glass / CapCut Pro</li><li>Живі B-Roll + Авто-мікс Фото+Відео</li><li>VIP 3D обліт 360° · 4K 2160×3840 · 60 FPS</li></ul></button>
   </div>
+  <p class="msg" data-msg="plan" aria-live="polite"></p>
   <p class="note" style="text-align:left">🧊 <b>VIP 3D — з 1 фото робимо кіношне 3D-відео.</b> Отримаєш готовий MP4-ролик: 🎬 один плавний обліт камери по колу на 360° (Full HD 60 FPS, чорна студія, без різких склейок). 💎 VIP 3D входить тільки в тариф МАКСИМУМ $49 (списує 1 ролик із пакета 45).<br>Чесно: відео генерується з одного фото, тому задня сторона і дрібні деталі добудовуються приблизно.</p>
 
 
@@ -1237,7 +1238,6 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
     <div class="note">Цифри тільки з реальних оплат у журналі сервера. Stars виводяться через Fragment від 1000 ⭐.</div>
   </div>
 
-  <p class="msg" data-msg="plan"></p>
   <div class="note">Оплата ⭐ Telegram Stars — миттєва кнопкою тарифу, пакет активується автоматично після оплати. PayPal / картка з'явиться у виборі оплати тільки коли сервер підтвердить суму саме цього тарифу; до того активація PayPal — вручну через підтримку після перевірки платежу.</div>
   <h2>📰 Канал з новинами</h2>
   <div class="channel-links"><a class="channel-btn" href="https://t.me/ODESITNEWS">📰 ODESIT NEWS</a></div>
@@ -1797,7 +1797,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=34";
+ sc.src="i18n.js?v=35";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -2087,26 +2087,56 @@ else tick();
    call({action:"paypal_config"}).then(function(j){
      paypalPlans=(j&&j.paypal_enabled&&j.plans)||{}; showCheck();
    }).catch(function(){});
-   function payStars(plan){
-     msg("plan","⭐ Відкриваю оплату Stars…");
+   // Visible feedback for every tap (2026-12-22: plan msg sat below the
+   // owner panel, off-screen, so a failed/slow invoice looked like the
+   // button did nothing). Msg now lives right under the plan cards and
+   // is scrolled into view; the tapped card is disabled while opening.
+   function payMsg(t){
+     msg("plan",t);
+     if(t.indexOf("⚠️")===0&&tg&&tg.showAlert){try{tg.showAlert(t.replace(/^⚠️\s*/,""));}catch(e){}}
+     var e=document.querySelector('[data-msg="plan"]');
+     if(e&&e.scrollIntoView){try{e.scrollIntoView({block:"center",behavior:"smooth"});}catch(err){e.scrollIntoView();}}
+   }
+   var payBusy=false;
+   function payStars(plan,btn){
+     if(payBusy)return;
+     payBusy=true;
+     if(btn)btn.disabled=true;
+     if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred("medium");}catch(e){}}
+     payMsg("⭐ Відкриваю оплату Stars…");
+     var done=function(){payBusy=false;if(btn)btn.disabled=false;};
+     var timer=setTimeout(function(){
+       done();
+       payMsg("⚠️ Не вдалося з'єднатися із сервером оплати. Перевір інтернет і спробуй ще раз.");
+     },20000);
      call({action:"invoice",plan:plan}).then(function(j){
-       if(!PLANS[plan]||Number(j.stars)!==PLANS[plan].stars){
-         msg("plan","⚠️ Сума Stars на сервері ще не оновлена (сервер: "+(j.stars||"?")+" ⭐, тариф: "+(PLANS[plan]?PLANS[plan].stars:"?")+" ⭐). Оплату не відкрив, щоб не списати зайве. Спробуй трохи пізніше або напиши в підтримку.");
+       clearTimeout(timer);done();
+       if(!PLANS[plan]||Number(j.stars)!==PLANS[plan].stars||!j.link){
+         payMsg("⚠️ Сума Stars на сервері ще не оновлена (сервер: "+(j.stars||"?")+" ⭐, тариф: "+(PLANS[plan]?PLANS[plan].stars:"?")+" ⭐). Оплату не відкрив, щоб не списати зайве. Спробуй трохи пізніше або напиши в підтримку.");
          return;
        }
        if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
          if(status==="paid"){try{localStorage.setItem("odesit-paid-plan",plan);}catch(e){}
-           msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
+           payMsg("✅ Оплату Stars отримано. Активуємо пакет…");
            call({action:"request",kind:"plan",text:"Клієнт завершив оплату Stars у застосунку: пакет "+plan+" (підтвердження тільки від сервера)"}).then(function(){refreshMy();}).catch(function(){});
-         }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
-         else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
+         }else if(status==="failed"){payMsg("⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
+         else if(status==="cancelled"){payMsg("Оплату скасовано.");}
+         else{payMsg("⭐ Відкриваю оплату Stars…");}
        });}
        else{window.open(j.link,"_blank");}
-     }).catch(function(e){msg("plan","⚠️ "+e.message);});
+     }).catch(function(e){
+       clearTimeout(timer);done();
+       var m=String(e&&e.message||"");
+       if(/initData|401|403/i.test(m))
+         payMsg("⚠️ Сесія застосунку застаріла. Закрий і відкрий застосунок ще раз, потім натисни тариф.");
+       else if(/fetch|network|load failed/i.test(m))
+         payMsg("⚠️ Не вдалося з'єднатися із сервером оплати. Перевір інтернет і спробуй ще раз.");
+       else payMsg("⚠️ "+m);
+     });
    }
    function payPaypal(plan,btn){
      if(btn)btn.disabled=true;
-     msg("plan","💳 Відкриваю оплату PayPal…");
+     payMsg("💳 Відкриваю оплату PayPal…");
      call({action:"paypal_checkout",plan:plan}).then(function(j){
        var linkOk=typeof j.link==="string"&&/^https:\/\/(www\.)?paypal\.(com|me)\//.test(j.link);
        if(!PLANS[plan]||Number(j.amount)!==PLANS[plan].usd||!linkOk){
@@ -2128,7 +2158,7 @@ else tick();
    document.querySelectorAll("[data-stars]").forEach(function(b){
      b.addEventListener("click",function(){
        var plan=b.getAttribute("data-stars");
-       if(!PLANS[plan]||!paypalOk(plan)||!back){payStars(plan);return;}
+       if(!PLANS[plan]||!paypalOk(plan)||!back){payStars(plan,b);return;}
        current=plan;
        document.getElementById("pay-choice-title").textContent=
          "Оплата тарифу "+PLANS[plan].name;
@@ -2146,7 +2176,7 @@ else tick();
      var plan=current; closeChoice(); if(plan)payPaypal(plan,ppBtn);
    });
    if(stBtn)stBtn.addEventListener("click",function(){
-     var plan=current; closeChoice(); if(plan)payStars(plan);
+     var plan=current; closeChoice(); if(plan)payStars(plan,stBtn);
    });
    if(cancel)cancel.addEventListener("click",closeChoice);
    if(back)back.addEventListener("click",function(e){if(e.target===back)closeChoice();});
