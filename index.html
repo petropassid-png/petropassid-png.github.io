@@ -900,6 +900,11 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <option>Стиль: спокійний і чистий</option>
 <option>Стиль: трендовий, як у популярних рілсах</option>
 </select>
+<select name="voice_lang" id="voice-lang" aria-label="🎙 Мова озвучки">
+<option value="uk">🎙 Мова озвучки: Українська</option>
+<option value="en">🎙 Мова озвучки: English</option>
+<option value="ru">🎙 Мова озвучки: Русский</option>
+</select>
 <div class="opts">
 <label><input type="checkbox" name="subs"> Субтитри: Вимк / Увімк</label>
 <label><input type="checkbox" name="bg_blur"> Заміна та блюр фону</label>
@@ -1284,6 +1289,11 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
       </select>
     </div>
 
+    <select id="series-voice-lang" aria-label="🎙 Мова озвучки">
+      <option value="uk">🎙 Мова озвучки: Українська</option>
+      <option value="en">🎙 Мова озвучки: English</option>
+      <option value="ru">🎙 Мова озвучки: Русский</option>
+    </select>
     <label class="series-toggle" for="series-subtitles">
       <span><b>Субтитри Verba</b><small>Текст хука поверх ролика у стилі Verba</small></span>
       <input type="checkbox" id="series-subtitles" checked>
@@ -3233,6 +3243,7 @@ function onSend(ev){
         cover=!!getField(d,"cover"),bgBlur=!!getField(d,"bg_blur"),
         secretFrame=!!getField(d,"secret_frame"),
         secretWord=String(getField(d,"secret_frame_word")||"").trim().slice(0,24),
+        voiceLang=["uk","en","ru"].indexOf(String(getField(d,"voice_lang")||""))>-1?String(getField(d,"voice_lang")):"uk",
         lang=getLang(),
         opts=[];
     if(subs)opts.push("💬 субтитри");
@@ -3248,8 +3259,8 @@ function onSend(ev){
 
     setStep(3);
 
-    if(selectedFiles.length)uploadFiles(selectedFiles.slice(),text,task,subs,voice,cover,style,lang,secretFrame,secretWord);
-    else submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord);
+    if(selectedFiles.length)uploadFiles(selectedFiles.slice(),text,task,subs,voice,cover,style,lang,secretFrame,secretWord,voiceLang);
+    else submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord,voiceLang);
   }catch(e){
     fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
   }
@@ -3262,19 +3273,20 @@ function onSend(ev){
   if(!t||!w||!inp)return;
   function sync(){
     w.style.display=t.checked?"block":"none";
-    inp.placeholder=getLang()==="uk"?"ГЕНІЙ":"GENIUS";
+    var vl=document.getElementById("voice-lang");inp.placeholder=(vl&&vl.value==="ru")?"ГЕНИЙ":(vl&&vl.value==="en")?"GENIUS":"ГЕНІЙ";
   }
   t.addEventListener("change",sync);
   sync();
   setInterval(function(){if(t.checked)sync();},1500);
 })();
-function submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord){
+function submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord,voiceLang){
   showMsg("Передаю тематичну заявку у студію…");
   setBtn("⏳ Передаю на монтаж…");
   setProgress(40,"🎬 Тематична заявка передається у студію…");
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action:"topic_request",initData:tg.initData,task:task,
       subs:subs,subtitles:subs,voice:voice,cover:cover,style:style,lang:lang,
+      voice_lang:voiceLang||"uk",
       secret_frame_enabled:!!secretFrame,secret_frame_word:secretWord||""})})
   .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {status:r.status,j:j};});})
   .then(function(res){
@@ -3396,11 +3408,12 @@ function sendChunk(sessionId,part,blob){
   });
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-function uploadFiles(files,text,task,subs,voice,cover,style,lang,secretFrame,secretWord){
+function uploadFiles(files,text,task,subs,voice,cover,style,lang,secretFrame,secretWord,voiceLang){
   var rec={id:"up-"+Date.now()+"-"+Math.random().toString(36).slice(2,10),
     created:Date.now(),text:text,task:task,subs:subs,voice:voice,
     cover:cover,style:style,lang:lang,requestId:null,percent:0,
     secretFrame:!!secretFrame,secretWord:secretWord||"",
+    voiceLang:voiceLang||"uk",
     files:files.map(function(f){return {blob:f,name:f.name,type:f.type,
       size:f.size,session_id:null,done:false};})};
   idbSave(rec).then(function(){processUpload(rec);});
@@ -3464,6 +3477,7 @@ function processUpload(rec){
     apiJson("/init",{name:f.name,type:f.type||blob.type,size:f.size,
       text:rec.text,task:rec.task,subs:rec.subs,subtitles:rec.subs,
       voice:rec.voice,cover:rec.cover,style:rec.style,lang:rec.lang,
+      voice_lang:rec.voiceLang||"uk",
       secret_frame_enabled:!!rec.secretFrame,
       secret_frame_word:rec.secretWord||"",
       file_index:index,file_total:total,request_id:rec.requestId||"",
@@ -5172,7 +5186,7 @@ launchBtn.addEventListener("click",function(){
     return call({action:"series_request",hooks:list,backgrounds:backgrounds,
       auto_stock:auto,stock_query:auto?stockQueryEl.value.trim():"",
       stock_count:Math.max(1,Math.min(6,parseInt(stockCountEl.value,10)||1)),
-      subtitles:!!subsEl.checked,lang:getLang(),idempotency_key:key});
+      subtitles:!!subsEl.checked,lang:getLang(),voice_lang:(document.getElementById("series-voice-lang")||{}).value||"uk",idempotency_key:key});
   }).then(function(j){
     idempotencyKey=null;
     currentBatch=j.batch_id||j.batch||j.series_id||(j.series&&j.series.batch_id)||null;
