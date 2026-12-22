@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Odesit AI Studio — команда AI-агентів монтує відео: субтитри, хук, обкладинка. ПРОБНИЙ $2.50 — 5 роликів у 60 FPS без водяного знака, МАКСИМУМ $49 — 45 роликів, повний доступ включно VIP 3D обліт 360°.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://odesit-stats.odesit-studio.workers.dev; connect-src 'self' https://odesit-stats.odesit-studio.workers.dev https://hn.algolia.com https://nominatim.openstreetmap.org wss://generativelanguage.googleapis.com; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#EFECE6">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎬%3C/text%3E%3C/svg%3E">
@@ -2083,7 +2083,7 @@ else tick();
        if(tg&&tg.openInvoice){tg.openInvoice(j.link,function(status){
          if(status==="paid"){try{localStorage.setItem("odesit-paid-plan",plan);}catch(e){}
            msg("plan","✅ Оплату Stars отримано. Активуємо пакет…");
-           call({action:"request",kind:"plan",text:"ОПЛАЧЕНО Stars: пакет "+plan}).then(function(){refreshMy();}).catch(function(){});
+           call({action:"request",kind:"plan",text:"Клієнт завершив оплату Stars у застосунку: пакет "+plan+" (підтвердження тільки від сервера)"}).then(function(){refreshMy();}).catch(function(){});
          }else if(status==="failed"){msg("plan","⚠️ Оплата не пройшла, гроші не списано. Спробуй ще або напиши в підтримку нижче.");}
          else if(status==="cancelled"){msg("plan","Оплату скасовано.");}
        });}
@@ -2307,9 +2307,9 @@ else tick();
  }
  function reqLine(r,inbox){
    var btns="";
-   if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+r.id+'" data-st="declined">Відхилити</button>';
-   if(inbox&&r.status==="accepted")btns=' <button type="button" data-set="'+r.id+'" data-st="done">Виконано</button>';
-   if(!inbox&&r.status==="new")btns=' <button type="button" data-set="'+r.id+'" data-st="cancelled">Скасувати</button>';
+   if(inbox&&r.status==="new")btns=' <button type="button" data-set="'+esc(r.id)+'" data-st="accepted">Прийняти</button> <button type="button" data-set="'+esc(r.id)+'" data-st="declined">Відхилити</button>';
+   if(inbox&&r.status==="accepted")btns=' <button type="button" data-set="'+esc(r.id)+'" data-st="done">Виконано</button>';
+   if(!inbox&&r.status==="new")btns=' <button type="button" data-set="'+esc(r.id)+'" data-st="cancelled">Скасувати</button>';
    var pipe="",resBlock=null;
    if(r.pipeline){
      var pr=Math.max(0,Math.min(100,r.pipeline.progress||0));
@@ -2318,21 +2318,21 @@ else tick();
      if(r.pipeline.stage==="done"&&!r.result_available)
        stageTxt=hasResult?resTxt().result_ready:"✅ Готово";
      var isActive=["done","failed","cancelled"].indexOf(r.pipeline.stage)<0;
-     pipe='<div '+(isActive?'data-progress-active="1" ':'')+'data-progress-box="'+r.id+'">'
+     pipe='<div '+(isActive?'data-progress-active="1" ':'')+'data-progress-box="'+esc(r.id)+'">'
        +'<p style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0 0"><b>'+esc(stageTxt)+'</b><b style="color:#f6d365;font-size:20px">'+pr+'%</b></p>'
        +(r.pipeline.queue_position&&r.pipeline.stage!=="done"?'<p class="st" style="margin:2px 0 0">Черга № '+r.pipeline.queue_position+(r.pipeline.eta_minutes?' · орієнтовно до '+r.pipeline.eta_minutes+' хв':'')+'</p>':"")
        +'<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pr+'" aria-label="'+esc(stageTxt)+' '+pr+'%" style="height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pr+'%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .6s ease"></div></div></div>';
-     if(r.result_available)pipe+='<button type="button" data-watch="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">▶️ Дивитися відео</button>'
-      +'<button type="button" data-save-gallery="'+r.id+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Завантажити на iPhone</button>'
+     if(r.result_available)pipe+='<button type="button" data-watch="'+esc(r.id)+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">▶️ Дивитися відео</button>'
+      +'<button type="button" data-save-gallery="'+esc(r.id)+'" style="width:100%;margin-top:10px;padding:19px;border:2px solid #f2c94c;border-radius:15px;background:#17130a;color:#f2c94c;font-weight:900;font-size:18px">📲 Завантажити на iPhone</button>'
       +'<p class="st" style="text-align:center;margin:8px 0 0">Відео також автоматично дублюється у чат бота — там його можна зберегти у «Фото» одним дотиком.</p>'
-      +'<div data-player="'+r.id+'"></div>'
+      +'<div data-player="'+esc(r.id)+'"></div>'
      +upsellHtml(r)
-     +'<div data-download-progress="'+r.id+'" hidden style="margin-top:10px"><p class="st" data-download-label style="display:flex;justify-content:space-between;margin:0 0 6px"><span>Завантаження…</span><b style="color:#f6d365">0%</b></p><div style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div data-download-fill style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .3s ease"></div></div></div>'
-     +'<p class="st" data-save-status="'+r.id+'" style="text-align:center;font-weight:800"></p>';
+     +'<div data-download-progress="'+esc(r.id)+'" hidden style="margin-top:10px"><p class="st" data-download-label style="display:flex;justify-content:space-between;margin:0 0 6px"><span>Завантаження…</span><b style="color:#f6d365">0%</b></p><div style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div data-download-fill style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f2c94c,#f2994a);transition:width .3s ease"></div></div></div>'
+     +'<p class="st" data-save-status="'+esc(r.id)+'" style="text-align:center;font-weight:800"></p>';
      if(r.pipeline.caption)pipe+='<p class="st">'+esc(r.pipeline.caption)+'</p>';
      if(r.pipeline.stage==="done"&&!r.result_available&&hasResult){
-       resBlock='<button type="button" data-open-result="'+r.id+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">'+esc(resTxt().open_result)+'</button>'
-         +'<div data-result-body="'+r.id+'" hidden>'
+       resBlock='<button type="button" data-open-result="'+esc(r.id)+'" style="width:100%;padding:19px;border:0;border-radius:15px;background:linear-gradient(135deg,#f2c94c,#f2994a);color:#241a02;font-weight:900;font-size:18px">'+esc(resTxt().open_result)+'</button>'
+         +'<div data-result-body="'+esc(r.id)+'" hidden>'
          +(r.pipeline.result_note?'<div style="margin-top:12px;padding:14px;border-radius:14px;border:1px solid rgba(246,211,101,.45);background:rgba(255,255,255,.05);white-space:pre-wrap;line-height:1.55">'+esc(r.pipeline.result_note)+'</div>':"")
          +resultHtml(r)+'</div>';
      }
@@ -2526,7 +2526,7 @@ else tick();
  }
  var rb=document.querySelector("[data-my-refresh]");
  if(rb)rb.addEventListener("click",refreshMy);
- var __myTick=0;setInterval(function(){var b=document.querySelector("[data-my-list]");if(document.hidden||!b||b.offsetParent===null||b.querySelector("[data-player] video")||window.__odesitDownloading)return;__myTick++;if(b.querySelector("[data-progress-active]")||__myTick%12===0)refreshMy(true);},5000);
+ var __myTick=0;setInterval(function(){var b=document.querySelector("[data-my-list]");if(document.hidden||!b||b.offsetParent===null||b.querySelector("[data-player] video")||window.__odesitDownloading)return;__myTick++;if((b.querySelector("[data-progress-active]")&&__myTick%3===0)||__myTick%12===0)refreshMy(true);},5000);
 
  // AI chat: question -> Worker queue -> local Claude handler -> poll status.
  var aiForm=document.querySelector("[data-ai-chat]");
@@ -4458,7 +4458,7 @@ function refreshBalance(){
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action:"tariffs",initData:tg.initData})})
   .then(function(r){return r.json();})
-  .then(function(j){var e=j&&j.entitlement;if(e)setBalance(e.vip_credits_remaining);})
+  .then(function(j){var e=j&&j.entitlement;if(!e)return;if(e.vip_included){balanceEl.textContent="👑 VIP 3D включено в МАКСИМУМ: списує 1 ролик із пакета";buy.style.display="none";}else setBalance(e.vip_credits_remaining);})
   .catch(function(){balanceEl.textContent="👑 VIP-кредити: не вдалося перевірити";});
 }
 panel.querySelectorAll("[data-vip-mode]").forEach(function(b){
@@ -4988,7 +4988,7 @@ function uploadBackgrounds(list){
     return uploadJson("/init",{name:f.name,type:f.type||"video/mp4",size:f.size,
         file_index:index,file_total:list.length,purpose:"series_bg"})
       .then(function(j){
-        if(j.source_key)return {source_key:j.source_key,name:j.name||f.name,size:j.size||f.size,type:j.type||f.type};
+        if(j.source_key)return {key:j.source_key,source_key:j.source_key,name:j.name||f.name,size:j.size||f.size,type:j.type||f.type};
         var sessionId=j.session_id;
         if(!sessionId)throw new Error("Сервер не видав сесію завантаження для "+f.name);
         var parts=Math.max(1,Math.ceil(f.size/CHUNK)),part=0;
@@ -4997,7 +4997,7 @@ function uploadBackgrounds(list){
             return uploadJson("/complete",{session_id:sessionId}).then(function(c){
               var src=c.source_key||(c.result&&c.result.source_key);
               if(!src)throw new Error("Сервер не повернув source_key для "+f.name);
-              return {source_key:src,name:c.name||f.name,size:c.size||f.size,type:c.type||f.type};
+              return {key:src,source_key:src,name:c.name||f.name,size:c.size||f.size,type:c.type||f.type};
             });
           }
           var start=part*CHUNK,end=Math.min(f.size,start+CHUNK);
@@ -5073,7 +5073,7 @@ function pollOnce(){
         setMsg("⚠️ Частина роликів не вдалася: "+failed+" з "+total+". Деталі по кожному — у стрічці вище і в «Мої заявки».");
       }
     }else{
-      setCore("Серія в роботі: готово "+done+" з "+total+(failed?", не вдалося "+failed:"")+". Статус оновлюється сам кожні 5 секунд.",null,null);
+      setCore("Серія в роботі: готово "+done+" з "+total+(failed?", не вдалося "+failed:"")+". Статус оновлюється сам кожні 15 секунд.",null,null);
     }
   }).catch(function(e){
     pollFails++;
@@ -5088,7 +5088,7 @@ function pollOnce(){
 function startPolling(){
   stopPolling();pollFails=0;
   pollOnce();
-  pollTimer=setInterval(function(){if(!document.hidden)pollOnce();},5000);
+  pollTimer=setInterval(function(){if(!document.hidden)pollOnce();},15000);
 }
 function friendlyError(e,k){
   var code=String((e&&e.data&&(e.data.code||e.data.error))||(e&&e.message)||"");
@@ -5128,7 +5128,7 @@ launchBtn.addEventListener("click",function(){
   }).then(function(j){
     idempotencyKey=null;
     currentBatch=j.batch_id||j.batch||j.series_id||(j.series&&j.series.batch_id)||null;
-    expectedTotal=Number(j.total||j.count||j.jobs||c.k)||c.k;
+    expectedTotal=Number(j.created!=null?j.created:(j.total||j.count||j.jobs||c.k))||c.k;
     busy=false;
     launchBtn.disabled=false;
     launchBtn.textContent="Запустити серію";
