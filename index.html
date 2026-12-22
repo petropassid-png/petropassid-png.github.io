@@ -431,7 +431,7 @@ nav button img{width:26px;height:26px;border-radius:7px;display:block;margin:0 a
 @media(max-width:330px){#page-home .home-grid{grid-template-columns:1fr}#page-home .home-card.wide{grid-column:auto}#page-home .home-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#page-home .home-hero:active,#page-home .home-card:active{transform:none}}
 </style>
-<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt","ar"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.documentElement.dir=__l==="ar"?"rtl":"ltr";document.write('<script src="i18n.js?v=35"><\/script>');}}catch(e){}</script>
+<script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("odesit-lang");if(__l&&__l!=="uk"&&["uk","en","no","ru","de","pl","es","it","fr","nl","sv","da","fi","cs","pt","ar"].indexOf(__l)>-1){document.documentElement.lang=__l==="no"?"nb":__l;document.documentElement.dir=__l==="ar"?"rtl":"ltr";document.write('<script src="i18n.js?v=36"><\/script>');}}catch(e){}</script>
 <style>
 /* New Year background: delicate snow + garland lights over dark luxury bg */
 #ny-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -905,6 +905,10 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 <label><input type="checkbox" name="bg_blur"> Заміна та блюр фону</label>
 <label><input type="checkbox" name="voice"> Озвучка</label>
 <label><input type="checkbox" name="cover" checked> Обкладинка</label>
+<label><input type="checkbox" name="secret_frame" id="secret-frame-toggle"> 🎞 Секретний 25-й кадр (пасхалка)</label>
+</div>
+<div id="secret-frame-word-wrap" style="display:none">
+<input type="text" name="secret_frame_word" id="secret-frame-word" maxlength="24" placeholder="Секретне слово (необов'язково)" aria-label="Секретне слово (необов'язково)" autocomplete="off">
 </div>
 <button type="button" id="video-submit-btn">Змонтувати ролик</button>
 <div id="upload-progress"><div class="bar"><div class="fill" id="upload-fill"></div></div><p class="file-info" id="upload-stage"></p></div>
@@ -1797,7 +1801,7 @@ function applyLang(lang){
  if(i18nState===1)return;
  i18nState=1;
  var sc=document.createElement("script");
- sc.src="i18n.js?v=35";
+ sc.src="i18n.js?v=36";
  sc.onload=function(){i18nState=2;I18N=window.__ODESIT_I18N__||{};applyLangNow(curLang);};
  sc.onerror=function(){i18nState=0;applyLangNow(curLang);};
  document.head.appendChild(sc);
@@ -3227,12 +3231,15 @@ function onSend(ev){
         subs=!!getField(d,"subs"),
         voice=!!getField(d,"voice"),
         cover=!!getField(d,"cover"),bgBlur=!!getField(d,"bg_blur"),
+        secretFrame=!!getField(d,"secret_frame"),
+        secretWord=String(getField(d,"secret_frame_word")||"").trim().slice(0,24),
         lang=getLang(),
         opts=[];
     if(subs)opts.push("💬 субтитри");
     if(voice)opts.push("озвучка");
     if(cover)opts.push("обкладинка");
     if(bgBlur)opts.push("заміна та блюр фону");
+    if(secretFrame)opts.push("секретний 25-й кадр");
     var text="🎬 ВІДЕО НА МОНТАЖ\n"
       +(selectedFiles.length?("Файлів: "+selectedFiles.length+" ("+selectedFiles.map(function(x){return x.name;}).join(", ").slice(0,500)+")\n"):"")
       +(style?style+"\n":"")
@@ -3241,20 +3248,34 @@ function onSend(ev){
 
     setStep(3);
 
-    if(selectedFiles.length)uploadFiles(selectedFiles.slice(),text,task,subs,voice,cover,style,lang);
-    else submitTopic(task,subs,voice,cover,style,lang);
+    if(selectedFiles.length)uploadFiles(selectedFiles.slice(),text,task,subs,voice,cover,style,lang,secretFrame,secretWord);
+    else submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord);
   }catch(e){
     fail("⚠️ Помилка: "+errText(e)+". Натисни «Передати на монтаж» ще раз.");
   }
 }
 
-function submitTopic(task,subs,voice,cover,style,lang){
+(function(){
+  var t=document.getElementById("secret-frame-toggle"),
+      w=document.getElementById("secret-frame-word-wrap"),
+      inp=document.getElementById("secret-frame-word");
+  if(!t||!w||!inp)return;
+  function sync(){
+    w.style.display=t.checked?"block":"none";
+    inp.placeholder=getLang()==="uk"?"ГЕНІЙ":"GENIUS";
+  }
+  t.addEventListener("change",sync);
+  sync();
+  setInterval(function(){if(t.checked)sync();},1500);
+})();
+function submitTopic(task,subs,voice,cover,style,lang,secretFrame,secretWord){
   showMsg("Передаю тематичну заявку у студію…");
   setBtn("⏳ Передаю на монтаж…");
   setProgress(40,"🎬 Тематична заявка передається у студію…");
   fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action:"topic_request",initData:tg.initData,task:task,
-      subs:subs,subtitles:subs,voice:voice,cover:cover,style:style,lang:lang})})
+      subs:subs,subtitles:subs,voice:voice,cover:cover,style:style,lang:lang,
+      secret_frame_enabled:!!secretFrame,secret_frame_word:secretWord||""})})
   .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {status:r.status,j:j};});})
   .then(function(res){
     if(res.status>=200&&res.status<300&&res.j&&res.j.ok){
@@ -3375,10 +3396,11 @@ function sendChunk(sessionId,part,blob){
   });
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-function uploadFiles(files,text,task,subs,voice,cover,style,lang){
+function uploadFiles(files,text,task,subs,voice,cover,style,lang,secretFrame,secretWord){
   var rec={id:"up-"+Date.now()+"-"+Math.random().toString(36).slice(2,10),
     created:Date.now(),text:text,task:task,subs:subs,voice:voice,
     cover:cover,style:style,lang:lang,requestId:null,percent:0,
+    secretFrame:!!secretFrame,secretWord:secretWord||"",
     files:files.map(function(f){return {blob:f,name:f.name,type:f.type,
       size:f.size,session_id:null,done:false};})};
   idbSave(rec).then(function(){processUpload(rec);});
@@ -3442,6 +3464,8 @@ function processUpload(rec){
     apiJson("/init",{name:f.name,type:f.type||blob.type,size:f.size,
       text:rec.text,task:rec.task,subs:rec.subs,subtitles:rec.subs,
       voice:rec.voice,cover:rec.cover,style:rec.style,lang:rec.lang,
+      secret_frame_enabled:!!rec.secretFrame,
+      secret_frame_word:rec.secretWord||"",
       file_index:index,file_total:total,request_id:rec.requestId||"",
       session_id:f.session_id||"",resumed:!!rec._resumed})
     .then(function(res){
